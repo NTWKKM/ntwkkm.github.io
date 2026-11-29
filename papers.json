@@ -1,71 +1,85 @@
 [
   {
-    "date": "29 Nov",
+    "date": "30 Nov",
     "title": "Does Bedside Urinalysis Predict Infected Obstruction in Emergency Department Patients with Renal Colic? A Retrospective Cohort Study.",
-    "comment": "ประเมินความแม่นยำของผลตรวจปัสสาวะข้างเตียงในการทำนายภาวะนิ่วอุดกั้นติดเชื้อในผู้ป่วย renal colic ที่ห้องฉุกเฉิน",
+    "comment": "ช่วยประเมินความแม่นยำของตรวจปัสสาวะข้างเตียงในการทำนายนิ่วอุดกั้นติดเชื้อในผู้ป่วย ER",
     "pmid": "43106937",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43106937/"
   },
   {
-    "date": "29 Nov",
-    "title": "Activated Charcoal administration in the emergency department: Indications and tolerance.",
-    "comment": "ศึกษาข้อบ่งชี้และความทนทานของการให้ผงถ่านกัมมันต์ในห้องฉุกเฉิน ช่วยทบทวนแนวทางการรักษาภาวะพิษเฉียบพลัน",
-    "pmid": "43106437",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43106437/"
-  },
-  {
-    "date": "29 Nov",
+    "date": "30 Nov",
     "title": "From Variation to Standardisation: An Electronic Health Record Intervention to Improve Risk Stratification and Admission Decisions in Acute Lower Gastrointestinal Bleeding.",
-    "comment": "ระบบ EHR ช่วยคัดกรองความเสี่ยงและตัดสินใจรับผู้ป่วยภาวะเลือดออกในทางเดินอาหารส่วนล่างเฉียบพลันเข้านอนโรงพยาบาล",
+    "comment": "ระบบ EHR ช่วยจัดกลุ่มความเสี่ยงและตัดสินใจรับผู้ป่วยภาวะเลือดออกในทางเดินอาหารส่วนล่างเฉียบพลัน",
     "pmid": "43105960",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43105960/"
   },
   {
-    "date": "29 Nov",
+    "date": "30 Nov",
     "title": "Evaluating CTPA utilization and diagnostic effectiveness in patients with suspected pulmonary embolism: A retrospective observational study.",
-    "comment": "ประเมินความเหมาะสมและประสิทธิภาพของการส่ง CTPA เพื่อวินิจฉัยภาวะลิ่มเลือดอุดกั้นในปอดในผู้ป่วยสงสัย PE",
+    "comment": "ประเมินความคุ้มค่าและประสิทธิภาพการส่ง CTPA เพื่อวินิจฉัยลิ่มเลือดอุดกั้นในปอดในภาวะฉุกเฉิน",
     "pmid": "43106270",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43106270/"
   },
   {
-    "date": "29 Nov",
-    "title": "Neutrophil-to-Lymphocyte Ratio as a Predictor of Complicated Acute Appendicitis: A Multicenter Retrospective Study in Tunisia.",
-    "comment": "ใช้ค่าอัตราส่วน Neutrophil-to-Lymphocyte ช่วยทำนายภาวะไส้ติ่งอักเสบแทรกซ้อนเพื่อช่วยตัดสินใจในการรักษาได้รวดเร็วขึ้น",
-    "pmid": "43106481",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43106481/"
+    "date": "30 Nov",
+    "title": "Activated Charcoal administration in the emergency department: Indications and tolerance.",
+    "comment": "ทบทวนข้อบ่งชี้และความปลอดภัยในการให้ผงถ่านกัมมันต์แก่ผู้ป่วยรับสารพิษใน ER",
+    "pmid": "43106437",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43106437/"
   },
   {
-    "date": "29 Nov",
+    "date": "30 Nov",
+    "title": "Atrial Fibrillation in Patients Treated with Tirzepatide: A Systematic Review and Meta-analysis.",
+    "comment": "สัญญาณเตือนความเสี่ยงหัวใจเต้นพลิ้ว (AF) ในผู้ป่วยที่ใช้ยาลดน้ำหนักกลุ่ม Tirzepatide",
+    "pmid": "43106401",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43106401/"
+  },
+  {
+    "date": "30 Nov",
     "title": "Computed Tomography Detection of Traumatic Arthrotomies: A Scoping Review.",
-    "comment": "ทบทวนประสิทธิภาพของ CT Scan ในการวินิจฉัยภาวะข้อเปิดจากอุบัติเหตุ ช่วยลดการทำน้ำเกลือฉีดเข้าข้อ",
+    "comment": "การใช้ CT scan ประเมินบาดแผลทะลุเข้าข้อในผู้ป่วยอุบัติเหตุเพื่อการรักษาที่แม่นยำ",
     "pmid": "43105397",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43105397/"
   },
   {
-    "date": "29 Nov",
+    "date": "30 Nov",
+    "title": "Neutrophil-to-Lymphocyte Ratio as a Predictor of Complicated Acute Appendicitis: A Multicenter Retrospective Study in Tunisia.",
+    "comment": "ใช้ค่า NLR ช่วยทำนายไส้ติ่งอักเสบขั้นรุนแรงหรือแตกเพื่อวางแผนผ่าตัดฉุกเฉิน",
+    "pmid": "43106481",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43106481/"
+  },
+  {
+    "date": "30 Nov",
     "title": "Sting burden and time to presentation as independent determinants of organ injury after multiple <i>Vespa</i> stings: A 19-year retrospective cohort study.",
-    "comment": "ระบุว่าจำนวนแผลต่อและระยะเวลาที่มารพ. เป็นปัจจัยทำนายการเกิดอวัยวะล้มเหลวจากตัวต่อต่อยหลายแผล",
+    "comment": "จำนวนแผลต่อและระยะเวลามาโรงพยาบาลเป็นปัจจัยหลักทำนายอวัยวะล้มเหลวจากถูกต่อต่อย",
     "pmid": "43106918",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43106918/"
   },
   {
-    "date": "29 Nov",
+    "date": "30 Nov",
     "title": "Determining Current Trends in Prehospital Care of Patients With Penetrating Injuries.",
-    "comment": "วิเคราะห์แนวทางการดูแลก่อนถึงโรงพยาบาลในผู้ป่วยบาดเจ็บชนิดมีแผลเจาะทะลุเพื่อปรับปรุงแนวทางระบบกู้ชีพ",
+    "comment": "แนวทางและเทรนด์การดูแลผู้ป่วยบาดแผลฉกรรจ์ทะลุผ่านก่อนถึงโรงพยาบาล",
     "pmid": "43106161",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43106161/"
   },
   {
-    "date": "29 Nov",
+    "date": "30 Nov",
     "title": "Pocket mask versus face shield ventilation by laypersons during simulated pediatric CPR: a randomized crossover study.",
-    "comment": "เปรียบเทียบประสิทธิภาพการช่วยหายใจระหว่าง Pocket mask และ Face shield ในการกู้ชีพเด็กเพื่อพัฒนาแนวปฏิบัติ",
+    "comment": "เปรียบเทียบประสิทธิภาพ Pocket mask และ Face shield ในการช่วยหายใจ CPR เด็ก",
     "pmid": "43107095",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43107095/"
   },
   {
-    "date": "29 Nov",
+    "date": "30 Nov",
+    "title": "Artificial intelligence in emergency radiology: opportunities, evidence, and limitations.",
+    "comment": "สรุปหลักฐานและข้อจำกัดการใช้ AI ช่วยอ่านเอกซเรย์ฉุกเฉินเพื่อเพิ่มความเร็วในการวินิจฉัย",
+    "pmid": "43105543",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43105543/"
+  },
+  {
+    "date": "30 Nov",
     "title": "Acute Voluntary Self-Poisoning in Adolescents and Suicide Intent Assessment: A Prospective Study in the Emergency Department of the Mahmoud Yaacoub Emergency Medical Center.",
-    "comment": "ศึกษาภาวะได้รับสารพิษประสงค์ร้ายในวัยรุ่นที่ห้องฉุกเฉินและการประเมินความเสี่ยงต่อการฆ่าตัวตายเพื่อการดูแลทันท่วงที",
+    "comment": "การประเมินเจตนาทำร้ายตัวเองและแนวทางดูแลวัยรุ่นได้รับสารพิษประสงค์ร้ายใน ER",
     "pmid": "43106463",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43106463/"
   },
@@ -474,19 +488,5 @@
     "comment": "แนวทางการจัดการภาวะแทรกซ้อนฉุกเฉินจากการทำหัตถการหลอดเลือดดำส่วนกลางที่ต้องทราบ",
     "pmid": "43064486",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43064486/"
-  },
-  {
-    "date": "22 Nov",
-    "title": "Prehospital Tourniquet Use in Rhode Island: High Rates of Unjustified Application with Low Complication Rates",
-    "comment": "ข้อมูลสำคัญเรื่องความปลอดภัยและการใช้สายรัดห้ามเลือดที่ไม่จำเป็นในระดับ Prehospital",
-    "pmid": "43063388",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43063388/"
-  },
-  {
-    "date": "22 Nov",
-    "title": "Impact of a point-of-care rapid diagnostic test on the dengue diagnostic cascade in an emergency department in a non-endemic setting: A before-after study (RaDDEO)",
-    "comment": "การใช้ Rapid test ช่วยลดขั้นตอนการวินิจฉัยไข้เลือดออกในห้องฉุกเฉินได้แม่นยำขึ้น",
-    "pmid": "43064030",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43064030/"
   }
 ]
