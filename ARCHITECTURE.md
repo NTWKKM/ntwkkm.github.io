@@ -19,7 +19,7 @@ Static personal website hosted on GitHub Pages (`ntwkkm.github.io`). Serves as a
 | `sw.js` | `[NEW]` Service Worker — offline caching and resilience |
 | `_config.yml` | `[NEW]` Jekyll build config — excludes internal docs and metadata |
 | `shared.js` | Shared utilities (fetch with retry, error/skeleton UI, a11y announcer, theme, service worker registration) |
-| `assets/fonts/`, `assets/icons/` | Self-hosted woff2 fonts and PNG app icons |
+| `assets/fonts/`, `assets/icons/`, `assets/hello_world/` | Self-hosted woff2 fonts, PNG app icons, and copied `hello_world` pixel-art sprites/parallax/tiles for the footer side-scrolling portal |
 | `shared.css` | Design tokens and `@font-face` rules (the only place colours and fonts are declared), reset, buttons, shared components |
 
 ## Data Flow
@@ -307,7 +307,8 @@ All JSON data is escaped (`escapeHTML`) or protocol-checked (`sanitizeURL`) befo
 
 - **Editorial masthead:** Flat header directly on `--bg-body` (no navy gradient topbar) with `NTWKKM` display title and subtitle left, `Research Blog`, `#theme-toggle`, and GitHub right, anchored by a `1px solid var(--text-main)` bottom rule; the footer's large `NTWKKM` (`#back-to-top`) scrolls back to the masthead (`#top`), handled by `setupBackToTop()` in `index.js`.
 - **Horizontal paged paper ledger (`#papers-section`):** Full-width section header (`Latest research papers`, `#papers-meta`, and dot-mark pager `#papers-pager` with previous/next controls; at `<= 640px` the dots give way to a `1 / 12` count between two 44px buttons) above a native CSS `scroll-snap` horizontal track (`#paper-container`). Chunks `papers.json` into pages of 6 papers (3 rows × 2 columns on desktop `≥860px`); no auto-scroll, no `Open the research reader` or `Show all` buttons. Slides other than the one in view are `inert`, so Tab passes through one page of papers, not all 70. A line under the track states that the papers are chosen and annotated by AI.
-- **Monochrome ruled tools directory (`#works-section`):** `projects.json` grouped by `category` (`#works-meta` summary count in header) below the ledger — clean `1px solid var(--text-main)` group headings over open `1px solid var(--border)` ruled rows (`Clinical tools` spans two rows beside `Simulators` and `Research & statistics`, with `Knowledge & notes` spanning three horizontal columns underneath).
+- **Monochrome ruled tools directory (`#works-section`):** `projects.json` grouped by `category` (`#works-meta` summary count in header) below the ledger — clean `1px solid var(--text-main)` group headings over open `1px solid var(--border)` ruled rows (`Clinical tools` spans two rows beside `Simulators` and `Research & statistics`, with `Knowledge & notes` spanning three horizontal columns underneath, including `hello_world`).
+- **Footer side-scrolling `hello_world` portal (`#hw-portal`):** Pixel-art canvas strip at the foot of `footer.site-footer` using local assets in `assets/hello_world/` (lazy-loaded via `IntersectionObserver`, animated only while visible, with a `Pause`/`Play` toggle and direct `Enter hello_world` link). Clicking/tapping the scene (or walking across with `←`/`→`/`Space` or horizontal swipe) runs the character across the parallax world into the portal on the right edge and navigates to `https://ntwkkm.github.io/hello_world/`; `prefers-reduced-motion: reduce` navigates directly without animation, and `pageshow` resets the stage on back navigation.
 
 ## Research Reader (blog.html)
 
