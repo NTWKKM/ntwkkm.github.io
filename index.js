@@ -1110,7 +1110,6 @@ function setupHelloWorldPortal() {
     };
 
     const isInsideStage = (e) => {
-        if (e.target instanceof Node && stage.contains(e.target)) return true;
         const r = stage.getBoundingClientRect();
         return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
     };
