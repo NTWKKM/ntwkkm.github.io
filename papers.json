@@ -1,5 +1,75 @@
 [
   {
+    "date": "1 Dec",
+    "title": "Simplifying NIV Failure Risk Assessment in the Emergency Department-A Retrospective Cohort Study on the Predictive Value of S/F and P/F Ratios",
+    "comment": "ใช้ค่า S/F ratio แทน P/F ratio ช่วยประเมินความเสี่ยง NIV ล้มเหลวใน ER ได้แม่นยำและรวดเร็วขึ้น",
+    "pmid": "43114882",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43114882/"
+  },
+  {
+    "date": "1 Dec",
+    "title": "Single Dose Amikacin for Uncomplicated Cystitis in the Emergency Department: A Prospective Observational Study",
+    "comment": "ยาฉีด Amikacin เข็มเดียวเป็นทางเลือกสำหรับ Uncomplicated cystitis ใน ER ช่วยเพิ่ม compliance และลดปัญหาดื้อยา",
+    "pmid": "43113596",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43113596/"
+  },
+  {
+    "date": "1 Dec",
+    "title": "Association between ED boarding time and antibiotic delays in patients with suspected sepsis",
+    "comment": "ยืนยันความสัมพันธ์เชิงลบระหว่าง ED boarding และ sepsis outcome เน้นความสำคัญของเวลาในการเริ่มยาปฏิชีวนะ",
+    "pmid": "43113391",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43113391/"
+  },
+  {
+    "date": "1 Dec",
+    "title": "Current Use and Safety Profile of Propofol and Ketofol in Acute and Emergency Care: A Systematic Review",
+    "comment": "สรุปความปลอดภัยของ Ketofol ใน ER ช่วยลดผลข้างเคียงจาก Propofol เดี่ยว เหมาะกับการทำหัตถการ",
+    "pmid": "43114081",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43114081/"
+  },
+  {
+    "date": "1 Dec",
+    "title": "Effectiveness of chest pain center accreditation on the in-hospital outcome of acute pulmonary embolism in China: findings from the Chinese cardiovascular association database",
+    "comment": "การมี Chest Pain Center ที่มีมาตรฐานช่วยลดอัตราตายในผู้ป่วย PE เฉียบพลันอย่างมีนัยสำคัญ",
+    "pmid": "43114607",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43114607/"
+  },
+  {
+    "date": "1 Dec",
+    "title": "Diagnostic performance of GPT-5.2 &#x131;nstant for pediatric elbow fracture detection on radiographs: a prospective single-center diagnostic accuracy study",
+    "comment": "AI รุ่นใหม่ช่วยคัดกรอง Pediatric elbow fracture ในฟิล์ม X-ray ได้แม่นยำ ลดความผิดพลาดในการอ่านผล",
+    "pmid": "43114152",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43114152/"
+  },
+  {
+    "date": "1 Dec",
+    "title": "Is performing a serum CK necessary in a child who presents with calf pain and new-onset tip-toeing in influenza season?",
+    "comment": "ให้ข้อมูลทางคลินิกเพื่อลดการเจาะเลือด CK ที่ไม่จำเป็นในเด็กที่มีอาการจากไข้หวัดใหญ่",
+    "pmid": "43113357",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43113357/"
+  },
+  {
+    "date": "1 Dec",
+    "title": "Physician Adoption of a Rapid Plasma-Based Biomarker Test for Mild Traumatic Brain Injury in a Level I Trauma Center",
+    "comment": "การใช้ Biomarker ในเลือดเพื่อประเมิน mTBI ช่วยลดการทำ CT scan โดยไม่จำเป็นใน ER ได้จริง",
+    "pmid": "43114768",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43114768/"
+  },
+  {
+    "date": "1 Dec",
+    "title": "Morphine in Acute Coronary Syndrome: Clinical Outcomes and Practical Implications for Bedside Decision-Making",
+    "comment": "ทบทวนข้อควรระวังการใช้ Morphine ใน ACS ป้องกันการรบกวนประสิทธิภาพของยาต้านเกล็ดเลือด",
+    "pmid": "43114923",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43114923/"
+  },
+  {
+    "date": "1 Dec",
+    "title": "When echocardiography disagrees: interpreting discordant findings in emergency decision-making",
+    "comment": "คำแนะนำเชิงปฏิบัติเมื่อผล Echo ใน ER ขัดแย้งกับอาการทางคลินิก ช่วยในการตัดสินใจในภาวะวิกฤต",
+    "pmid": "43114129",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43114129/"
+  },
+  {
     "date": "30 Nov",
     "title": "Does Bedside Urinalysis Predict Infected Obstruction in Emergency Department Patients with Renal Colic? A Retrospective Cohort Study.",
     "comment": "ช่วยประเมินความแม่นยำของตรวจปัสสาวะข้างเตียงในการทำนายนิ่วอุดกั้นติดเชื้อในผู้ป่วย ER",
@@ -418,75 +488,5 @@
     "comment": "เปรียบเทียบ Sevoflurane และ Propofol-Ketamine ในการทำ Procedural Sedation ในเด็กอย่างปลอดภัย",
     "pmid": "43077315",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43077315/"
-  },
-  {
-    "date": "25 Nov",
-    "title": "Opt-out syphilis screening for priority populations in a high-volume hospital emergency department, Miami, Florida, 2023.",
-    "comment": "เสนอรูปแบบการคัดกรองซิฟิลิสแบบ Opt-out ใน ER ที่มีผู้ป่วยสูงเพื่อเพิ่มการตรวจพบเคสฉุกเฉิน",
-    "pmid": "43077367",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43077367/"
-  },
-  {
-    "date": "22 Nov",
-    "title": "Prophylactic mesh augmentation in midline laparotomy in elective or emergency settings: a systematic review and network meta-analysis of randomized trials",
-    "comment": "ยืนยันการใช้ตาข่ายป้องกันภาวะไส้เลื่อนในแผลผ่าตัดฉุกเฉิน ช่วยลดอัตราการเกิด incisional hernia อย่างมีนัยสำคัญ",
-    "pmid": "43065540",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43065540/"
-  },
-  {
-    "date": "22 Nov",
-    "title": "A bicentric pilot study of apixaban and rivaroxaban quantification using a novel point-of-care system in the emergency department",
-    "comment": "นวัตกรรม POC test ตรวจระดับยา DOACs ในห้องฉุกเฉิน ช่วยตัดสินใจให้ยาแก้พิษหรือผ่าตัดได้เร็วขึ้น",
-    "pmid": "43065432",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43065432/"
-  },
-  {
-    "date": "22 Nov",
-    "title": "Ceftazidime-avibactam monotherapy versus combination therapy for carbapenem-resistant Gram-negative bacterial infections: a secondary meta-analysis of predominantly critically ill cohorts",
-    "comment": "ชี้ให้เห็นประสิทธิภาพยาเดี่ยวในการรักษากลุ่มดื้อยา carbapenem ลดความซับซ้อนในการใช้ยาปฏิชีวนะในผู้ป่วยวิกฤต",
-    "pmid": "43065403",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43065403/"
-  },
-  {
-    "date": "22 Nov",
-    "title": "Emergency Onlay Mesh Repair Does not Compromise Patient-Reported Outcomes: A Nationwide Survey- and Register-Based Study",
-    "comment": "สนับสนุนการทำผ่าตัดไส้เลื่อนฉุกเฉินด้วยตาข่ายโดยไม่เพิ่มผลกระทบเชิงลบต่อคุณภาพชีวิตผู้ป่วย",
-    "pmid": "43065134",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43065134/"
-  },
-  {
-    "date": "22 Nov",
-    "title": "Early serum uric acid decline and 30-day survival after out-of-hospital cardiac arrest",
-    "comment": "ระดับ uric acid ในเลือดเป็นตัวทำนายโอกาสรอดชีวิตที่น่าสนใจหลัง CPR ในภาวะ OHCA",
-    "pmid": "43065107",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43065107/"
-  },
-  {
-    "date": "22 Nov",
-    "title": "Real-time CPR feedback in out-of-hospital cardiac arrest: The device and its measurement technology matter",
-    "comment": "เน้นย้ำความสำคัญของอุปกรณ์ให้ feedback คุณภาพ CPR ที่แม่นยำเพื่อเพิ่มโอกาสรอดชีวิต",
-    "pmid": "43064650",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43064650/"
-  },
-  {
-    "date": "22 Nov",
-    "title": "Stable imaging-to-visit ratios mask major shifts toward cross-sectional imaging in emergency departments: A multicenter 10-year study",
-    "comment": "สะท้อนแนวโน้มการเปลี่ยนผ่านไปสู่การใช้ CT scan มากขึ้นใน ER ซึ่งส่งผลต่อภาระงานและความเร็วในการวินิจฉัย",
-    "pmid": "43064553",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43064553/"
-  },
-  {
-    "date": "22 Nov",
-    "title": "Cannabis toxicology: a review of adverse effects of cannabis on children and adolescents",
-    "comment": "ข้อมูลสำคัญสำหรับกุมารเวชฉุกเฉินเกี่ยวกับความเป็นพิษจากกัญชาที่เพิ่มสูงขึ้นในกลุ่มเด็กและวัยรุ่น",
-    "pmid": "43064512",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43064512/"
-  },
-  {
-    "date": "22 Nov",
-    "title": "Management of intraprocedural complications from thoracic central venous recanalization: Hemothorax and pericardial tamponade",
-    "comment": "แนวทางการจัดการภาวะแทรกซ้อนฉุกเฉินจากการทำหัตถการหลอดเลือดดำส่วนกลางที่ต้องทราบ",
-    "pmid": "43064486",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43064486/"
   }
 ]
