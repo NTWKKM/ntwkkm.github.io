@@ -1167,7 +1167,7 @@ function setupHelloWorldPortal() {
     if (enterLink) {
         enterLink.addEventListener('click', (e) => {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-            if (reducedMotion.matches) return;
+            if (reducedMotion.matches || warping) return;
             e.preventDefault();
             stage.scrollIntoView({ block: 'nearest' });
             stage.focus({ preventScroll: true });
