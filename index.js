@@ -505,6 +505,7 @@ function setupHelloWorldPortal() {
     const SPRITE_DRAW = 48;
     const GRAVITY = 680;
     const JUMP_VEL = -215;
+    const WARP_DURATION = 0.28;
 
     const CLIPS = {
         idle: { frames: [0, 0, 0, 1, 2, 3, 4, 4, 5, 6], fps: 10, loop: true },
@@ -532,20 +533,20 @@ function setupHelloWorldPortal() {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const images = {};
     let assetsStarted = false;
-    let assetsReady = false;
 
     let viewW = 480;
     let scale = 1.5;
     let dpr = 1;
     let worldW = 740;
     let portalX = 688;
+    let autoSpeed = 240;
     let scenery = [];
     let coins = [];
     let jumpTriggers = [];
     let particles = [];
 
     const keys = { left: false, right: false };
-    let pointerActive = false;
+    let activePointerId = null;
     let pointerStartX = 0;
     let pointerDragged = false;
     let dragDir = 0;
@@ -554,7 +555,8 @@ function setupHelloWorldPortal() {
     let paused = false;
     let autoRun = false;
     let warping = false;
-    let warpTimer = 0;
+    let warpElapsed = 0;
+    let warpNavigated = false;
     let rafId = 0;
     let lastTs = 0;
     let elapsed = 0;
@@ -575,6 +577,12 @@ function setupHelloWorldPortal() {
 
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
+    function syncPauseButton() {
+        if (!pauseBtn) return;
+        pauseBtn.textContent = paused ? 'Play' : 'Pause';
+        pauseBtn.setAttribute('aria-label', paused ? 'Play scene animation' : 'Pause scene animation');
+    }
+
     function loadAssets() {
         if (assetsStarted) return;
         assetsStarted = true;
@@ -587,20 +595,15 @@ function setupHelloWorldPortal() {
             tiles: 'tiles.png',
             props: 'props.png',
         };
-        let remaining = Object.keys(manifest).length;
-        const onDone = () => {
-            remaining -= 1;
-            if (remaining <= 0) {
-                assetsReady = Boolean(images.side?.complete && images.side.naturalWidth);
-                render();
-                syncLoop();
-            }
+        const onLoad = () => {
+            render();
+            syncLoop();
         };
         Object.entries(manifest).forEach(([key, file]) => {
             const img = new Image();
             img.decoding = 'async';
-            img.onload = onDone;
-            img.onerror = onDone;
+            img.onload = onLoad;
+            img.onerror = onLoad;
             img.src = ASSET_BASE + file;
             images[key] = img;
         });
@@ -610,22 +613,25 @@ function setupHelloWorldPortal() {
         const scrollSpan = Math.round(clamp(viewW * 0.42, 240, 320));
         worldW = Math.max(Math.round(viewW + scrollSpan), 560);
         portalX = worldW - 52;
+        autoSpeed = clamp(Math.round(worldW * 0.34), 210, 300);
 
-        // Place village start, mid-road props, jump crate, and destination archway
+        // Space obstacles beyond one full jump arc so both auto-hops always land cleanly
         const span = Math.max(240, portalX - 150);
-        const crateX = Math.round(140 + span * 0.48);
-        const rockX = Math.round(140 + span * 0.78);
+        const jumpAirTime = (2 * Math.abs(JUMP_VEL)) / GRAVITY;
+        const minJumpGap = Math.ceil(jumpAirTime * autoSpeed + 28);
+        const crateX = Math.round(140 + span * 0.34);
+        const rockX = Math.min(portalX - 68, Math.max(Math.round(140 + span * 0.78), crateX + minJumpGap));
 
         scenery = [
             { k: 'house1', x: 54, s: 0.62, layer: 0 },
             { k: 'lamp', x: 108, s: 0.66, layer: 0 },
-            { k: 'tree1', x: 152, s: 0.68, layer: 0 },
-            { k: 'bush', x: Math.round(140 + span * 0.22), s: 0.8, layer: 0 },
-            { k: 'pine', x: Math.round(140 + span * 0.34), s: 0.72, layer: 0 },
+            { k: 'tree1', x: 148, s: 0.68, layer: 0 },
+            { k: 'bush', x: Math.round(140 + span * 0.16), s: 0.8, layer: 0 },
+            { k: 'pine', x: Math.round(140 + span * 0.56), s: 0.72, layer: 0 },
             { k: 'crate', x: crateX, s: 0.75, layer: 1 },
-            { k: 'tree2', x: Math.round(140 + span * 0.62), s: 0.68, layer: 0 },
+            { k: 'tree2', x: Math.round((crateX + rockX) / 2), s: 0.68, layer: 0 },
             { k: 'rock', x: rockX, s: 0.75, layer: 1 },
-            { k: 'tree3', x: Math.round(140 + span * 0.86), s: 0.66, layer: 0 },
+            { k: 'tree3', x: Math.min(portalX - 76, Math.round(140 + span * 0.88)), s: 0.66, layer: 0 },
             { k: 'lamp', x: portalX - 42, s: 0.66, layer: 0 },
         ];
 
@@ -652,19 +658,21 @@ function setupHelloWorldPortal() {
         if (!autoRun && !warping && prevRatio <= 0.15) {
             player.x = 64;
         } else {
-            player.x = clamp(player.x, 24, portalX - 8);
+            player.x = clamp(player.x, 24, portalX - 16);
         }
         camX = clamp(player.x - viewW * 0.34, 0, Math.max(0, worldW - viewW));
         render();
     }
 
     function resetStage() {
-        clearTimeout(warpTimer);
-        warpTimer = 0;
         autoRun = false;
         warping = false;
+        warpElapsed = 0;
+        warpNavigated = false;
         keys.left = false;
         keys.right = false;
+        activePointerId = null;
+        pointerDragged = false;
         dragDir = 0;
         player.x = 64;
         player.y = GROUND_Y;
@@ -711,16 +719,22 @@ function setupHelloWorldPortal() {
         spawnParticles(player.x, GROUND_Y, 4, false);
     }
 
+    function navigateToTarget() {
+        if (warpNavigated) return;
+        warpNavigated = true;
+        window.location.assign(TARGET_URL);
+    }
+
     function startCrossing() {
         if (warping) return;
         if (reducedMotion.matches) {
-            window.location.assign(TARGET_URL);
+            navigateToTarget();
             return;
         }
         loadAssets();
         if (paused) {
             paused = false;
-            if (pauseBtn) pauseBtn.textContent = 'Pause';
+            syncPauseButton();
         }
         autoRun = true;
         stage.classList.add('is-active');
@@ -731,17 +745,23 @@ function setupHelloWorldPortal() {
     function beginWarp() {
         if (warping) return;
         warping = true;
+        warpElapsed = 0;
         autoRun = false;
         player.vx = 0;
         spawnParticles(portalX, GROUND_Y - 26, 12, true);
         stage.classList.add('is-warping');
-        warpTimer = setTimeout(() => {
-            window.location.assign(TARGET_URL);
-        }, 280);
     }
 
     function step(dt) {
         elapsed += dt;
+
+        // Advance warp delay only across eligible animated frames so Pause/off-screen suspends it
+        if (warping) {
+            warpElapsed += dt;
+            if (warpElapsed >= WARP_DURATION) {
+                navigateToTarget();
+            }
+        }
 
         // Determine desired horizontal direction
         let moveDir = 0;
@@ -757,7 +777,7 @@ function setupHelloWorldPortal() {
             moveDir = -1;
         }
 
-        const speed = autoRun ? (viewW < 340 ? 225 : 300) : 185;
+        const speed = autoRun ? autoSpeed : 185;
         player.vx = moveDir * speed;
         if (moveDir !== 0) {
             player.facing = moveDir;
@@ -775,6 +795,7 @@ function setupHelloWorldPortal() {
             }
         }
 
+        const prevX = player.x;
         player.x = clamp(player.x + player.vx * dt, 22, portalX);
 
         if (!player.grounded) {
@@ -843,8 +864,8 @@ function setupHelloWorldPortal() {
             if (p.life >= p.max) particles.splice(i, 1);
         }
 
-        // Enter portal at the far right edge of the scrolling world
-        if (!warping && player.x >= portalX - 10) {
+        // Enter portal only on an active rightward step into the archway (never from resize clamping)
+        if (!warping && player.vx > 0 && player.x > prevX && player.x >= portalX - 10) {
             beginWarp();
         }
     }
@@ -959,7 +980,7 @@ function setupHelloWorldPortal() {
         });
 
         // 7. Player character sprite (assets/hello_world/side.png, 96x96 HD cells)
-        if (assetsReady && images.side) {
+        if (images.side?.complete && images.side.naturalWidth) {
             const clip = CLIPS[player.clip] || CLIPS.idle;
             const rawIdx = Math.floor(player.frameTime * clip.fps);
             const frameSlot = clip.loop
@@ -1011,8 +1032,21 @@ function setupHelloWorldPortal() {
         });
     }
 
+    function resolveReducedMotion() {
+        if (!reducedMotion.matches || (!autoRun && !warping)) return false;
+        autoRun = false;
+        warping = false;
+        if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+        }
+        navigateToTarget();
+        return true;
+    }
+
     function frame(ts) {
         rafId = 0;
+        if (resolveReducedMotion()) return;
         if (!shouldAnimate()) return;
         const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
         lastTs = ts;
@@ -1022,13 +1056,11 @@ function setupHelloWorldPortal() {
     }
 
     function shouldAnimate() {
-        return (inView || autoRun || warping)
-            && !document.hidden
-            && !paused
-            && (!reducedMotion.matches || autoRun || warping);
+        return inView && !document.hidden && !paused && !reducedMotion.matches;
     }
 
     function syncLoop() {
+        if (resolveReducedMotion()) return;
         if (shouldAnimate()) {
             if (!rafId) {
                 lastTs = 0;
@@ -1041,17 +1073,17 @@ function setupHelloWorldPortal() {
     }
 
     // Click / tap stage -> auto-run across scrolling world into hello_world;
-    // horizontal drag -> steer character manually.
+    // horizontal drag -> steer character manually. Track initiating pointerId only.
     stage.addEventListener('pointerdown', (e) => {
-        if (e.button !== 0 || warping) return;
-        pointerActive = true;
+        if (e.button !== 0 || warping || activePointerId !== null) return;
+        activePointerId = e.pointerId;
         pointerStartX = e.clientX;
         pointerDragged = false;
         dragDir = 0;
     });
 
     stage.addEventListener('pointermove', (e) => {
-        if (!pointerActive || warping) return;
+        if (activePointerId !== e.pointerId || warping) return;
         const dx = e.clientX - pointerStartX;
         if (Math.abs(dx) > 12) {
             if (!pointerDragged) {
@@ -1064,22 +1096,39 @@ function setupHelloWorldPortal() {
         }
     });
 
-    const endPointer = () => {
-        if (!pointerActive) return;
-        const wasDrag = pointerDragged;
-        pointerActive = false;
+    const clearPointer = (pointerId) => {
+        if (pointerId !== null) {
+            try {
+                if (stage.hasPointerCapture && stage.hasPointerCapture(pointerId)) {
+                    stage.releasePointerCapture(pointerId);
+                }
+            } catch (_) {}
+        }
+        activePointerId = null;
         pointerDragged = false;
         dragDir = 0;
-        if (!wasDrag) {
+    };
+
+    const isInsideStage = (e) => {
+        if (e.target instanceof Node && stage.contains(e.target)) return true;
+        const r = stage.getBoundingClientRect();
+        return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    };
+
+    window.addEventListener('pointerup', (e) => {
+        if (activePointerId !== e.pointerId) return;
+        const wasDrag = pointerDragged;
+        const releasedInside = isInsideStage(e);
+        clearPointer(e.pointerId);
+        if (!wasDrag && releasedInside) {
             stage.focus({ preventScroll: true });
             startCrossing();
         }
-    };
-    stage.addEventListener('pointerup', endPointer);
-    stage.addEventListener('pointercancel', () => {
-        pointerActive = false;
-        pointerDragged = false;
-        dragDir = 0;
+    });
+
+    window.addEventListener('pointercancel', (e) => {
+        if (activePointerId !== e.pointerId) return;
+        clearPointer(e.pointerId);
     });
 
     // Keyboard play when stage is focused
@@ -1121,24 +1170,28 @@ function setupHelloWorldPortal() {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
             if (reducedMotion.matches) return;
             e.preventDefault();
+            stage.scrollIntoView({ block: 'nearest' });
             stage.focus({ preventScroll: true });
             startCrossing();
         });
     }
 
     if (pauseBtn) {
+        syncPauseButton();
         pauseBtn.addEventListener('click', () => {
             paused = !paused;
-            if (paused) autoRun = false;
-            pauseBtn.textContent = paused ? 'Play' : 'Pause';
-            pauseBtn.setAttribute('aria-label', paused ? 'Play scene animation' : 'Pause scene animation');
+            syncPauseButton();
             syncLoop();
         });
     }
 
     document.addEventListener('visibilitychange', syncLoop);
     if (reducedMotion.addEventListener) {
-        reducedMotion.addEventListener('change', () => { render(); syncLoop(); });
+        reducedMotion.addEventListener('change', () => {
+            if (resolveReducedMotion()) return;
+            render();
+            syncLoop();
+        });
     }
     window.addEventListener('resize', debounce(resize, 150), { passive: true });
     window.addEventListener('pageshow', (e) => {

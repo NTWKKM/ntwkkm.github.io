@@ -1297,6 +1297,10 @@ html {
     color: var(--color-paper-3);
 }
 
+.hw-hint-static {
+    display: none;
+}
+
 .hw-portal-actions {
     display: inline-flex;
     align-items: center;
@@ -1420,13 +1424,24 @@ html {
 }
 
 html:not(.js) .hw-stage,
-html:not(.js) .hw-ctrl-btn {
+html:not(.js) .hw-ctrl-btn,
+html:not(.js) .hw-hint-motion {
     display: none;
 }
 
+html:not(.js) .hw-hint-static {
+    display: inline;
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .hw-ctrl-btn {
+    .hw-ctrl-btn,
+    .hw-hint-motion,
+    .hw-prompt {
         display: none;
+    }
+
+    .hw-hint-static {
+        display: inline;
     }
 
     .hw-enter-link svg,
