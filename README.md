@@ -66,6 +66,14 @@ This content reflects the repository structure (updated by GitHub Actions):
 |   |   |-- sarabun-latin-600.woff2
 |   |   |-- sarabun-thai-400.woff2
 |   |   `-- sarabun-thai-600.woff2
+|   |-- hello_world /
+|   |   |-- bg_side_0.png
+|   |   |-- bg_side_1.png
+|   |   |-- bg_side_2.png
+|   |   |-- bg_side_3.png
+|   |   |-- props.png
+|   |   |-- side.png
+|   |   `-- tiles.png
 |   |-- icons /
 |   |   |-- apple-touch-icon.png
 |   |   |-- icon-192.png
