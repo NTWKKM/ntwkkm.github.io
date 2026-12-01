@@ -18,6 +18,7 @@ const ICONS = {
     vault: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path>',
     flask: '<path d="M9 2h6"></path><path d="M10 2v7.3L4.6 18a2 2 0 0 0 1.7 3h11.4a2 2 0 0 0 1.7-3L14 9.3V2"></path><path d="M7.5 15h9"></path>',
     cup: '<path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line>',
+    gamepad: '<line x1="6" y1="11" x2="10" y2="11"></line><line x1="8" y1="9" x2="8" y2="13"></line><line x1="15" y1="12" x2="15.01" y2="12"></line><line x1="18" y1="10" x2="18.01" y2="10"></line><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path>',
     layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline>',
 };
 
@@ -453,6 +454,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const yearEl = document.getElementById('footer-year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
     setupBackToTop();
+    setupHelloWorldPortal();
 });
 
 /**
@@ -478,4 +480,743 @@ function setupBackToTop() {
         const home = document.querySelector('.masthead .wordmark');
         if (home) home.focus({ preventScroll: true });
     });
+}
+
+// ---------------------------------------------------------------------------
+// hello_world side-scrolling pixel portal at the foot of index.html
+// Assets live locally in assets/hello_world/ (copied from hello_world).
+// ---------------------------------------------------------------------------
+function setupHelloWorldPortal() {
+    const portalWrap = document.getElementById('hw-portal');
+    const stage = document.getElementById('hw-stage');
+    const canvas = document.getElementById('hw-canvas');
+    const enterLink = document.getElementById('hw-enter-link');
+    const pauseBtn = document.getElementById('hw-pause-btn');
+    if (!portalWrap || !stage || !canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const TARGET_URL = enterLink?.href || 'https://ntwkkm.github.io/hello_world/';
+    const ASSET_BASE = 'assets/hello_world/';
+    const WORLD_H = 112;
+    const GROUND_Y = 92;
+    const SPRITE_CELL = 96;
+    const SPRITE_DRAW = 48;
+    const GRAVITY = 680;
+    const JUMP_VEL = -215;
+    const WARP_DURATION = 0.28;
+
+    const CLIPS = {
+        idle: { frames: [0, 0, 0, 1, 2, 3, 4, 4, 5, 6], fps: 10, loop: true },
+        run: { frames: [7, 8, 9, 10, 11, 12, 13, 14], fps: 14.1, loop: true },
+        jump: { frames: [23, 24, 25, 26], fps: 14, loop: false },
+        fall: { frames: [27], fps: 14, loop: false },
+        land: { frames: [28, 29], fps: 14, loop: false },
+    };
+
+    // Exact atlas rectangles from hello_world/assets/world/props.json
+    const PROPS = {
+        house1: { x: 232, y: 0, w: 96, h: 104 },
+        tree1: { x: 320, y: 152, w: 64, h: 88 },
+        tree2: { x: 386, y: 152, w: 60, h: 80 },
+        tree3: { x: 196, y: 152, w: 72, h: 96 },
+        pine: { x: 270, y: 152, w: 48, h: 96 },
+        bush: { x: 374, y: 324, w: 32, h: 24 },
+        rock: { x: 468, y: 324, w: 26, h: 20 },
+        crate: { x: 442, y: 324, w: 24, h: 24 },
+        lamp: { x: 0, y: 324, w: 20, h: 56 },
+        coin: { x: 46, y: 382, w: 16, h: 16 },
+        p_side: { x: 350, y: 258, w: 48, h: 64 },
+    };
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const images = {};
+    let assetsStarted = false;
+
+    let viewW = 480;
+    let scale = 1.5;
+    let dpr = 1;
+    let worldW = 740;
+    let portalX = 688;
+    let autoSpeed = 240;
+    let scenery = [];
+    let coins = [];
+    let jumpTriggers = [];
+    let particles = [];
+
+    const keys = { left: false, right: false };
+    let activePointerId = null;
+    let pointerStartX = 0;
+    let pointerDragged = false;
+    let dragDir = 0;
+
+    let inView = false;
+    let paused = false;
+    let autoRun = false;
+    let warping = false;
+    let warpElapsed = 0;
+    let warpNavigated = false;
+    let rafId = 0;
+    let lastTs = 0;
+    let elapsed = 0;
+
+    const player = {
+        x: 64,
+        y: GROUND_Y,
+        vx: 0,
+        vy: 0,
+        facing: 1,
+        grounded: true,
+        landTimer: 0,
+        clip: 'idle',
+        frameTime: 0,
+        dustTimer: 0,
+    };
+    let camX = 0;
+
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+    function syncPauseButton() {
+        if (!pauseBtn) return;
+        pauseBtn.textContent = paused ? 'Play' : 'Pause';
+        pauseBtn.setAttribute('aria-label', paused ? 'Play scene animation' : 'Pause scene animation');
+    }
+
+    function loadAssets() {
+        if (assetsStarted) return;
+        assetsStarted = true;
+        const manifest = {
+            side: 'side.png',
+            bg0: 'bg_side_0.png',
+            bg1: 'bg_side_1.png',
+            bg2: 'bg_side_2.png',
+            bg3: 'bg_side_3.png',
+            tiles: 'tiles.png',
+            props: 'props.png',
+        };
+        const onLoad = () => {
+            render();
+            syncLoop();
+        };
+        Object.entries(manifest).forEach(([key, file]) => {
+            const img = new Image();
+            img.decoding = 'async';
+            img.onload = onLoad;
+            img.onerror = onLoad;
+            img.src = ASSET_BASE + file;
+            images[key] = img;
+        });
+    }
+
+    function buildWorld() {
+        const scrollSpan = Math.round(clamp(viewW * 0.42, 240, 320));
+        worldW = Math.max(Math.round(viewW + scrollSpan), 560);
+        portalX = worldW - 52;
+        autoSpeed = clamp(Math.round(worldW * 0.34), 210, 300);
+
+        // Space obstacles beyond one full jump arc so both auto-hops always land cleanly
+        const span = Math.max(240, portalX - 150);
+        const jumpAirTime = (2 * Math.abs(JUMP_VEL)) / GRAVITY;
+        const minJumpGap = Math.ceil(jumpAirTime * autoSpeed + 28);
+        const crateX = Math.round(140 + span * 0.34);
+        const rockX = Math.min(portalX - 68, Math.max(Math.round(140 + span * 0.78), crateX + minJumpGap));
+
+        scenery = [
+            { k: 'house1', x: 54, s: 0.62, layer: 0 },
+            { k: 'lamp', x: 108, s: 0.66, layer: 0 },
+            { k: 'tree1', x: 148, s: 0.68, layer: 0 },
+            { k: 'bush', x: Math.round(140 + span * 0.16), s: 0.8, layer: 0 },
+            { k: 'pine', x: Math.round(140 + span * 0.56), s: 0.72, layer: 0 },
+            { k: 'crate', x: crateX, s: 0.75, layer: 1 },
+            { k: 'tree2', x: Math.round((crateX + rockX) / 2), s: 0.68, layer: 0 },
+            { k: 'rock', x: rockX, s: 0.75, layer: 1 },
+            { k: 'tree3', x: Math.min(portalX - 76, Math.round(140 + span * 0.88)), s: 0.66, layer: 0 },
+            { k: 'lamp', x: portalX - 42, s: 0.66, layer: 0 },
+        ];
+
+        jumpTriggers = [crateX - 28, rockX - 26];
+
+        coins = [
+            { x: crateX - 18, y: GROUND_Y - 28, taken: false },
+            { x: crateX, y: GROUND_Y - 38, taken: false },
+            { x: crateX + 18, y: GROUND_Y - 28, taken: false },
+            { x: rockX, y: GROUND_Y - 32, taken: false },
+        ];
+    }
+
+    function resize() {
+        const rect = stage.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        scale = rect.height / WORLD_H;
+        viewW = Math.max(200, rect.width / scale);
+        canvas.width = Math.max(1, Math.round(rect.width * dpr));
+        canvas.height = Math.max(1, Math.round(rect.height * dpr));
+        const prevRatio = worldW > 0 ? player.x / worldW : 0;
+        buildWorld();
+        if (!autoRun && !warping && prevRatio <= 0.15) {
+            player.x = 64;
+        } else {
+            player.x = clamp(player.x, 24, portalX - 16);
+        }
+        camX = clamp(player.x - viewW * 0.34, 0, Math.max(0, worldW - viewW));
+        render();
+    }
+
+    function resetStage() {
+        autoRun = false;
+        warping = false;
+        warpElapsed = 0;
+        warpNavigated = false;
+        keys.left = false;
+        keys.right = false;
+        activePointerId = null;
+        pointerDragged = false;
+        dragDir = 0;
+        player.x = 64;
+        player.y = GROUND_Y;
+        player.vx = 0;
+        player.vy = 0;
+        player.facing = 1;
+        player.grounded = true;
+        player.landTimer = 0;
+        player.clip = 'idle';
+        player.frameTime = 0;
+        particles = [];
+        coins.forEach((c) => { c.taken = false; });
+        camX = 0;
+        stage.classList.remove('is-active', 'is-warping');
+        render();
+        syncLoop();
+    }
+
+    function spawnParticles(x, y, count, gold) {
+        for (let i = 0; i < count; i += 1) {
+            const angle = gold
+                ? (Math.PI * 2 * i) / count + Math.random() * 0.4
+                : -Math.PI * (0.2 + Math.random() * 0.6);
+            const speed = gold ? 28 + Math.random() * 34 : 14 + Math.random() * 24;
+            particles.push({
+                x,
+                y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed - (gold ? 18 : 6),
+                life: 0,
+                max: gold ? 0.42 : 0.28,
+                size: gold ? 2 : 1.5,
+                gold,
+            });
+        }
+    }
+
+    function triggerJump() {
+        if (!player.grounded || warping) return;
+        player.vy = JUMP_VEL;
+        player.grounded = false;
+        player.clip = 'jump';
+        player.frameTime = 0;
+        spawnParticles(player.x, GROUND_Y, 4, false);
+    }
+
+    function navigateToTarget() {
+        if (warpNavigated) return;
+        warpNavigated = true;
+        window.location.assign(TARGET_URL);
+    }
+
+    function startCrossing() {
+        if (warping) return;
+        if (reducedMotion.matches) {
+            navigateToTarget();
+            return;
+        }
+        loadAssets();
+        if (paused) {
+            paused = false;
+            syncPauseButton();
+        }
+        autoRun = true;
+        stage.classList.add('is-active');
+        announceToScreenReader('Crossing into hello_world');
+        syncLoop();
+    }
+
+    function beginWarp() {
+        if (warping) return;
+        warping = true;
+        warpElapsed = 0;
+        autoRun = false;
+        player.vx = 0;
+        spawnParticles(portalX, GROUND_Y - 26, 12, true);
+        stage.classList.add('is-warping');
+    }
+
+    function step(dt) {
+        elapsed += dt;
+
+        // Advance warp delay only across eligible animated frames so Pause/off-screen suspends it
+        if (warping) {
+            warpElapsed += dt;
+            if (warpElapsed >= WARP_DURATION) {
+                navigateToTarget();
+            }
+        }
+
+        // Determine desired horizontal direction
+        let moveDir = 0;
+        if (warping) {
+            moveDir = 0;
+        } else if (autoRun) {
+            moveDir = 1;
+        } else if (dragDir !== 0) {
+            moveDir = dragDir;
+        } else if (keys.right && !keys.left) {
+            moveDir = 1;
+        } else if (keys.left && !keys.right) {
+            moveDir = -1;
+        }
+
+        const speed = autoRun ? autoSpeed : 185;
+        player.vx = moveDir * speed;
+        if (moveDir !== 0) {
+            player.facing = moveDir;
+            stage.classList.add('is-active');
+        }
+
+        // Auto-hop over obstacles during auto-run so the hero collects the coin arc
+        if (autoRun && player.grounded) {
+            for (let i = 0; i < jumpTriggers.length; i += 1) {
+                const tx = jumpTriggers[i];
+                if (player.x >= tx - 8 && player.x <= tx + 10) {
+                    triggerJump();
+                    break;
+                }
+            }
+        }
+
+        const prevX = player.x;
+        player.x = clamp(player.x + player.vx * dt, 22, portalX);
+
+        if (!player.grounded) {
+            player.vy += GRAVITY * dt;
+            player.y += player.vy * dt;
+            if (player.y >= GROUND_Y) {
+                player.y = GROUND_Y;
+                player.vy = 0;
+                player.grounded = true;
+                player.landTimer = 0.12;
+                spawnParticles(player.x, GROUND_Y, 4, false);
+            }
+        } else if (player.landTimer > 0) {
+            player.landTimer = Math.max(0, player.landTimer - dt);
+        }
+
+        // Running heel dust
+        if (player.grounded && Math.abs(player.vx) > 20) {
+            player.dustTimer += dt;
+            if (player.dustTimer >= 0.14) {
+                player.dustTimer = 0;
+                spawnParticles(player.x - player.facing * 8, GROUND_Y, 2, false);
+            }
+        }
+
+        // Choose sprite clip
+        let nextClip = 'idle';
+        if (!player.grounded) {
+            nextClip = player.vy < -30 ? 'jump' : 'fall';
+        } else if (player.landTimer > 0 && Math.abs(player.vx) < 10) {
+            nextClip = 'land';
+        } else if (Math.abs(player.vx) > 10) {
+            nextClip = 'run';
+        }
+        if (nextClip !== player.clip) {
+            player.clip = nextClip;
+            player.frameTime = 0;
+        } else {
+            player.frameTime += dt;
+        }
+
+        // Coin pickup
+        for (let i = 0; i < coins.length; i += 1) {
+            const c = coins[i];
+            if (c.taken) continue;
+            const dx = player.x - c.x;
+            const dy = (player.y - 20) - c.y;
+            if (dx * dx + dy * dy < 20 * 20) {
+                c.taken = true;
+                spawnParticles(c.x, c.y, 7, true);
+            }
+        }
+
+        // Smooth side-scrolling camera follow
+        const maxCam = Math.max(0, worldW - viewW);
+        const targetCam = clamp(player.x - viewW * 0.34, 0, maxCam);
+        camX += (targetCam - camX) * Math.min(1, dt * 7.5);
+
+        // Update particles
+        for (let i = particles.length - 1; i >= 0; i -= 1) {
+            const p = particles[i];
+            p.life += dt;
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.vy += 120 * dt;
+            if (p.life >= p.max) particles.splice(i, 1);
+        }
+
+        // Enter portal only on an active rightward step into the archway (never from resize clamping)
+        if (!warping && player.vx > 0 && player.x > prevX && player.x >= portalX - 10) {
+            beginWarp();
+        }
+    }
+
+    function drawParallaxStrip(img, sy, sh, drawY, drawH, rate, drift) {
+        if (!img || !img.complete || !img.naturalWidth) return;
+        const tileW = Math.round((img.naturalWidth * drawH) / sh);
+        if (tileW <= 0) return;
+        let offset = -((camX * rate + drift) % tileW);
+        if (offset > 0) offset -= tileW;
+        for (let x = offset; x < viewW; x += tileW) {
+            ctx.drawImage(img, 0, sy, img.naturalWidth, sh, Math.floor(x), drawY, tileW + 1, drawH);
+        }
+    }
+
+    function drawProp(name, worldX, groundY, propScale) {
+        const img = images.props;
+        const r = PROPS[name];
+        if (!img || !img.complete || !img.naturalWidth || !r) return;
+        const dw = Math.round(r.w * propScale);
+        const dh = Math.round(r.h * propScale);
+        const sx = Math.round(worldX - camX - dw / 2);
+        if (sx + dw < -16 || sx > viewW + 16) return;
+        ctx.drawImage(img, r.x, r.y, r.w, r.h, sx, Math.round(groundY - dh), dw, dh);
+    }
+
+    function render() {
+        ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
+        ctx.imageSmoothingEnabled = false;
+        ctx.clearRect(0, 0, viewW, WORLD_H);
+
+        // 1. Sky + sun (bg_side_0.png) — keep exact 1:1 aspect ratio so sun stays circular
+        if (images.bg0?.complete && images.bg0.naturalWidth) {
+            const img = images.bg0;
+            const sy = 150;
+            const sh = img.naturalHeight - sy;
+            const drawH = GROUND_Y + 2;
+            const drawW = Math.round((img.naturalWidth * drawH) / sh);
+            // Stretch a clean cloud/sun-free sky column across the full viewport first
+            ctx.drawImage(img, img.naturalWidth - 16, sy, 16, sh, 0, 0, viewW, drawH);
+            const sunX = Math.round(viewW * 0.12 - camX * 0.06);
+            ctx.drawImage(img, 0, sy, img.naturalWidth, sh, sunX, 0, drawW, drawH);
+        }
+
+        // 2. Parallax clouds, distant mountains, pine treeline
+        drawParallaxStrip(images.bg1, 155, 220, 4, 52, 0.12, elapsed * 5);
+        drawParallaxStrip(images.bg2, 330, 182, GROUND_Y - 48, 50, 0.24, 0);
+        drawParallaxStrip(images.bg3, 386, 126, GROUND_Y - 30, 32, 0.44, 0);
+
+        // 3. Background scenery props
+        scenery.forEach((p) => {
+            if (p.layer === 0) drawProp(p.k, p.x, GROUND_Y + 1, p.s);
+        });
+
+        // 4. Destination portal (p_side) with subtle pulsing aura
+        const portalScreenX = Math.round(portalX - camX);
+        if (portalScreenX > -60 && portalScreenX < viewW + 60) {
+            const pulse = 0.22 + 0.12 * Math.sin(elapsed * 3.6);
+            ctx.save();
+            const grad = ctx.createRadialGradient(
+                portalScreenX, GROUND_Y - 26, 4,
+                portalScreenX, GROUND_Y - 26, 36
+            );
+            grad.addColorStop(0, `rgba(130, 240, 180, ${pulse + 0.18})`);
+            grad.addColorStop(1, 'rgba(130, 240, 180, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(portalScreenX, GROUND_Y - 26, 36, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            drawProp('p_side', portalX, GROUND_Y + 1, 0.86);
+
+            // Pixel signpost label floating gently above portal
+            const bob = Math.round(Math.sin(elapsed * 2.8) * 1.5);
+            ctx.save();
+            ctx.font = '600 8px ui-monospace, Menlo, monospace';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = 'rgba(12, 16, 28, 0.72)';
+            ctx.fillRect(portalScreenX - 31, GROUND_Y - 70 + bob, 62, 12);
+            ctx.fillStyle = '#f5f4ef';
+            ctx.fillText('hello_world', portalScreenX, GROUND_Y - 61 + bob);
+            ctx.restore();
+        }
+
+        // 5. Grass + dirt ground tiles (tiles.png row 3: cols 0-2 grass top, 3-5 dirt fill)
+        if (images.tiles?.complete && images.tiles.naturalWidth) {
+            const tile = 16;
+            // Solid soil backing sampled from tiles.png prevents subpixel seams at fractional zoom
+            ctx.drawImage(images.tiles, 52, 54, 8, 8, 0, GROUND_Y + 4, viewW, WORLD_H - GROUND_Y);
+            const startCol = Math.floor(camX / tile);
+            const endCol = Math.ceil((camX + viewW) / tile) + 1;
+            for (let col = startCol; col <= endCol; col += 1) {
+                const x0 = Math.floor(col * tile - camX);
+                const w = Math.floor((col + 1) * tile - camX) - x0;
+                const topIdx = ((col % 3) + 3) % 3;
+                const fillIdx = 3 + (((col * 2) % 3 + 3) % 3);
+                ctx.drawImage(images.tiles, topIdx * tile, 48, tile, tile, x0, GROUND_Y, w, tile);
+                ctx.drawImage(images.tiles, fillIdx * tile, 48, tile, tile, x0, GROUND_Y + tile, w, tile);
+            }
+        }
+
+        // 6. Midground obstacle props (crate, rock) + bobbing coins
+        scenery.forEach((p) => {
+            if (p.layer === 1) drawProp(p.k, p.x, GROUND_Y + 1, p.s);
+        });
+
+        coins.forEach((c, idx) => {
+            if (c.taken) return;
+            const bob = Math.sin(elapsed * 4.2 + idx * 0.9) * 2.5;
+            drawProp('coin', c.x, c.y + 6 + bob, 0.72);
+        });
+
+        // 7. Player character sprite (assets/hello_world/side.png, 96x96 HD cells)
+        if (images.side?.complete && images.side.naturalWidth) {
+            const clip = CLIPS[player.clip] || CLIPS.idle;
+            const rawIdx = Math.floor(player.frameTime * clip.fps);
+            const frameSlot = clip.loop
+                ? rawIdx % clip.frames.length
+                : Math.min(rawIdx, clip.frames.length - 1);
+            const frameId = clip.frames[frameSlot];
+            const col = frameId % 8;
+            const row = Math.floor(frameId / 8);
+
+            const px = Math.round(player.x - camX);
+            const py = Math.round(player.y);
+
+            // Ground contact shadow
+            const heightOff = Math.max(0, GROUND_Y - player.y);
+            const shadowScale = Math.max(0.45, 1 - heightOff / 75);
+            ctx.save();
+            ctx.fillStyle = 'rgba(12, 16, 28, 0.28)';
+            ctx.beginPath();
+            ctx.ellipse(px, GROUND_Y + 1, 10 * shadowScale, 2.5 * shadowScale, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            ctx.save();
+            ctx.translate(px, py + 1);
+            if (player.facing < 0) ctx.scale(-1, 1);
+            const warpShrink = warping ? 0.78 : 1;
+            ctx.scale(warpShrink, warpShrink);
+            ctx.drawImage(
+                images.side,
+                col * SPRITE_CELL,
+                row * SPRITE_CELL,
+                SPRITE_CELL,
+                SPRITE_CELL,
+                -SPRITE_DRAW / 2,
+                -SPRITE_DRAW,
+                SPRITE_DRAW,
+                SPRITE_DRAW
+            );
+            ctx.restore();
+        }
+
+        // 8. Pixel dust & coin-sparkle particles
+        particles.forEach((p) => {
+            const alpha = Math.max(0, 1 - p.life / p.max);
+            ctx.fillStyle = p.gold
+                ? `rgba(255, 224, 122, ${alpha})`
+                : `rgba(235, 228, 214, ${alpha * 0.8})`;
+            ctx.fillRect(Math.round(p.x - camX), Math.round(p.y), p.size, p.size);
+        });
+    }
+
+    function resolveReducedMotion() {
+        if (!reducedMotion.matches || (!autoRun && !warping)) return false;
+        autoRun = false;
+        warping = false;
+        if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+        }
+        navigateToTarget();
+        return true;
+    }
+
+    function frame(ts) {
+        rafId = 0;
+        if (resolveReducedMotion()) return;
+        if (!shouldAnimate()) return;
+        const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+        lastTs = ts;
+        step(dt);
+        render();
+        rafId = requestAnimationFrame(frame);
+    }
+
+    function shouldAnimate() {
+        return inView && !document.hidden && !paused && !reducedMotion.matches;
+    }
+
+    function syncLoop() {
+        if (resolveReducedMotion()) return;
+        if (shouldAnimate()) {
+            if (!rafId) {
+                lastTs = 0;
+                rafId = requestAnimationFrame(frame);
+            }
+        } else if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+        }
+    }
+
+    // Click / tap stage -> auto-run across scrolling world into hello_world;
+    // horizontal drag -> steer character manually. Track initiating pointerId only.
+    stage.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 || warping || activePointerId !== null) return;
+        activePointerId = e.pointerId;
+        pointerStartX = e.clientX;
+        pointerDragged = false;
+        dragDir = 0;
+    });
+
+    stage.addEventListener('pointermove', (e) => {
+        if (activePointerId !== e.pointerId || warping) return;
+        const dx = e.clientX - pointerStartX;
+        if (Math.abs(dx) > 12) {
+            if (!pointerDragged) {
+                try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+            }
+            pointerDragged = true;
+            autoRun = false;
+            dragDir = dx > 0 ? 1 : -1;
+            syncLoop();
+        }
+    });
+
+    const clearPointer = (pointerId) => {
+        if (pointerId !== null) {
+            try {
+                if (stage.hasPointerCapture && stage.hasPointerCapture(pointerId)) {
+                    stage.releasePointerCapture(pointerId);
+                }
+            } catch (_) {}
+        }
+        activePointerId = null;
+        pointerDragged = false;
+        dragDir = 0;
+    };
+
+    const isInsideStage = (e) => {
+        const r = stage.getBoundingClientRect();
+        return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    };
+
+    window.addEventListener('pointerup', (e) => {
+        if (activePointerId !== e.pointerId) return;
+        const wasDrag = pointerDragged;
+        const releasedInside = isInsideStage(e);
+        clearPointer(e.pointerId);
+        if (!wasDrag && releasedInside) {
+            stage.focus({ preventScroll: true });
+            startCrossing();
+        }
+    });
+
+    window.addEventListener('pointercancel', (e) => {
+        if (activePointerId !== e.pointerId) return;
+        clearPointer(e.pointerId);
+    });
+
+    // Keyboard play when stage is focused
+    stage.addEventListener('keydown', (e) => {
+        if (warping) return;
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+            e.preventDefault();
+            keys.right = true;
+            syncLoop();
+        } else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+            e.preventDefault();
+            autoRun = false;
+            keys.left = true;
+            syncLoop();
+        } else if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+            e.preventDefault();
+            triggerJump();
+            syncLoop();
+        } else if (e.key === 'Enter') {
+            e.preventDefault();
+            startCrossing();
+        }
+    });
+
+    stage.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
+    });
+
+    stage.addEventListener('blur', () => {
+        keys.left = false;
+        keys.right = false;
+        dragDir = 0;
+    });
+
+    // Direct link also triggers the crossing animation unless opened in a new tab or reduced motion
+    if (enterLink) {
+        enterLink.addEventListener('click', (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            if (reducedMotion.matches || warping) return;
+            e.preventDefault();
+            stage.scrollIntoView({ block: 'nearest' });
+            stage.focus({ preventScroll: true });
+            startCrossing();
+        });
+    }
+
+    if (pauseBtn) {
+        syncPauseButton();
+        pauseBtn.addEventListener('click', () => {
+            paused = !paused;
+            syncPauseButton();
+            syncLoop();
+        });
+    }
+
+    document.addEventListener('visibilitychange', syncLoop);
+    if (reducedMotion.addEventListener) {
+        reducedMotion.addEventListener('change', () => {
+            if (resolveReducedMotion()) return;
+            render();
+            syncLoop();
+        });
+    }
+    window.addEventListener('resize', debounce(resize, 150), { passive: true });
+    window.addEventListener('pageshow', (e) => {
+        if (e.persisted || warping) resetStage();
+    });
+
+    // Load assets lazily when approaching the footer, and animate only while visible
+    if ('IntersectionObserver' in window) {
+        const loader = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+                loadAssets();
+                loader.disconnect();
+            }
+        }, { rootMargin: '400px 0px' });
+        loader.observe(portalWrap);
+
+        const runner = new IntersectionObserver((entries) => {
+            inView = entries.some((entry) => entry.isIntersecting);
+            if (inView) loadAssets();
+            syncLoop();
+        }, { threshold: 0.05 });
+        runner.observe(stage);
+    } else {
+        inView = true;
+        loadAssets();
+    }
+
+    resize();
 }
