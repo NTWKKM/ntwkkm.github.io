@@ -2,23 +2,72 @@
   {
     "date": "2 Dec",
     "title": "A normal urinalysis does not rule out ureteral stones: Evidence from a CT-confirmed emergency department cohort.",
-    "comment": "เตือนแพทย์ว่าผล UA ปกติไม่ช่วย exclude นิ่วในทางเดินปัสสาวะ ต้องระวังการสั่ง CT ให้เหมาะสม",
+    "comment": "เตือนแพทย์อย่าใช้ผล urinalysis ปกติมาตัดประเด็นนิ่วในท่อไตทิ้งในผู้ป่วยที่สงสัย",
     "pmid": "43116662",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43116662/"
   },
   {
     "date": "2 Dec",
     "title": "Emergency department visits for alleged spiking: a prospective analytical study.",
-    "comment": "ข้อมูลสถานการณ์และแนวทางการจัดการผู้ป่วยสงสัยถูกวางยาใน ER ซึ่งมีความสำคัญทางนิติเวช",
+    "comment": "ข้อมูลสถานการณ์การได้รับยาแฝง (spiking) ในผู้ป่วยฉุกเฉิน ช่วยในการคัดกรองและประเมินความเสี่ยง",
     "pmid": "43117769",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43117769/"
   },
   {
     "date": "2 Dec",
+    "title": "Improving In-Hospital Cardiac Arrest Teamwork and Guideline Adherence Through a Novel Nurse Leader Role and Preassigned Nurse Roles.",
+    "comment": "การกำหนดบทบาทพยาบาลหัวหน้าทีมช่วยเพิ่มคุณภาพการทำ CPR และการปฏิบัติตาม Guideline",
+    "pmid": "43118190",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43118190/"
+  },
+  {
+    "date": "2 Dec",
+    "title": "Reducing Antibiotic Administration Delays for Hospitalized Patients: Experience of a Sepsis Response Team.",
+    "comment": "แนวทางการลด Delay ของยาปฏิชีวนะในผู้ป่วย Sepsis โดยใช้ทีมตอบโต้ฉุกเฉิน",
+    "pmid": "43118187",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43118187/"
+  },
+  {
+    "date": "2 Dec",
     "title": "Prehospital Pharmacologic Bundle Adherence and Outcomes in Suspected ST-Segment Elevation Myocardial Infarction.",
-    "comment": "เน้นย้ำความสำคัญของการทำตาม bundle การรักษาในขั้นตอน prehospital เพื่อเพิ่มโอกาสรอดชีวิตผู้ป่วย STEMI",
+    "comment": "ยืนยันความสำคัญของการทำตาม Bundle ยาในภาวะ STEMI เพื่อผลลัพธ์ที่ดีขึ้น",
     "pmid": "43117731",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43117731/"
+  },
+  {
+    "date": "2 Dec",
+    "title": "The mediastinum in crisis: a structure-based CT approach to acute mediastinal syndromes.",
+    "comment": "สรุปแนวทางการอ่าน CT เพื่อวินิจฉัยภาวะวิกฤตในช่องอกแบบรวดเร็วและแม่นยำ",
+    "pmid": "43117681",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43117681/"
+  },
+  {
+    "date": "2 Dec",
+    "title": "Delirium in the emergency department (III): ten things to do.",
+    "comment": "แนวทางปฏิบัติ 10 ประการสำหรับจัดการภาวะ Delirium ในห้องฉุกเฉิน",
+    "pmid": "43117684",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43117684/"
+  },
+  {
+    "date": "2 Dec",
+    "title": "Prognostic Performance of the Composite Acidosis Score in Septic Shock: A Multicenter Retrospective Validation from a Low- and Middle-Income Country.",
+    "comment": "ใช้คะแนน Composite Acidosis ช่วยพยากรณ์ความรุนแรงใน Septic Shock ได้แม่นยำขึ้น",
+    "pmid": "43117898",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43117898/"
+  },
+  {
+    "date": "2 Dec",
+    "title": "Large language models can disambiguate opioid slang on social media.",
+    "comment": "เทคโนโลยี AI ช่วยแปลคำสแลงยาเสพติด เพิ่มประสิทธิภาพการเฝ้าระวังผู้ป่วย Overdose",
+    "pmid": "43118125",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43118125/"
+  },
+  {
+    "date": "2 Dec",
+    "title": "Authors' reply to comment on \"evaluating clinical characteristics and outcomes associated with body stuffers presenting to the emergency department: a five-year retrospective analysis from a United States Poison Center\".",
+    "comment": "ข้อมูลเพิ่มเติมสำคัญเกี่ยวกับการจัดการผู้ป่วย Body stuffer ใน ER",
+    "pmid": "43118270",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43118270/"
   },
   {
     "date": "2 Dec",
@@ -40,20 +89,6 @@
     "comment": "หลักฐานสำคัญในการตัดสินใจป้องกัน stroke ในผู้ป่วยที่มีประวัติเลือดออกในสมองและมีความเสี่ยง AF",
     "pmid": "43117552",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43117552/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Delirium in the emergency department (III): ten things to do.",
-    "comment": "สรุป 10 สิ่งที่ต้องทำในการจัดการภาวะเพ้อเฉียบพลันใน ER ช่วยให้การดูแลเป็นระบบมากขึ้น",
-    "pmid": "43117684",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43117684/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "The mediastinum in crisis: a structure-based CT approach to acute mediastinal syndromes.",
-    "comment": "ช่วยให้การแปลผล CT mediastinum ในภาวะวิกฤตทำได้แม่นยำและรวดเร็วขึ้นตามแนวทางโครงสร้างทางกายวิภาค",
-    "pmid": "43117681",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43117681/"
   },
   {
     "date": "2 Dec",
@@ -453,40 +488,5 @@
     "comment": "ข้อมูลลักษณะทางคลินิกและผลลัพธ์การรักษาผู้ป่วยงูทะเลกัดในไทย ช่วยแนวทางการดูแลภาวะฉุกเฉิน",
     "pmid": "43083734",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43083734/"
-  },
-  {
-    "date": "26 Nov",
-    "title": "Multicenter prospective study comparing ultra-low-dose CT, conventional radiography, and standard-dose CT for fracture detection in traumatology.",
-    "comment": "Ultra-low-dose CT แม่นยำเทียบเท่า CT ปกติในการตรวจกระดูกหัก ช่วยลดปริมาณรังสีสะสมในผู้ป่วย trauma",
-    "pmid": "43084062",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43084062/"
-  },
-  {
-    "date": "26 Nov",
-    "title": "Reperfusion status and clinical outcomes in patients with middle cerebral artery M2 occlusion undergoing endovascular treatment.",
-    "comment": "ยืนยันผลลัพธ์ทางคลินิกของการทำ EVT ในผู้ป่วย acute stroke จาก MCA M2 occlusion ที่เปิดหลอดเลือดได้สำเร็จ",
-    "pmid": "43084068",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43084068/"
-  },
-  {
-    "date": "26 Nov",
-    "title": "Adjunctive Intra-Arterial Thrombolysis After Successful Endovascular Thrombectomy for Acute Ischemic Stroke: A Systematic Review, Meta-Analysis, and Trial Sequential Analysis.",
-    "comment": "การให้ยาละลายลิ่มเลือดทางข้อต่อหลอดเลือดเสริมหลังทำ EVT สำเร็จช่วยฟื้นฟูระบบประสาทได้ดียิ่งขึ้น",
-    "pmid": "43083410",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43083410/"
-  },
-  {
-    "date": "26 Nov",
-    "title": "Acute Pesticide Poisoning in Emergency Care: An Eight-Year Retrospective Analysis of Clinical Patterns and Outcomes.",
-    "comment": "วิเคราะห์รูปแบบอาการและผลลัพธ์พิษสารเคมีกำจัดศัตรูพืชฉุกเฉิน ช่วยประเมินความเสี่ยงและรักษาได้ทันท่วงที",
-    "pmid": "43083272",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43083272/"
-  },
-  {
-    "date": "26 Nov",
-    "title": "Natural Course and Progression of Acute Urticaria to Chronic Urticaria: A Prospective Emergency Department Study.",
-    "comment": "การศึกษาพฤติกรรมการดำเนินโรคของลมพิษเฉียบพลันใน ER เพื่อหาปัจจัยทำนายการเปลี่ยนเป็นลมพิษเรื้อรัง",
-    "pmid": "43082820",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43082820/"
   }
 ]
