@@ -1,5 +1,75 @@
 [
   {
+    "date": "4 Dec",
+    "title": "Angiotensin II Successfully Utilized in a Case of Dihydropyridine Calcium-Channel Blocker Overdose.",
+    "comment": "รายงานการใช้ Angiotensin II รักษาภาวะพิษจาก CCB เกินขนาดที่ดื้อต่อการรักษามาตรฐาน เพิ่มทางเลือกในเคสวิกฤต",
+    "pmid": "43128514",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43128514/"
+  },
+  {
+    "date": "4 Dec",
+    "title": "Mixed Cardiogenic-Vasodilatory Shock: Recognition, Assessment and Management.",
+    "comment": "สรุปแนวทางวินิจฉัยและจัดการภาวะช็อกผสม (cardiogenic-vasodilatory) ซึ่งเป็นความท้าทายใน ER",
+    "pmid": "43130343",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43130343/"
+  },
+  {
+    "date": "4 Dec",
+    "title": "Coil-Only Middle Meningeal Artery Embolization for Chronic Subdural Hematoma at High Risk of Reoperation: A Single-Center Retrospective Comparative Cohort Study.",
+    "comment": "ทางเลือกการรักษาสมัยใหม่สำหรับผู้ป่วย subdural hematoma เรื้อรังที่เสี่ยงต่อการผ่าตัดซ้ำ",
+    "pmid": "43128401",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43128401/"
+  },
+  {
+    "date": "4 Dec",
+    "title": "Motorcycle-based emergency medical response (motorlance) in reducing access time for elderly emergency patients: a comparative study with conventional ambulance services.",
+    "comment": "หลักฐานสนับสนุนการใช้รถจักรยานยนต์กู้ชีพเพื่อลดเวลาเข้าถึงผู้ป่วยฉุกเฉินในเขตเมืองที่มีการจราจรหนาจด",
+    "pmid": "43128641",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43128641/"
+  },
+  {
+    "date": "4 Dec",
+    "title": "The Nurse Intuition Patient Deterioration Scale Combined with the National Early Warning Score for Predicting Intensive Care Unit Admission Within 24 hours in Patients with Acute Poisoning: A Multicenter Prospective Cohort Study.",
+    "comment": "เครื่องมือช่วยทำนายการแย่ลงของผู้ป่วยพิษเฉียบพลันโดยใช้สัญชาตญาณพยาบาลร่วมกับ NEWS",
+    "pmid": "43129254",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43129254/"
+  },
+  {
+    "date": "4 Dec",
+    "title": "Beyond blood pressure: bedside recognition and assessment of hypoperfusion in heart failure.",
+    "comment": "เน้นการประเมินภาวะ hypoperfusion ที่หน้างานมากกว่าเพียงแค่ดูความดันโลหิตในผู้ป่วยหัวใจล้มเหลวเฉียบพลัน",
+    "pmid": "43128963",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43128963/"
+  },
+  {
+    "date": "4 Dec",
+    "title": "The implementation of prehospital whole blood transfusion programs at affiliate Level II and Level III trauma centers serving urban and rural populations: a community case study.",
+    "comment": "ข้อมูลการใช้เลือดครบส่วน (whole blood) ในหน่วยกู้ชีพ ช่วยเพิ่มโอกาสรอดชีวิตใน trauma",
+    "pmid": "43129103",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43129103/"
+  },
+  {
+    "date": "4 Dec",
+    "title": "Prehospital Assessment of Anaphylaxis and Epinephrine Indication by Emergency Life-Saving Technicians: Concordance with Physician Assessment in Japan.",
+    "comment": "การประเมินความแม่นยำของเจ้าหน้าที่กู้ชีพในการวินิจฉัยและตัดสินใจฉีดอะดรีนาลีนในผู้ป่วยแพ้รุนแรง",
+    "pmid": "43129890",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43129890/"
+  },
+  {
+    "date": "4 Dec",
+    "title": "Do Ultrasound Scans Change the Management of Adult Men Presenting With Acute Atraumatic Testicular Pain?",
+    "comment": "ประเมินความคุ้มค่าและผลต่อการรักษาจริงจากการทำอัลตราซาวด์ในผู้ป่วยปวดอัณฑะเฉียบพลัน",
+    "pmid": "43129487",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43129487/"
+  },
+  {
+    "date": "4 Dec",
+    "title": "Retatrutide toxicity from online purchases prior to approval for human use: a case series.",
+    "comment": "สัญญาณเตือนภัยอันตรายจากการใช้ยาลดน้ำหนักที่ยังไม่รับรองผ่านช่องทางออนไลน์ นำมาสู่ห้องฉุกเฉิน",
+    "pmid": "43130599",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43130599/"
+  },
+  {
     "date": "2 Dec",
     "title": "Association of perfusion index with high-acuity triage in the emergency department: a prospective cross-sectional study.",
     "comment": "Perfusion index (PI) อาจเป็นเครื่องมือช่วยคัดกรองผู้ป่วยวิกฤตได้แม่นยำขึ้นในแผนกฉุกเฉิน ช่วยประเมินภาวะช็อกได้ไว",
@@ -418,75 +488,5 @@
     "comment": "เทคนิคอุดหลอดเลือดในการทำ EVAR ฉุกเฉินสำหรับหลอดเลือดแดงใหญ่ในท้องแตก ช่วยลดอัตราแทรกซ้อน",
     "pmid": "43102541",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43102541/"
-  },
-  {
-    "date": "28 Nov",
-    "title": "Prognostic and diagnostic value of gelsolin in sepsis: a meta-analysis and systematic review.",
-    "comment": "ประเมิน Gelsolin เป็นตัวชี้วัดชีวภาพใหม่ทำนายความรุนแรงและอัตราตายในผู้ป่วย Sepsis",
-    "pmid": "43100933",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43100933/"
-  },
-  {
-    "date": "27 Nov",
-    "title": "Safety and Efficacy of Intravenous Thrombolysis after DOAC Use in Acute Ischemic Stroke: A Systematic Review and Meta-Analysis in Light of Current Guidelines.",
-    "comment": "ประเมินความปลอดภัยและประสิทธิผลของการให้ IV thrombolysis ในผู้ป่วย stroke ที่ได้รับ DOAC",
-    "pmid": "43095188",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43095188/"
-  },
-  {
-    "date": "27 Nov",
-    "title": "Should whole body CT be the default imaging technique in trauma?",
-    "comment": "ถกประเด็นสำคัญเรื่องการใช้ Whole-body CT เป็นมาตรฐานแรกในผู้ป่วย trauma ทุกราย ช่วยตัดสินใจส่งตรวจใน ER",
-    "pmid": "43096668",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43096668/"
-  },
-  {
-    "date": "27 Nov",
-    "title": "The VITAL_MCE Score: A Simple Model for Predicting Malignant Cerebral Edema After Anterior Circulation Large Vessel Occlusion.",
-    "comment": "เครื่องมือทำนายภาวะสมองบวมวิกฤตหลังเกิด LVO stroke ช่วยคัดแยกและวางแผนดูแลใน ER ได้เร็วขึ้น",
-    "pmid": "43095200",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43095200/"
-  },
-  {
-    "date": "27 Nov",
-    "title": "Retrospective Analysis of Simplified Compatibility Testing Process and Transfusion Adverse Reactions in Emergency Blood Transfusion.",
-    "comment": "ประเมินความปลอดภัยและอัตราการแพ้เลือดของกระบวนการตรวจความเข้ากันได้แบบรวดเร็วสำหรับการให้เลือดฉุกเฉิน",
-    "pmid": "43096088",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43096088/"
-  },
-  {
-    "date": "27 Nov",
-    "title": "Clinical predictors of hospital admission beyond imaging findings in older patients undergoing chest computed tomography in the emergency department: a retrospective cohort study.",
-    "comment": "ปัจจัยทางคลินิกช่วยทำนายการนอน รพ. ในผู้สูงอายุที่ทำ Chest CT ใน ER นอกเหนือจากผลภาพถ่ายรังสี",
-    "pmid": "43097566",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43097566/"
-  },
-  {
-    "date": "27 Nov",
-    "title": "Neurological severity at presentation, surgical timing and outcome after cauda equina syndrome: a retrospective cohort study.",
-    "comment": "ศึกษาความรุนแรงของระบบประสาทและระยะเวลาผ่าตัด Cauda Equina Syndrome เพื่อวางแผนส่งต่อฉุกเฉิน",
-    "pmid": "43097193",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43097193/"
-  },
-  {
-    "date": "27 Nov",
-    "title": "Non-operative management of penetrating abdominal trauma in a low-volume environment: a single center experience.",
-    "comment": "แนวทางการรักษา Penetrating Abdominal Trauma แบบไม่ผ่าตัดในโรงพยาบาลทั่วไป ช่วยประเมินเคสฉุกเฉิน",
-    "pmid": "43097167",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43097167/"
-  },
-  {
-    "date": "27 Nov",
-    "title": "Ceftriaxone versus amikacin for the treatment of complicated urinary tract infections: a target trial emulation study.",
-    "comment": "เปรียบเทียบประสิทธิผลของ Ceftriaxone และ Amikacin ใน cUTI เพื่อแนวทางการเลือกใช้ยาปฏิชีวนะใน ER",
-    "pmid": "43096859",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43096859/"
-  },
-  {
-    "date": "27 Nov",
-    "title": "Echocardiography in ARDS: beyond imaging, toward bedside decision-making.",
-    "comment": "การใช้ Echo ข้างเตียงประเมิน hemodynamics และช่วยตัดสินใจรักษาภาวะ ARDS ใน ER และ ICU",
-    "pmid": "43097150",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43097150/"
   }
 ]
