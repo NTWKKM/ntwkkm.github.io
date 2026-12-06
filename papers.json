@@ -1,6 +1,76 @@
 [
   {
     "date": "6 Dec",
+    "title": "Catecholamine-Sparing Effect and Survival Benefit of Anisodamine Hydrobromide in Septic Shock Patients.",
+    "comment": "ลดการใช้ Catecholamine และเพิ่มโอกาสรอดชีวิตใน Septic shock เป็นทางเลือกเสริมการรักษาที่น่าสนใจ",
+    "pmid": "43143611",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43143611/"
+  },
+  {
+    "date": "6 Dec",
+    "title": "Sodium-Glucose Cotransporter-2 Inhibitor-Associated Ketoacidosis in the Real World: Not a Rare Complication.",
+    "comment": "เตือนภัยภาวะ Ketoacidosis ในผู้ป่วยที่ใช้ยา SGLT2i แม้น้ำตาลไม่สูงมาก แพทย์ ER ต้องระวัง",
+    "pmid": "43144225",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43144225/"
+  },
+  {
+    "date": "6 Dec",
+    "title": "Rapidly Progressive Massive Subcutaneous Emphysema After Blunt Chest Trauma: Limitations of E-FAST and Emergency Blowhole Decompression.",
+    "comment": "ย้ำข้อจำกัด E-FAST ในภาวะ Subcutaneous emphysema รุนแรง และเทคนิคการจัดการภาวะฉุกเฉิน",
+    "pmid": "43143608",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43143608/"
+  },
+  {
+    "date": "6 Dec",
+    "title": "MRI reporting turnaround time in acute ischaemic stroke and its impact on thrombolysis decision-making and functional outcome: A retrospective cohort study from Qatar.",
+    "comment": "ชี้ให้เห็นว่าระยะเวลาการอ่าน MRI มีผลโดยตรงต่อการตัดสินใจให้ยาละลายลิ่มเลือดใน Stroke",
+    "pmid": "43143605",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43143605/"
+  },
+  {
+    "date": "6 Dec",
+    "title": "Surgical pulmonary embolectomy in high-risk pulmonary embolism: reconsidering its role in individualized reperfusion.",
+    "comment": "การพิจารณาบทบาทการผ่าตัด embolectomy ในรายที่เป็น High-risk PE เพื่อเป็นทางเลือกเพิ่มจากการใช้ยา",
+    "pmid": "43142148",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43142148/"
+  },
+  {
+    "date": "6 Dec",
+    "title": "Parsimonious and interpretable machine learning model for early prediction of acute kidney injury in acute respiratory distress syndrome: a multicenter development and validation study.",
+    "comment": "แบบจำลอง AI ช่วยทำนาย AKI ในผู้ป่วย ARDS ได้แม่นยำและช่วยปรับแผนการรักษาให้เหมาะสม",
+    "pmid": "43142128",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43142128/"
+  },
+  {
+    "date": "6 Dec",
+    "title": "Isotonitazene cardiorespiratory toxicity and antagonism by naloxone and nalmefene.",
+    "comment": "ข้อมูลสำคัญเรื่องฤทธิ์พิษของยา Isotonitazene และประสิทธิผลของ Naloxone/Nalmefene ในการแก้พิษ",
+    "pmid": "43143037",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43143037/"
+  },
+  {
+    "date": "6 Dec",
+    "title": "A Diagnostic-Focused Mobile Stroke Unit Model Integrated With Emergency Medical Services for Scalable Prehospital Stroke Care.",
+    "comment": "โมเดลรถ Mobile Stroke Unit ร่วมกับ EMS ช่วยย่นระยะเวลาการรักษาในภาวะ Stroke ฉุกเฉิน",
+    "pmid": "43142252",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43142252/"
+  },
+  {
+    "date": "6 Dec",
+    "title": "Increased Discordant Dual Target Mpox Virus PCR Results Reflect Emerging Clade 1b cases in the United States: Observations from the Clinical Laboratory.",
+    "comment": "การรายงานผล PCR ที่ไม่สอดคล้องกันอาจเป็นสัญญาณของ Mpox สายพันธุ์ Clade 1b ที่ระบาดใหม่",
+    "pmid": "43142733",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43142733/"
+  },
+  {
+    "date": "6 Dec",
+    "title": "Time to Definitive Care Predicts Mortality in Trauma Patients Requiring Blood Transfusion: A Subgroup Analysis of Interfacility Transfers to Rural Level I Trauma Centers.",
+    "comment": "ตอกย้ำว่าเวลาในการส่งตัวผู้ป่วย Trauma ที่เสียเลือดมากสัมพันธ์โดยตรงกับอัตราการเสียชีวิต",
+    "pmid": "43142240",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43142240/"
+  },
+  {
+    "date": "6 Dec",
     "title": "Impact of deploying a dedicated emergency department MRI scanner on emergency imaging utilization: an interrupted time-series analysis.",
     "comment": "การใช้ MRI ใน ER โดยเฉพาะช่วยลดระยะเวลาและเพิ่มประสิทธิภาพการวินิจฉัยภาวะฉุกเฉินได้ดีขึ้น",
     "pmid": "43140006",
@@ -418,75 +488,5 @@
     "comment": "การมี Chest Pain Center ที่มีมาตรฐานช่วยลดอัตราตายในผู้ป่วย PE เฉียบพลันอย่างมีนัยสำคัญ",
     "pmid": "43114607",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43114607/"
-  },
-  {
-    "date": "1 Dec",
-    "title": "Diagnostic performance of GPT-5.2 &#x131;nstant for pediatric elbow fracture detection on radiographs: a prospective single-center diagnostic accuracy study",
-    "comment": "AI รุ่นใหม่ช่วยคัดกรอง Pediatric elbow fracture ในฟิล์ม X-ray ได้แม่นยำ ลดความผิดพลาดในการอ่านผล",
-    "pmid": "43114152",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43114152/"
-  },
-  {
-    "date": "1 Dec",
-    "title": "Is performing a serum CK necessary in a child who presents with calf pain and new-onset tip-toeing in influenza season?",
-    "comment": "ให้ข้อมูลทางคลินิกเพื่อลดการเจาะเลือด CK ที่ไม่จำเป็นในเด็กที่มีอาการจากไข้หวัดใหญ่",
-    "pmid": "43113357",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43113357/"
-  },
-  {
-    "date": "1 Dec",
-    "title": "Physician Adoption of a Rapid Plasma-Based Biomarker Test for Mild Traumatic Brain Injury in a Level I Trauma Center",
-    "comment": "การใช้ Biomarker ในเลือดเพื่อประเมิน mTBI ช่วยลดการทำ CT scan โดยไม่จำเป็นใน ER ได้จริง",
-    "pmid": "43114768",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43114768/"
-  },
-  {
-    "date": "1 Dec",
-    "title": "Morphine in Acute Coronary Syndrome: Clinical Outcomes and Practical Implications for Bedside Decision-Making",
-    "comment": "ทบทวนข้อควรระวังการใช้ Morphine ใน ACS ป้องกันการรบกวนประสิทธิภาพของยาต้านเกล็ดเลือด",
-    "pmid": "43114923",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43114923/"
-  },
-  {
-    "date": "1 Dec",
-    "title": "When echocardiography disagrees: interpreting discordant findings in emergency decision-making",
-    "comment": "คำแนะนำเชิงปฏิบัติเมื่อผล Echo ใน ER ขัดแย้งกับอาการทางคลินิก ช่วยในการตัดสินใจในภาวะวิกฤต",
-    "pmid": "43114129",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43114129/"
-  },
-  {
-    "date": "30 Nov",
-    "title": "Does Bedside Urinalysis Predict Infected Obstruction in Emergency Department Patients with Renal Colic? A Retrospective Cohort Study.",
-    "comment": "ช่วยประเมินความแม่นยำของตรวจปัสสาวะข้างเตียงในการทำนายนิ่วอุดกั้นติดเชื้อในผู้ป่วย ER",
-    "pmid": "43106937",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43106937/"
-  },
-  {
-    "date": "30 Nov",
-    "title": "From Variation to Standardisation: An Electronic Health Record Intervention to Improve Risk Stratification and Admission Decisions in Acute Lower Gastrointestinal Bleeding.",
-    "comment": "ระบบ EHR ช่วยจัดกลุ่มความเสี่ยงและตัดสินใจรับผู้ป่วยภาวะเลือดออกในทางเดินอาหารส่วนล่างเฉียบพลัน",
-    "pmid": "43105960",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43105960/"
-  },
-  {
-    "date": "30 Nov",
-    "title": "Evaluating CTPA utilization and diagnostic effectiveness in patients with suspected pulmonary embolism: A retrospective observational study.",
-    "comment": "ประเมินความคุ้มค่าและประสิทธิภาพการส่ง CTPA เพื่อวินิจฉัยลิ่มเลือดอุดกั้นในปอดในภาวะฉุกเฉิน",
-    "pmid": "43106270",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43106270/"
-  },
-  {
-    "date": "30 Nov",
-    "title": "Activated Charcoal administration in the emergency department: Indications and tolerance.",
-    "comment": "ทบทวนข้อบ่งชี้และความปลอดภัยในการให้ผงถ่านกัมมันต์แก่ผู้ป่วยรับสารพิษใน ER",
-    "pmid": "43106437",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43106437/"
-  },
-  {
-    "date": "30 Nov",
-    "title": "Atrial Fibrillation in Patients Treated with Tirzepatide: A Systematic Review and Meta-analysis.",
-    "comment": "สัญญาณเตือนความเสี่ยงหัวใจเต้นพลิ้ว (AF) ในผู้ป่วยที่ใช้ยาลดน้ำหนักกลุ่ม Tirzepatide",
-    "pmid": "43106401",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43106401/"
   }
 ]
