@@ -1,5 +1,75 @@
 [
   {
+    "date": "11 Dec",
+    "title": "Vision-enabled ChatGPT for emergency thoracic trauma triage: Diagnostic accuracy compared to thoracic surgery consensus using representative computed tomography slices.",
+    "comment": "AI ช่วยคัดกรองบาดเจ็บทรวงอกผ่าน CT มีความแม่นยำสูง ช่วยลดภาระและเวลาใน ER",
+    "pmid": "43164294",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43164294/"
+  },
+  {
+    "date": "11 Dec",
+    "title": "Heat Stroke Management in the Emergency Department: A Protocolized Approach to Rapid Cooling.",
+    "comment": "สรุปโปรโตคอลการทำ Rapid Cooling ในผู้ป่วย Heat Stroke เพื่อประสิทธิภาพสูงสุดในการดูแล",
+    "pmid": "43164119",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43164119/"
+  },
+  {
+    "date": "11 Dec",
+    "title": "Construction and application of an RFID-based smart blood management system in the emergency department: a single-center quasi-experimental before-and-after study with historical controls.",
+    "comment": "ใช้ RFID ติดตามเลือดใน ER ช่วยลดความผิดพลาดและเพิ่มความรวดเร็วในการให้เลือดฉุกเฉิน",
+    "pmid": "43163739",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43163739/"
+  },
+  {
+    "date": "11 Dec",
+    "title": "Feasibility and operational performance of out-of-hospital ECPR delivered by a two-physician team: an 18-month observational cohort study.",
+    "comment": "พิสูจน์ความเป็นไปได้ของการทำ ECPR นอกโรงพยาบาลโดยทีมแพทย์ 2 คน เพื่อผลลัพธ์ที่ดีขึ้น",
+    "pmid": "43163856",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43163856/"
+  },
+  {
+    "date": "11 Dec",
+    "title": "Promising, but Is the Evidence Yet Sufficient for Clinical Adoption? Appraising an Artificial Intelligence-Electrocardiogram Model for Occlusion Myocardial Infarction in Swedish Emergency Departments.",
+    "comment": "เตือนสติการใช้ AI-ECG วินิจฉัย OMI ต้องรอบคอบ ข้อมูลยังไม่เพียงพอสำหรับการปรับเปลี่ยนมาตรฐานการรักษา",
+    "pmid": "43163482",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43163482/"
+  },
+  {
+    "date": "11 Dec",
+    "title": "[Prognostic power of Monocyte Distribution Width (MDW) for Predicting Bacteremia in patients seen in Emergency Departments due to infections].",
+    "comment": "MDW เป็นตัวบ่งชี้ที่มีศักยภาพสูงในการคาดการณ์ภาวะติดเชื้อในกระแสเลือดตั้งแต่ใน ER",
+    "pmid": "43164154",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43164154/"
+  },
+  {
+    "date": "11 Dec",
+    "title": "Clinical Characteristics and Outcomes of Carbon Monoxide Poisoning: A multicentre retrospective study in Oman",
+    "comment": "ข้อมูลระบาดวิทยาและการจัดการภาวะคาร์บอนมอนอกไซด์เป็นพิษ ช่วยอัปเดตแนวทางดูแลใน ER",
+    "pmid": "43163526",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43163526/"
+  },
+  {
+    "date": "11 Dec",
+    "title": "Early Antibiotic Exposure in Necrotizing Pancreatitis Is Associated With Higher Mortality and Complication Rates.",
+    "comment": "หลักฐานใหม่ชี้การให้ยาปฏิชีวนะเร็วเกินไปในตับอ่อนอักเสบรุนแรงอาจเพิ่มอัตราตาย ควรระวัง",
+    "pmid": "43163999",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43163999/"
+  },
+  {
+    "date": "11 Dec",
+    "title": "Ovarian Torsion: A Clinical Review of Diagnosis and Management.",
+    "comment": "สรุปการวินิจฉัยและจัดการภาวะบิดขั้วของรังไข่ที่กระชับและนำไปใช้ได้ทันที",
+    "pmid": "43165818",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43165818/"
+  },
+  {
+    "date": "11 Dec",
+    "title": "Pyogenic Liver Abscess: An Update on Epidemiology, Diagnosis, and Treatment.",
+    "comment": "อัปเดตการจัดการฝีในตับแบบเฉียบพลัน เน้นความแม่นยำในการเลือก antibiotic และการระบายหนอง",
+    "pmid": "43164821",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43164821/"
+  },
+  {
     "date": "6 Dec",
     "title": "Catecholamine-Sparing Effect and Survival Benefit of Anisodamine Hydrobromide in Septic Shock Patients.",
     "comment": "ลดการใช้ Catecholamine และเพิ่มโอกาสรอดชีวิตใน Septic shock เป็นทางเลือกเสริมการรักษาที่น่าสนใจ",
@@ -418,75 +488,5 @@
     "comment": "ข้อมูลเพิ่มเติมสำคัญเกี่ยวกับการจัดการผู้ป่วย Body stuffer ใน ER",
     "pmid": "43118270",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43118270/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Improving In-Hospital Cardiac Arrest Teamwork and Guideline Adherence Through a Novel Nurse Leader Role and Preassigned Nurse Roles.",
-    "comment": "กลยุทธ์การจัดทีมพยาบาลในภาวะ CPR ช่วยเพิ่มประสิทธิภาพการทำตาม Guideline ได้จริง",
-    "pmid": "43116190",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43116190/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Reducing Antibiotic Administration Delays for Hospitalized Patients: Experience of a Sepsis Response Team.",
-    "comment": "พิสูจน์แล้วว่าการมี Sepsis response team ช่วยลดเวลาการให้ยาปฏิชีวนะในผู้ป่วยติดเชื้อในกระแสเลือด",
-    "pmid": "43116187",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43116187/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Improved clinical outcomes after left atrial appendage occlusion in patients with prior intracranial hemorrhage: a global retrospective, propensity score-matched analysis.",
-    "comment": "หลักฐานสำคัญในการตัดสินใจป้องกัน stroke ในผู้ป่วยที่มีประวัติเลือดออกในสมองและมีความเสี่ยง AF",
-    "pmid": "43117552",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43117552/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Antimicrobial stewardship-led β-lactam allergy delabelling in hospitalized patients: a prospective implementation study.",
-    "comment": "การทำ delabelling ประวัติแพ้ยา beta-lactam ช่วยเพิ่มโอกาสการใช้ยาที่เหมาะสมและลดการใช้ยาต้านจุลชีพกลุ่มเสี่ยง",
-    "pmid": "43116328",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43116328/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Survival advantage in biological females with laboratory-confirmed COVID-19 infection: A retrospective cohort study using the Centers for Disease Control and Prevention Respiratory Virus Laboratory Emergency Department Network Surveillance database.",
-    "comment": "ข้อมูลพยากรณ์โรค COVID-19 ตามเพศสภาพ ช่วยในการประเมินความเสี่ยงและลำดับความสำคัญใน ER",
-    "pmid": "43118080",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43118080/"
-  },
-  {
-    "date": "1 Dec",
-    "title": "Simplifying NIV Failure Risk Assessment in the Emergency Department-A Retrospective Cohort Study on the Predictive Value of S/F and P/F Ratios",
-    "comment": "ใช้ค่า S/F ratio แทน P/F ratio ช่วยประเมินความเสี่ยง NIV ล้มเหลวใน ER ได้แม่นยำและรวดเร็วขึ้น",
-    "pmid": "43114882",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43114882/"
-  },
-  {
-    "date": "1 Dec",
-    "title": "Single Dose Amikacin for Uncomplicated Cystitis in the Emergency Department: A Prospective Observational Study",
-    "comment": "ยาฉีด Amikacin เข็มเดียวเป็นทางเลือกสำหรับ Uncomplicated cystitis ใน ER ช่วยเพิ่ม compliance และลดปัญหาดื้อยา",
-    "pmid": "43113596",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43113596/"
-  },
-  {
-    "date": "1 Dec",
-    "title": "Association between ED boarding time and antibiotic delays in patients with suspected sepsis",
-    "comment": "ยืนยันความสัมพันธ์เชิงลบระหว่าง ED boarding และ sepsis outcome เน้นความสำคัญของเวลาในการเริ่มยาปฏิชีวนะ",
-    "pmid": "43113391",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43113391/"
-  },
-  {
-    "date": "1 Dec",
-    "title": "Current Use and Safety Profile of Propofol and Ketofol in Acute and Emergency Care: A Systematic Review",
-    "comment": "สรุปความปลอดภัยของ Ketofol ใน ER ช่วยลดผลข้างเคียงจาก Propofol เดี่ยว เหมาะกับการทำหัตถการ",
-    "pmid": "43114081",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43114081/"
-  },
-  {
-    "date": "1 Dec",
-    "title": "Effectiveness of chest pain center accreditation on the in-hospital outcome of acute pulmonary embolism in China: findings from the Chinese cardiovascular association database",
-    "comment": "การมี Chest Pain Center ที่มีมาตรฐานช่วยลดอัตราตายในผู้ป่วย PE เฉียบพลันอย่างมีนัยสำคัญ",
-    "pmid": "43114607",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43114607/"
   }
 ]
