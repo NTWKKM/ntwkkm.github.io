@@ -1422,7 +1422,8 @@ html {
     font-size: var(--text-xs);
     line-height: 1.2;
     color: var(--color-field-ink);
-    background: var(--color-overlay);
+    background: var(--color-field-card);
+    border: 1px solid var(--color-field-rule);
     pointer-events: none;
     transition: opacity var(--dur-short) var(--ease-out);
 }

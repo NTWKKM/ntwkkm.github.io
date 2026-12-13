@@ -29,15 +29,15 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 | Ink 2 (Secondary) | `oklch(35% 0.024 252)` | `#334155` | `--color-ink-2` |
 | Muted (Meta Text) | `oklch(48% 0.02 250)` | `#475569` | `--color-muted` |
 | Rule (Border) | `oklch(89% 0.012 252)` | `#D8E0EC` | `--color-rule` |
-| Accent (Clinical Navy) | `oklch(41% 0.115 256)` | `#1E3A8A` | `--color-accent` |
-| On Accent | `oklch(99% 0.003 252)` | `#F8FAFC` | `--color-accent-ink` |
-| Accent Soft | `oklch(94.5% 0.024 254)` | `#E8EEF8` | `--color-accent-soft` |
-| Field (Deep Navy Band) | `oklch(25% 0.068 256)` | `#0F2347` | `--color-field` |
-| Field Ink | `oklch(98% 0.004 252)` | `#F8FAFC` | `--color-field-ink` |
+| Accent (Clinical Cerulean) | `oklch(52% 0.108 236)` | `#0672A1` | `--color-accent` |
+| On Accent | `oklch(99% 0.003 234)` | `#FAFCFD` | `--color-accent-ink` |
+| Accent Soft | `oklch(95% 0.026 232)` | `#DEF2FD` | `--color-accent-soft` |
+| Field (Airy Ice-Sky Band) | `oklch(92.5% 0.032 230)` | `#D2EBF8` | `--color-field` |
+| Field Ink | `oklch(26% 0.054 238)` | `#03273B` | `--color-field-ink` |
 | Mark (Signal Vermilion) | `oklch(57% 0.215 29)` | `#D9241B` | `--color-mark` |
 | Mark Text (Small Text) | `oklch(51% 0.2 29)` | `#C83B1E` | `--color-mark-text` |
 | Health (Status) | `oklch(55% 0.145 152)` | `#16A34A` | `--color-health` |
-| Focus Ring | `oklch(45% 0.125 256)` | `#1E40AF` | `--color-focus` |
+| Focus Ring | `oklch(55% 0.114 236)` | `#067AAE` | `--color-focus` |
 
 **Color Notes:** Authoritative values live in `shared.css` (`:root` and `[data-theme="dark"]`). Root page stylesheets (`index.css`, `blog.css`) must reference tokens only (`lint-css.js` enforces zero literal colours outside `shared.css`).
 

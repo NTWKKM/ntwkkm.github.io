@@ -1,4 +1,4 @@
-/* Design Tokens - Clinical Editorial (Navy & Slate + Signal Vermilion) */
+/* Design Tokens - Clinical Editorial (Cerulean Sky & Slate + Signal Vermilion) */
 /* Aligned with shared.css and design-system/ntwkkm/tokens.json */
 
 :root {
@@ -11,20 +11,20 @@
   --color-muted: oklch(48% 0.02 250);
   --color-rule: oklch(89% 0.012 252);
   --color-edge: oklch(68% 0.02 252);
-  --color-accent: oklch(41% 0.115 256);
-  --color-accent-hover: oklch(35% 0.11 256);
-  --color-accent-ink: oklch(99% 0.003 252);
-  --color-accent-soft: oklch(94.5% 0.024 254);
-  --color-field: oklch(25% 0.068 256);
-  --color-field-card: oklch(29% 0.068 256);
-  --color-field-ink: oklch(98% 0.004 252);
-  --color-field-rule: oklch(39% 0.06 256);
-  --color-field-dim: oklch(84% 0.022 252);
+  --color-accent: oklch(52% 0.108 236);
+  --color-accent-hover: oklch(46% 0.098 236);
+  --color-accent-ink: oklch(99% 0.003 234);
+  --color-accent-soft: oklch(95% 0.026 232);
+  --color-field: oklch(92.5% 0.032 230);
+  --color-field-card: oklch(98.5% 0.008 230);
+  --color-field-ink: oklch(26% 0.054 238);
+  --color-field-rule: oklch(81% 0.044 230);
+  --color-field-dim: oklch(41% 0.05 236);
   --color-mark: oklch(57% 0.215 29);
   --color-mark-hover: oklch(51% 0.215 29);
   --color-mark-text: oklch(51% 0.2 29);
   --color-health: oklch(55% 0.145 152);
-  --color-focus: oklch(45% 0.125 256);
+  --color-focus: oklch(55% 0.114 236);
 
   --font-display: "Radio Canada Big", "Sarabun", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Radio Canada", "Sarabun", ui-sans-serif, system-ui, sans-serif;
