@@ -322,7 +322,9 @@ const paletteState = {
     list: null,
     count: null,
     pageCommands: [],
-    cacheLoaded: false,
+    projectsLoaded: false,
+    papersLoaded: false,
+    loadingPromise: null,
     cachedProjects: [],
     cachedPapers: [],
     items: [],
@@ -392,14 +394,25 @@ function getBaseCommands() {
 }
 
 async function ensurePaletteData() {
-    if (paletteState.cacheLoaded) return;
-    paletteState.cacheLoaded = true;
-    const [projects, papers] = await Promise.all([
-        fetchWithFallback('./projects.json', [], 1),
-        fetchWithFallback('./papers.json', [], 1)
-    ]);
-    if (Array.isArray(projects)) paletteState.cachedProjects = projects;
-    if (Array.isArray(papers)) paletteState.cachedPapers = papers.slice(0, 24);
+    if (paletteState.projectsLoaded && paletteState.papersLoaded) return;
+    if (paletteState.loadingPromise) return paletteState.loadingPromise;
+    paletteState.loadingPromise = (async () => {
+        const [projects, papers] = await Promise.all([
+            paletteState.projectsLoaded ? null : fetchWithFallback('./projects.json', null, 1),
+            paletteState.papersLoaded ? null : fetchWithFallback('./papers.json', null, 1)
+        ]);
+        if (Array.isArray(projects)) {
+            paletteState.cachedProjects = projects;
+            paletteState.projectsLoaded = true;
+        }
+        if (Array.isArray(papers)) {
+            paletteState.cachedPapers = papers.slice(0, 24);
+            paletteState.papersLoaded = true;
+        }
+    })().finally(() => {
+        paletteState.loadingPromise = null;
+    });
+    return paletteState.loadingPromise;
 }
 
 function buildPaletteItems(query) {
@@ -449,6 +462,7 @@ function renderPalette() {
 
     if (!items.length) {
         paletteState.list.innerHTML = '<div class="cmd-empty">No matching tools, papers, or actions.</div>';
+        paletteState.input?.removeAttribute('aria-activedescendant');
         return;
     }
 
@@ -460,7 +474,7 @@ function renderPalette() {
             html.push(`<p class="cmd-group-label">${escapeHTML(item.group)}</p>`);
         }
         html.push(`
-            <button type="button" class="cmd-item" role="option" data-cmd-idx="${idx}" aria-selected="${idx === 0 ? 'true' : 'false'}">
+            <button type="button" class="cmd-item" id="cmd-opt-${idx}" role="option" data-cmd-idx="${idx}" aria-selected="${idx === 0 ? 'true' : 'false'}">
                 <span class="cmd-item-main">
                     <span class="cmd-item-title">${escapeHTML(item.title)}</span>
                     ${item.sub ? `<span class="cmd-item-sub">${escapeHTML(item.sub)}</span>` : ''}
@@ -470,11 +484,15 @@ function renderPalette() {
         `);
     });
     paletteState.list.innerHTML = html.join('');
+    paletteState.input?.setAttribute('aria-activedescendant', 'cmd-opt-0');
 }
 
 function setPaletteActive(nextIdx) {
     const len = paletteState.items.length;
-    if (!len || !paletteState.list) return;
+    if (!len || !paletteState.list) {
+        paletteState.input?.removeAttribute('aria-activedescendant');
+        return;
+    }
     paletteState.activeIndex = (nextIdx + len) % len;
     const buttons = paletteState.list.querySelectorAll('.cmd-item');
     buttons.forEach((btn, i) => {
@@ -482,6 +500,7 @@ function setPaletteActive(nextIdx) {
         btn.setAttribute('aria-selected', selected ? 'true' : 'false');
         if (selected) btn.scrollIntoView({ block: 'nearest' });
     });
+    paletteState.input?.setAttribute('aria-activedescendant', `cmd-opt-${paletteState.activeIndex}`);
 }
 
 function executePaletteItem(idx) {
@@ -502,7 +521,7 @@ async function openCommandPalette() {
     renderPalette();
     paletteState.dialog.showModal();
     paletteState.input.focus();
-    if (!paletteState.cacheLoaded) {
+    if (!paletteState.projectsLoaded || !paletteState.papersLoaded) {
         await ensurePaletteData();
         if (paletteState.dialog.open) renderPalette();
     }
@@ -518,12 +537,12 @@ function initCommandPalette() {
     dialog.innerHTML = `
         <div class="cmd-head">
             <span class="cmd-head-mark" aria-hidden="true"></span>
-            <input type="search" class="cmd-input" id="cmd-input" placeholder="Search tools, papers, or actions…" autocomplete="off" spellcheck="false" aria-label="Search commands, tools, and papers">
+            <input type="search" class="cmd-input" id="cmd-input" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="cmd-list" placeholder="Search tools, papers, or actions…" autocomplete="off" spellcheck="false" aria-label="Search commands, tools, and papers">
             <button type="button" class="cmd-esc" id="cmd-close-btn" aria-label="Close command palette">ESC</button>
         </div>
         <div class="cmd-list" id="cmd-list" role="listbox" aria-label="Command results"></div>
         <div class="cmd-footer">
-            <span class="cmd-footer-keys"><span>↑↓ navigate</span><span>↵ open</span><span>G grid</span></span>
+            <span class="cmd-footer-keys"><span>↑↓ navigate</span><span>↵ open</span></span>
             <span id="cmd-count"></span>
         </div>
     `;
@@ -538,6 +557,7 @@ function initCommandPalette() {
     dialog.querySelector('#cmd-close-btn').addEventListener('click', () => dialog.close());
     paletteState.input.addEventListener('input', renderPalette);
     paletteState.input.addEventListener('keydown', (e) => {
+        if (e.isComposing || e.keyCode === 229) return;
         if (e.key === 'ArrowDown') {
             e.preventDefault();
             setPaletteActive(paletteState.activeIndex + 1);

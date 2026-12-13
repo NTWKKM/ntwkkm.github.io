@@ -398,7 +398,7 @@ function openPaperSpotlight(paper) {
     const title = stripMarkdown(paper.title);
     const comment = stripMarkdown(paper.comment);
     const pmid = String(paper.pmid || '');
-    document.getElementById('spotlight-date').textContent = paper.date || '';
+    document.getElementById('spotlight-date').textContent = paper.date ? `Added ${paper.date}` : '';
     document.getElementById('spotlight-pmid').textContent = pmid ? `PMID ${pmid}` : '';
     document.getElementById('spotlight-title').textContent = title;
     document.getElementById('spotlight-comment').textContent = comment;
@@ -447,9 +447,7 @@ async function fetchPapers() {
     }
 
     allPapers = papers;
-    renderPaperPages(allPapers);
-
-    document.getElementById('papers-meta').textContent = `${papers.length} papers, latest ${papers[0].date}`;
+    applyPaperFilters();
 
     // The hero's figure is the real count from papers.json, never a set number.
     const heroFigure = document.getElementById('hero-figure');
@@ -494,6 +492,10 @@ async function linkSummaries(container) {
     if (!Array.isArray(pmids)) return;
     heldSummaryPmids = new Set(pmids.map(String));
     showReaderCount(heldSummaryPmids.size);
+    if (document.getElementById('papers-thai-only')?.getAttribute('aria-pressed') === 'true') {
+        applyPaperFilters();
+        return;
+    }
     container.querySelectorAll('.paper-card[data-pmid]').forEach((card) => {
         const pmid = card.dataset.pmid;
         if (!/^\d+$/.test(pmid) || !heldSummaryPmids.has(pmid) || card.querySelector('.paper-summary-link')) return;

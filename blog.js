@@ -222,8 +222,12 @@ function toggleBookmark() {
 
 function toggleFocusMode(force) {
     const next = typeof force === 'boolean' ? force : !state.focusMode;
+    const app = $('app-container');
+    if (next && MOBILE.matches && app?.classList.contains('sidebar-open')) {
+        closeSidebar();
+    }
     state.focusMode = next;
-    $('app-container')?.classList.toggle('focus-mode', next);
+    app?.classList.toggle('focus-mode', next);
     const btn = $('focus-mode-btn');
     if (btn) btn.setAttribute('aria-pressed', String(next));
     syncSidebar();
@@ -831,8 +835,10 @@ function setupEventListeners() {
     const resetAll = () => {
         state.query = '';
         search.value = '';
+        state.savedOnly = false;
         state.specs.clear();
         state.design = -1;
+        syncBookmarkUI();
         onFiltersChanged();
     };
     $('clear-filters').addEventListener('click', () => {
