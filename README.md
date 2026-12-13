@@ -84,6 +84,11 @@ This content reflects the repository structure (updated by GitHub Actions):
 |-- data /
 |   `-- blog /
 |       `-- (Chunked JSON files)
+|-- design-system /
+|   `-- ntwkkm /
+|       |-- MASTER.md
+|       |-- tokens.css
+|       `-- tokens.json
 |-- soul /
 |   `-- audit_and_fix.md
 |-- _config.yml
