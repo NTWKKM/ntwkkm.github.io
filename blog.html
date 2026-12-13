@@ -79,6 +79,18 @@
                     <kbd class="search-key" aria-hidden="true">/</kbd>
                 </div>
 
+                <div class="sidebar-quick-bar" role="group" aria-label="Quick filters and discovery">
+                    <button type="button" id="saved-filter-btn" class="sidebar-quick-btn" aria-pressed="false" title="Show bookmarked papers">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                        <span>Saved</span>
+                        <span id="saved-count-badge" class="saved-count-badge mono" hidden>0</span>
+                    </button>
+                    <button type="button" id="random-paper-btn" class="sidebar-quick-btn" title="Open a random paper (R)">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+                        <span>Random</span>
+                    </button>
+                </div>
+
                 <button type="button" id="filters-toggle" class="filters-toggle" aria-expanded="false" aria-controls="filters-panel">
                     <span class="filter-tags-label">Topics</span>
                     <span id="active-filters-badge" class="active-filters-badge" hidden></span>
@@ -121,10 +133,19 @@
                 </button>
 
                 <div class="toolbar-actions">
+                    <button type="button" class="cmd-trigger reader-cmd" data-open-palette aria-label="Open command palette (Command K)" title="Command palette (⌘K)">
+                        <kbd aria-hidden="true">⌘K</kbd>
+                    </button>
                     <div class="font-size-controls" role="group" aria-label="Font size controls">
                         <button type="button" id="font-decrease" class="icon-btn font-ctrl-btn" aria-label="Decrease font size" title="Smaller font">A-</button>
                         <button type="button" id="font-increase" class="icon-btn font-ctrl-btn" aria-label="Increase font size" title="Larger font">A+</button>
                     </div>
+                    <button type="button" id="bookmark-btn" class="icon-btn bookmark-btn" aria-label="Save paper to reading list" aria-pressed="false" title="Save paper (B)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+                    </button>
+                    <button type="button" id="focus-mode-btn" class="icon-btn focus-mode-btn" aria-label="Toggle focus reading mode" aria-pressed="false" title="Focus mode (F)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+                    </button>
                     <button type="button" id="shortcuts-btn" class="icon-btn shortcuts-btn" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
                     <button type="button" id="citation-btn" class="btn citation-btn" title="Copy Citation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>Cite</button>
                     <button type="button" id="share-btn" class="btn citation-btn" title="Share this paper"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>Share</button>
@@ -184,7 +205,7 @@
         </nav>
     </div>
 
-    <dialog id="citation-dialog" class="citation-dialog" aria-labelledby="citation-title">
+    <dialog id="citation-dialog" class="citation-dialog" closedby="any" aria-labelledby="citation-title">
         <div class="citation-modal-header">
             <h2 class="citation-modal-title" id="citation-title">Cite research paper</h2>
             <button type="button" class="icon-btn" id="citation-close-btn" aria-label="Close citation modal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
@@ -200,14 +221,19 @@
         <button type="button" class="btn btn-primary" id="citation-copy-btn">Copy citation</button>
     </dialog>
 
-    <dialog id="shortcuts-dialog" class="shortcuts-dialog" aria-labelledby="shortcuts-title">
+    <dialog id="shortcuts-dialog" class="shortcuts-dialog" closedby="any" aria-labelledby="shortcuts-title">
         <div class="citation-modal-header">
             <h2 class="citation-modal-title" id="shortcuts-title">Keyboard shortcuts</h2>
             <button type="button" class="icon-btn" id="shortcuts-close-btn" aria-label="Close keyboard shortcuts"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
         </div>
         <dl class="shortcuts-list">
+            <div class="shortcut-row"><dt><kbd>⌘K</kbd></dt><dd>Open command palette</dd></div>
             <div class="shortcut-row"><dt><kbd>/</kbd></dt><dd>Search papers</dd></div>
             <div class="shortcut-row"><dt><kbd>&larr;</kbd> <kbd>&rarr;</kbd></dt><dd>Previous / next paper</dd></div>
+            <div class="shortcut-row"><dt><kbd>B</kbd></dt><dd>Bookmark / save current paper</dd></div>
+            <div class="shortcut-row"><dt><kbd>F</kbd></dt><dd>Toggle focus reading mode</dd></div>
+            <div class="shortcut-row"><dt><kbd>R</kbd></dt><dd>Open a random paper</dd></div>
+            <div class="shortcut-row"><dt><kbd>G</kbd></dt><dd>Toggle 12-column Swiss grid</dd></div>
             <div class="shortcut-row"><dt><kbd>?</kbd></dt><dd>Open keyboard shortcuts</dd></div>
             <div class="shortcut-row"><dt><kbd>Esc</kbd></dt><dd>Close dialog, search, or mobile menu</dd></div>
         </dl>

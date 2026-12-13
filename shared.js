@@ -253,6 +253,347 @@ function initServiceWorker() {
     });
 }
 
+// ===========================================================================
+// NATIVE DIALOG LIGHT-DISMISS FALLBACK (Safari / pre-closedby)
+// ===========================================================================
+
+function bindDialogLightDismiss(dialog) {
+    if (!dialog || ('closedBy' in HTMLDialogElement.prototype)) return;
+    if (dialog.dataset.lightDismissBound) return;
+    dialog.dataset.lightDismissBound = '1';
+    const outside = (e) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
+    dialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && outside(e) && dialog.open) dialog.close();
+        pressedOutside = false;
+    });
+}
+
+function initDialogLightDismiss() {
+    document.querySelectorAll('dialog[closedby="any"]').forEach(bindDialogLightDismiss);
+}
+
+// ===========================================================================
+// 12-COLUMN SWISS ARCHITECTURAL GRID BLUEPRINT (G)
+// ===========================================================================
+
+const gridState = { el: null, hud: null, visible: false };
+
+function updateGridHud() {
+    if (!gridState.hud) return;
+    const cols = window.innerWidth <= 768 ? 4 : 12;
+    gridState.hud.textContent = `${window.innerWidth}×${window.innerHeight} · ${cols}-COL · SWISS GRID (G)`;
+}
+
+function toggleSwissGrid(force) {
+    if (!gridState.el) {
+        const overlay = document.createElement('div');
+        overlay.className = 'swiss-grid-overlay';
+        overlay.setAttribute('aria-hidden', 'true');
+        const cols = Array.from({ length: 12 }, (_, i) =>
+            `<div class="swiss-grid-col" data-col="${String(i + 1).padStart(2, '0')}"></div>`
+        ).join('');
+        overlay.innerHTML = `<div class="swiss-grid-cols">${cols}</div><div class="swiss-grid-hud"></div>`;
+        document.body.appendChild(overlay);
+        gridState.el = overlay;
+        gridState.hud = overlay.querySelector('.swiss-grid-hud');
+        window.addEventListener('resize', debounce(updateGridHud, 120), { passive: true });
+    }
+    const next = typeof force === 'boolean' ? force : !gridState.visible;
+    gridState.visible = next;
+    updateGridHud();
+    gridState.el.classList.toggle('is-visible', next);
+    triggerHaptic('light');
+    announceToScreenReader(next ? 'Swiss 12-column grid overlay enabled' : 'Swiss 12-column grid overlay hidden');
+    return next;
+}
+
+// ===========================================================================
+// UNIVERSAL COMMAND PALETTE (⌘K / Ctrl+K)
+// ===========================================================================
+
+const paletteState = {
+    dialog: null,
+    input: null,
+    list: null,
+    count: null,
+    pageCommands: [],
+    cacheLoaded: false,
+    cachedProjects: [],
+    cachedPapers: [],
+    items: [],
+    activeIndex: 0
+};
+
+function isTypingTarget(el) {
+    if (!el) return false;
+    const tag = el.tagName;
+    return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
+}
+
+function getBaseCommands() {
+    const isBlog = /blog\.html$/i.test(window.location.pathname);
+    const cmds = [
+        {
+            group: 'Actions',
+            title: document.documentElement.getAttribute('data-theme') === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+            sub: 'Toggle OKLCH light / dark poster sheet',
+            meta: 'THEME',
+            keywords: 'theme dark light mode color',
+            run: () => document.getElementById('theme-toggle')?.click()
+        },
+        {
+            group: 'Actions',
+            title: gridState.visible ? 'Hide 12-column Swiss grid' : 'Show 12-column Swiss grid',
+            sub: 'Architectural layout blueprint overlay',
+            meta: 'G',
+            keywords: 'grid blueprint columns swiss layout art',
+            run: () => toggleSwissGrid()
+        },
+        isBlog
+            ? {
+                group: 'Navigation',
+                title: 'Go to NTWKKM homepage',
+                sub: 'Overprint hero, latest papers & clinical tools',
+                meta: 'HOME',
+                keywords: 'home index portal',
+                run: () => { window.location.href = './'; }
+            }
+            : {
+                group: 'Navigation',
+                title: 'Open Research Reader',
+                sub: 'Full Thai-annotated PubMed archive',
+                meta: 'BLOG',
+                keywords: 'blog reader research thai summary',
+                run: () => { window.location.href = 'blog.html'; }
+            },
+        {
+            group: 'Navigation',
+            title: 'Enter hello_world pixel world',
+            sub: 'Interactive side-scrolling pixel art world',
+            meta: 'WORLD',
+            keywords: 'hello world pixel game gimmick',
+            run: () => { window.open('https://ntwkkm.github.io/hello_world/', '_blank', 'noopener,noreferrer'); }
+        },
+        {
+            group: 'Navigation',
+            title: 'GitHub Profile',
+            sub: 'github.com/NTWKKM',
+            meta: 'EXT',
+            keywords: 'github code repo',
+            run: () => { window.open('https://github.com/NTWKKM', '_blank', 'noopener,noreferrer'); }
+        }
+    ];
+    return [...paletteState.pageCommands, ...cmds];
+}
+
+async function ensurePaletteData() {
+    if (paletteState.cacheLoaded) return;
+    paletteState.cacheLoaded = true;
+    const [projects, papers] = await Promise.all([
+        fetchWithFallback('./projects.json', [], 1),
+        fetchWithFallback('./papers.json', [], 1)
+    ]);
+    if (Array.isArray(projects)) paletteState.cachedProjects = projects;
+    if (Array.isArray(papers)) paletteState.cachedPapers = papers.slice(0, 24);
+}
+
+function buildPaletteItems(query) {
+    const q = query.trim().toLowerCase();
+    const terms = q ? q.split(/\s+/) : [];
+    const matches = (haystack) => !terms.length || terms.every((t) => haystack.includes(t));
+
+    const all = [
+        ...getBaseCommands(),
+        ...paletteState.cachedProjects.map((p) => ({
+            group: 'Clinical Systems & Tools',
+            title: p.title,
+            sub: p.desc,
+            meta: p.category || 'Tool',
+            keywords: `${p.title} ${p.desc} ${p.category || ''}`,
+            run: () => window.open(sanitizeURL(p.url), '_blank', 'noopener,noreferrer')
+        })),
+        ...paletteState.cachedPapers.map((p) => ({
+            group: 'Latest Papers',
+            title: String(p.title || '').replace(/\*\*/g, ''),
+            sub: String(p.comment || '').replace(/\*\*/g, ''),
+            meta: p.date || 'PubMed',
+            keywords: `${p.title} ${p.comment} ${p.pmid || ''}`,
+            run: () => window.open(sanitizeURL(p.link), '_blank', 'noopener,noreferrer')
+        }))
+    ];
+
+    const filtered = all.filter((item) => {
+        const hay = `${item.title} ${item.sub || ''} ${item.group} ${item.keywords || ''}`.toLowerCase();
+        return matches(hay);
+    });
+
+    // Keep initial unfiltered list crisp and scannable
+    return q ? filtered.slice(0, 30) : filtered.slice(0, 18);
+}
+
+function renderPalette() {
+    if (!paletteState.list) return;
+    const query = paletteState.input ? paletteState.input.value : '';
+    const items = buildPaletteItems(query);
+    paletteState.items = items;
+    paletteState.activeIndex = 0;
+
+    if (paletteState.count) {
+        paletteState.count.textContent = `${items.length} result${items.length === 1 ? '' : 's'}`;
+    }
+
+    if (!items.length) {
+        paletteState.list.innerHTML = '<div class="cmd-empty">No matching tools, papers, or actions.</div>';
+        return;
+    }
+
+    let lastGroup = '';
+    const html = [];
+    items.forEach((item, idx) => {
+        if (item.group !== lastGroup) {
+            lastGroup = item.group;
+            html.push(`<p class="cmd-group-label">${escapeHTML(item.group)}</p>`);
+        }
+        html.push(`
+            <button type="button" class="cmd-item" role="option" data-cmd-idx="${idx}" aria-selected="${idx === 0 ? 'true' : 'false'}">
+                <span class="cmd-item-main">
+                    <span class="cmd-item-title">${escapeHTML(item.title)}</span>
+                    ${item.sub ? `<span class="cmd-item-sub">${escapeHTML(item.sub)}</span>` : ''}
+                </span>
+                ${item.meta ? `<span class="cmd-item-meta">${escapeHTML(item.meta)}</span>` : ''}
+            </button>
+        `);
+    });
+    paletteState.list.innerHTML = html.join('');
+}
+
+function setPaletteActive(nextIdx) {
+    const len = paletteState.items.length;
+    if (!len || !paletteState.list) return;
+    paletteState.activeIndex = (nextIdx + len) % len;
+    const buttons = paletteState.list.querySelectorAll('.cmd-item');
+    buttons.forEach((btn, i) => {
+        const selected = i === paletteState.activeIndex;
+        btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+        if (selected) btn.scrollIntoView({ block: 'nearest' });
+    });
+}
+
+function executePaletteItem(idx) {
+    const item = paletteState.items[idx];
+    if (!item) return;
+    paletteState.dialog?.close();
+    triggerHaptic('light');
+    item.run();
+}
+
+async function openCommandPalette() {
+    if (!paletteState.dialog) return;
+    if (paletteState.dialog.open) {
+        paletteState.dialog.close();
+        return;
+    }
+    paletteState.input.value = '';
+    renderPalette();
+    paletteState.dialog.showModal();
+    paletteState.input.focus();
+    if (!paletteState.cacheLoaded) {
+        await ensurePaletteData();
+        if (paletteState.dialog.open) renderPalette();
+    }
+}
+
+function initCommandPalette() {
+    if (document.getElementById('cmd-dialog')) return;
+    const dialog = document.createElement('dialog');
+    dialog.id = 'cmd-dialog';
+    dialog.className = 'cmd-dialog';
+    dialog.setAttribute('closedby', 'any');
+    dialog.setAttribute('aria-label', 'Command palette');
+    dialog.innerHTML = `
+        <div class="cmd-head">
+            <span class="cmd-head-mark" aria-hidden="true"></span>
+            <input type="search" class="cmd-input" id="cmd-input" placeholder="Search tools, papers, or actions…" autocomplete="off" spellcheck="false" aria-label="Search commands, tools, and papers">
+            <button type="button" class="cmd-esc" id="cmd-close-btn" aria-label="Close command palette">ESC</button>
+        </div>
+        <div class="cmd-list" id="cmd-list" role="listbox" aria-label="Command results"></div>
+        <div class="cmd-footer">
+            <span class="cmd-footer-keys"><span>↑↓ navigate</span><span>↵ open</span><span>G grid</span></span>
+            <span id="cmd-count"></span>
+        </div>
+    `;
+    document.body.appendChild(dialog);
+    bindDialogLightDismiss(dialog);
+
+    paletteState.dialog = dialog;
+    paletteState.input = dialog.querySelector('#cmd-input');
+    paletteState.list = dialog.querySelector('#cmd-list');
+    paletteState.count = dialog.querySelector('#cmd-count');
+
+    dialog.querySelector('#cmd-close-btn').addEventListener('click', () => dialog.close());
+    paletteState.input.addEventListener('input', renderPalette);
+    paletteState.input.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            setPaletteActive(paletteState.activeIndex + 1);
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            setPaletteActive(paletteState.activeIndex - 1);
+        } else if (e.key === 'Enter') {
+            e.preventDefault();
+            executePaletteItem(paletteState.activeIndex);
+        }
+    });
+
+    paletteState.list.addEventListener('click', (e) => {
+        const btn = e.target.closest('.cmd-item');
+        if (!btn) return;
+        executePaletteItem(Number(btn.dataset.cmdIdx));
+    });
+
+    paletteState.list.addEventListener('pointermove', (e) => {
+        const btn = e.target.closest('.cmd-item');
+        if (!btn) return;
+        const idx = Number(btn.dataset.cmdIdx);
+        if (idx !== paletteState.activeIndex) setPaletteActive(idx);
+    });
+
+    document.querySelectorAll('[data-open-palette]').forEach((btn) => {
+        btn.addEventListener('click', openCommandPalette);
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            openCommandPalette();
+            return;
+        }
+        if (e.key.toLowerCase() === 'g' && !e.metaKey && !e.ctrlKey && !e.altKey && !isTypingTarget(document.activeElement)) {
+            const openModal = document.querySelector('dialog[open]');
+            if (!openModal) {
+                e.preventDefault();
+                toggleSwissGrid();
+            }
+        }
+    });
+}
+
+if (typeof window !== 'undefined') {
+    window.NTWKKM = {
+        openPalette: openCommandPalette,
+        toggleGrid: toggleSwissGrid,
+        bindDialogLightDismiss,
+        registerCommands(cmds) {
+            if (Array.isArray(cmds)) paletteState.pageCommands.push(...cmds);
+        }
+    };
+}
+
 if (typeof document !== 'undefined') {
     initServiceWorker();
 
@@ -260,6 +601,8 @@ if (typeof document !== 'undefined') {
         initScreenReaderAnnouncer();
         initSharedTheme();
         initNetworkStatus();
+        initDialogLightDismiss();
+        initCommandPalette();
     });
 }
 

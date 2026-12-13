@@ -1248,3 +1248,129 @@ html:not(.js) .main-content {
         transform: none;
     }
 }
+
+/* ===================================================================
+   UI/UX Pro Max — Reader Bookmarks, Random Discovery & Focus Mode
+   =================================================================== */
+
+.sidebar-quick-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-2);
+    margin-top: var(--s-3);
+}
+
+.sidebar-quick-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 var(--s-2);
+    border: 1px solid var(--border);
+    background: var(--bg-body);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--dur-micro) var(--ease-out),
+        border-color var(--dur-micro) var(--ease-out),
+        color var(--dur-micro) var(--ease-out),
+        transform var(--dur-micro) var(--ease-out);
+}
+
+.sidebar-quick-btn:hover {
+    border-color: var(--text-main);
+    color: var(--color-mark-text);
+}
+
+.sidebar-quick-btn:active {
+    transform: translateY(1px) scale(0.985);
+}
+
+.sidebar-quick-btn[aria-pressed="true"] {
+    background: var(--text-main);
+    border-color: var(--text-main);
+    color: var(--bg-body);
+}
+
+.saved-count-badge {
+    font-size: 0.72rem;
+    padding: 0 4px;
+    background: var(--color-mark);
+    color: var(--color-mark-ink);
+    line-height: 1.4;
+}
+
+.list-saved-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 6px;
+    vertical-align: middle;
+    background: var(--color-mark);
+}
+
+.reader-cmd {
+    min-height: 36px;
+    padding: 0 var(--s-2);
+}
+
+@media (max-width: 640px) {
+    .reader-cmd {
+        display: none;
+    }
+}
+
+.bookmark-btn[aria-pressed="true"] {
+    color: var(--color-mark);
+}
+
+.bookmark-btn[aria-pressed="true"] svg {
+    fill: var(--color-mark);
+}
+
+.focus-mode-btn[aria-pressed="true"] {
+    background: var(--text-main);
+    color: var(--bg-body);
+}
+
+/* Focus / Zen Reading Mode */
+.container.focus-mode .sidebar {
+    display: none;
+}
+
+.container.focus-mode .main-content {
+    margin-left: 0;
+}
+
+.container.focus-mode .toolbar-home,
+.container.focus-mode .sidebar-open-btn {
+    display: inline-flex;
+}
+
+.container.focus-mode .reader-grid {
+    grid-template-columns: minmax(0, 68ch);
+    justify-content: center;
+}
+
+.container.focus-mode .toc-container {
+    display: none;
+}
+
+.container.focus-mode .reader-toolbar {
+    opacity: 0.48;
+    transition: opacity var(--dur-short) var(--ease-out);
+}
+
+.container.focus-mode .reader-toolbar:hover,
+.container.focus-mode .reader-toolbar:focus-within {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar-quick-btn:active {
+        transform: none;
+    }
+}

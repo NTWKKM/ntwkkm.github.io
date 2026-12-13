@@ -16,6 +16,23 @@ const { tokenize, scorePost, highlightText, inline, parseSummary, generateCitati
 // Same text as the #empty-state paragraph in blog.html.
 const EMPTY_HINT = 'Choose from the list on the left to view full details.';
 
+const SAVED_STORAGE_KEY = 'ntwkkm_saved_papers';
+
+function loadSavedSet() {
+    try {
+        const raw = JSON.parse(localStorage.getItem(SAVED_STORAGE_KEY) || '[]');
+        return new Set(Array.isArray(raw) ? raw.map(String) : []);
+    } catch (e) {
+        return new Set();
+    }
+}
+
+function persistSavedSet(set) {
+    try {
+        localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(Array.from(set)));
+    } catch (e) { /* private mode */ }
+}
+
 const state = {
     posts: [],            // newest first
     byId: new Map(),
@@ -26,6 +43,9 @@ const state = {
     query: '',
     specs: new Set(),     // selected specialty indexes (OR)
     design: -1,           // selected design index, -1 = any
+    saved: loadSavedSet(),
+    savedOnly: false,
+    focusMode: false,
     currentId: null,
     chunks: new Map(),    // chunk number -> Promise<Map<id, record>>
     fullText: null,       // Map<id, lowercased summary> once loaded
@@ -96,6 +116,7 @@ function applyFilters() {
     const scored = [];
 
     for (const post of state.posts) {
+        if (state.savedOnly && !state.saved.has(post.id)) continue;
         if (state.specs.size && !post.spec.some(i => state.specs.has(i))) continue;
         if (state.design !== -1 && post.design !== state.design) continue;
 
@@ -157,11 +178,68 @@ function renderFacetState() {
 function renderSearchStatus() {
     const total = state.posts.length.toLocaleString('en-GB');
     const shown = state.filtered.length.toLocaleString('en-GB');
-    const filtering = state.query || state.specs.size || state.design !== -1;
+    const filtering = state.query || state.specs.size || state.design !== -1 || state.savedOnly;
     let text = filtering ? `${shown} of ${total} papers` : `${total} papers`;
+    if (state.savedOnly) text += ' (saved)';
     if (state.query && state.fullTextLoading) text += ', loading full text';
     else if (state.query && !state.fullText) text += ' by title and tag';
     $('result-count').textContent = text;
+}
+
+function syncBookmarkUI() {
+    const savedBtn = $('saved-filter-btn');
+    const badge = $('saved-count-badge');
+    const bookmarkBtn = $('bookmark-btn');
+    const count = state.saved.size;
+    if (badge) {
+        badge.textContent = String(count);
+        badge.hidden = count === 0;
+    }
+    if (savedBtn) savedBtn.setAttribute('aria-pressed', String(state.savedOnly));
+    if (bookmarkBtn) {
+        const isSaved = Boolean(state.currentId && state.saved.has(state.currentId));
+        bookmarkBtn.setAttribute('aria-pressed', String(isSaved));
+        bookmarkBtn.setAttribute('aria-label', isSaved ? 'Remove paper from reading list' : 'Save paper to reading list');
+        bookmarkBtn.title = isSaved ? 'Saved (press B to remove)' : 'Save paper (B)';
+    }
+}
+
+function toggleBookmark() {
+    if (!state.currentId) return;
+    if (state.saved.has(state.currentId)) {
+        state.saved.delete(state.currentId);
+        announceToScreenReader('Removed paper from saved reading list');
+    } else {
+        state.saved.add(state.currentId);
+        announceToScreenReader('Saved paper to reading list');
+    }
+    persistSavedSet(state.saved);
+    triggerHaptic('light');
+    syncBookmarkUI();
+    if (state.savedOnly) applyFilters();
+    else renderList();
+}
+
+function toggleFocusMode(force) {
+    const next = typeof force === 'boolean' ? force : !state.focusMode;
+    state.focusMode = next;
+    $('app-container')?.classList.toggle('focus-mode', next);
+    const btn = $('focus-mode-btn');
+    if (btn) btn.setAttribute('aria-pressed', String(next));
+    syncSidebar();
+    triggerHaptic('light');
+    announceToScreenReader(next ? 'Focus reading mode enabled' : 'Focus reading mode disabled');
+}
+
+function openRandomPaper() {
+    const pool = state.filtered.length ? state.filtered : state.posts;
+    if (!pool.length) return;
+    const candidates = pool.length > 1 ? pool.filter(p => p.id !== state.currentId) : pool;
+    const pick = candidates[Math.floor(Math.random() * candidates.length)];
+    if (!pick) return;
+    triggerHaptic('light');
+    loadArticle(pick, true, { direction: 'next' });
+    if (MOBILE.matches) closeSidebar();
 }
 
 function renderList() {
@@ -181,9 +259,10 @@ function renderList() {
         const specIdx = post.spec[0];
         const where = post.spec.length ? state.specialties[specIdx].label : '';
         const specAttr = post.spec.length ? ' class="list-spec"' : '';
+        const savedMark = state.saved.has(post.id) ? '<span class="list-saved-dot" aria-label="Saved"></span>' : '';
         return `
             <li><button type="button" class="article-list-item${post.id === state.currentId ? ' active' : ''}" data-id="${escapeHTML(post.id)}"${post.id === state.currentId ? ' aria-current="true"' : ''}>
-                <span class="list-title">${highlightText(post.title, state.query)}</span>
+                <span class="list-title">${savedMark}${highlightText(post.title, state.query)}</span>
                 <span class="list-meta"><span class="mono">${escapeHTML(post.date)}</span><span${specAttr}>${escapeHTML(where)}</span></span>
             </button></li>`;
     }).join('');
@@ -282,6 +361,7 @@ async function loadArticle(post, pushHistory = true, { keepNotice = false, direc
         if (href) link.href = href;
 
         renderRelated(post);
+        syncBookmarkUI();
 
         document.querySelectorAll('.article-list-item').forEach((el) => {
             const active = el.dataset.id === post.id;
@@ -606,7 +686,9 @@ function flashLabel(btn, text) {
 // ---------------------------------------------------------------------------
 function syncSidebar() {
     const app = $('app-container');
-    const visible = MOBILE.matches ? app.classList.contains('sidebar-open') : !app.classList.contains('sidebar-hidden');
+    const visible = MOBILE.matches
+        ? app.classList.contains('sidebar-open')
+        : !app.classList.contains('sidebar-hidden') && !app.classList.contains('focus-mode');
     $('sidebar').inert = !visible;
     // An open drawer is modal: nothing behind its backdrop may take focus.
     const modal = MOBILE.matches && visible;
@@ -620,6 +702,11 @@ let sidebarOpener = null;
 
 function openSidebar() {
     const app = $('app-container');
+    if (state.focusMode) {
+        state.focusMode = false;
+        app.classList.remove('focus-mode');
+        $('focus-mode-btn')?.setAttribute('aria-pressed', 'false');
+    }
     if (MOBILE.matches && !app.classList.contains('sidebar-open')) sidebarOpener = document.activeElement;
     app.classList.remove('sidebar-hidden');
     app.classList.add('sidebar-open');
@@ -795,6 +882,16 @@ function setupEventListeners() {
     $('nav-next-article').addEventListener('click', () => navigateArticle(1));
     $('citation-btn').addEventListener('click', openCitationModal);
     $('share-btn').addEventListener('click', e => sharePaper(e.currentTarget));
+    $('bookmark-btn')?.addEventListener('click', toggleBookmark);
+    $('focus-mode-btn')?.addEventListener('click', () => toggleFocusMode());
+    $('random-paper-btn')?.addEventListener('click', openRandomPaper);
+    $('saved-filter-btn')?.addEventListener('click', () => {
+        state.savedOnly = !state.savedOnly;
+        syncBookmarkUI();
+        applyFilters();
+        triggerHaptic('light');
+    });
+    syncBookmarkUI();
 
     $('mob-nav-menu').addEventListener('click', () => { openSidebar(); triggerHaptic('light'); });
     $('mob-nav-prev').addEventListener('click', () => { navigateArticle(-1); triggerHaptic('light'); });
@@ -884,7 +981,16 @@ function setupEventListeners() {
         // Shift+Arrow extends a text selection; it must not change the paper.
         if (e.key === 'ArrowLeft' && !e.shiftKey) navigateArticle(-1);
         else if (e.key === 'ArrowRight' && !e.shiftKey) navigateArticle(1);
-        else if (e.key === '?') {
+        else if (e.key.toLowerCase() === 'b') {
+            e.preventDefault();
+            toggleBookmark();
+        } else if (e.key.toLowerCase() === 'f') {
+            e.preventDefault();
+            toggleFocusMode();
+        } else if (e.key.toLowerCase() === 'r') {
+            e.preventDefault();
+            openRandomPaper();
+        } else if (e.key === '?') {
             e.preventDefault();
             openShortcutsDialog();
         } else if (e.key === '/') {
@@ -892,8 +998,60 @@ function setupEventListeners() {
             openSidebar();
             search.focus();
             search.select();
-        } else if (e.key === 'Escape' && MOBILE.matches) closeSidebar();
+        } else if (e.key === 'Escape') {
+            if (state.focusMode) toggleFocusMode(false);
+            else if (MOBILE.matches) closeSidebar();
+        }
     });
+
+    if (window.NTWKKM && window.NTWKKM.registerCommands) {
+        window.NTWKKM.registerCommands([
+            {
+                group: 'Reader',
+                title: 'Toggle Focus reading mode',
+                sub: 'Hide sidebar & center 68ch typography',
+                meta: 'F',
+                keywords: 'focus zen reading mode clean',
+                run: () => toggleFocusMode()
+            },
+            {
+                group: 'Reader',
+                title: 'Bookmark / Save current paper',
+                sub: 'Save to local offline reading list',
+                meta: 'B',
+                keywords: 'bookmark save reading list offline',
+                run: toggleBookmark
+            },
+            {
+                group: 'Reader',
+                title: 'Toggle Saved papers filter',
+                sub: 'Show only bookmarked papers',
+                meta: 'SAVED',
+                keywords: 'saved bookmarks filter',
+                run: () => {
+                    state.savedOnly = !state.savedOnly;
+                    syncBookmarkUI();
+                    applyFilters();
+                }
+            },
+            {
+                group: 'Reader',
+                title: 'Open a random paper',
+                sub: 'Discover a random paper from the current list',
+                meta: 'R',
+                keywords: 'random surprise paper',
+                run: openRandomPaper
+            },
+            {
+                group: 'Reader',
+                title: 'Cite current paper',
+                sub: 'Vancouver, APA 7th, BibTeX, or Markdown',
+                meta: 'CITE',
+                keywords: 'cite citation bibtex apa vancouver',
+                run: openCitationModal
+            }
+        ]);
+    }
 
     window.addEventListener('popstate', route);
 }

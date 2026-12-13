@@ -277,20 +277,45 @@ function setupPaperCarousel(track, pager, dotsContainer, statusEl, totalPages) {
     markSlides(0);
 }
 
-async function fetchPapers() {
+// ---------------------------------------------------------------------------
+// Latest research papers: paginated carousel + filter + spotlight modal
+// ---------------------------------------------------------------------------
+let allPapers = [];
+let filteredPapers = [];
+let heldSummaryPmids = new Set();
+let activeCarouselController = null;
+
+function animateCount(el, target, formatFn = (n) => String(n)) {
+    if (!el || !Number.isFinite(target)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || target <= 0) {
+        el.textContent = formatFn(target);
+        return;
+    }
+    const duration = 680;
+    const start = performance.now();
+    const tick = (now) => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const value = Math.round(target * eased);
+        el.textContent = formatFn(value);
+        if (t < 1) requestAnimationFrame(tick);
+        else el.textContent = formatFn(target);
+    };
+    requestAnimationFrame(tick);
+}
+
+function renderPaperPages(papers) {
     const container = document.getElementById('paper-container');
     const pager = document.getElementById('papers-pager');
     const dotsContainer = document.getElementById('papers-dots');
     const statusEl = document.getElementById('papers-status');
-    container.setAttribute('aria-busy', 'true');
-    container.innerHTML = createSkeletonUI(4, 'card');
+    if (!container) return;
 
-    const papers = await fetchWithFallback('./papers.json');
-    container.setAttribute('aria-busy', 'false');
+    filteredPapers = papers;
 
-    if (!Array.isArray(papers) || papers.length === 0) {
+    if (!papers.length) {
         if (pager) pager.hidden = true;
-        container.innerHTML = createErrorUI('Failed to load latest papers. Please check your connection and try again.', fetchPapers);
+        container.innerHTML = '<div class="papers-empty">No papers match that filter. Try clearing the search or toggling Thai summary.</div>';
         return;
     }
 
@@ -303,14 +328,23 @@ async function fetchPapers() {
         const items = pagePapers.map((paper) => {
             const fullAttr = escapeHTML(stripMarkdown(paper.title));
             const noteAttr = escapeHTML(stripMarkdown(paper.comment));
+            const pmid = escapeHTML(paper.pmid);
+            const hasSummary = /^\d+$/.test(String(paper.pmid || '')) && heldSummaryPmids.has(String(paper.pmid));
+            const summaryLink = hasSummary
+                ? `<a class="paper-summary-link" href="blog.html?pmid=${pmid}" aria-label="Read the Thai summary of ${fullAttr}">Read the Thai summary</a>`
+                : '';
             return `
-                <li class="paper-card" data-pmid="${escapeHTML(paper.pmid)}">
+                <li class="paper-card" data-pmid="${pmid}">
                     <time class="paper-date mono">${escapeHTML(paper.date)}</time>
                     <div class="paper-body">
                         <a href="${escapeHTML(sanitizeURL(paper.link))}" class="paper-link" target="_blank" rel="noopener noreferrer" title="${fullAttr}" aria-label="${fullAttr} (PubMed, opens in a new tab)">
                             <span class="paper-title" data-full="${fullAttr}">${fullAttr}</span>${EXTERNAL_ICON}
                         </a>
                         <p class="paper-comment thai-text" lang="th" data-full="${noteAttr}">${noteAttr}</p>
+                        <div class="paper-card-actions">
+                            ${summaryLink}
+                            <button type="button" class="paper-preview-btn" data-preview-pmid="${pmid}" aria-label="Quick preview of ${fullAttr}">Quick preview</button>
+                        </div>
                     </div>
                 </li>`;
         }).join('');
@@ -320,17 +354,8 @@ async function fetchPapers() {
             </div>`;
     }).join('');
 
+    container.scrollLeft = 0;
     fitPaperText(container);
-
-    document.getElementById('papers-meta').textContent = `${papers.length} papers, latest ${papers[0].date}`;
-
-    // The hero's figure is the real count from papers.json, never a set number.
-    const heroFigure = document.getElementById('hero-figure');
-    if (heroFigure) {
-        document.getElementById('hero-count').textContent = papers.length;
-        document.getElementById('hero-count-label').textContent = `papers, latest ${papers[0].date}`;
-        heroFigure.hidden = false;
-    }
 
     if (pager && dotsContainer && pages.length > 1) {
         dotsContainer.innerHTML = pages.map((_, idx) => `
@@ -340,6 +365,99 @@ async function fetchPapers() {
         setupPaperCarousel(container, pager, dotsContainer, statusEl, pages.length);
     } else if (pager) {
         pager.hidden = true;
+    }
+}
+
+function applyPaperFilters() {
+    const input = document.getElementById('papers-filter-input');
+    const thaiBtn = document.getElementById('papers-thai-only');
+    const metaEl = document.getElementById('papers-meta');
+    const q = (input?.value || '').trim().toLowerCase();
+    const terms = q ? q.split(/\s+/) : [];
+    const thaiOnly = thaiBtn?.getAttribute('aria-pressed') === 'true';
+
+    const list = allPapers.filter((paper) => {
+        if (thaiOnly && !heldSummaryPmids.has(String(paper.pmid || ''))) return false;
+        if (!terms.length) return true;
+        const hay = `${paper.title || ''} ${paper.comment || ''} ${paper.pmid || ''} ${paper.date || ''}`.toLowerCase();
+        return terms.every((t) => hay.includes(t));
+    });
+
+    renderPaperPages(list);
+
+    if (metaEl && allPapers.length) {
+        metaEl.textContent = (q || thaiOnly)
+            ? `Showing ${list.length} of ${allPapers.length} papers`
+            : `${allPapers.length} papers, latest ${allPapers[0].date}`;
+    }
+}
+
+function openPaperSpotlight(paper) {
+    const dialog = document.getElementById('paper-spotlight');
+    if (!dialog || !paper) return;
+    const title = stripMarkdown(paper.title);
+    const comment = stripMarkdown(paper.comment);
+    const pmid = String(paper.pmid || '');
+    document.getElementById('spotlight-date').textContent = paper.date || '';
+    document.getElementById('spotlight-pmid').textContent = pmid ? `PMID ${pmid}` : '';
+    document.getElementById('spotlight-title').textContent = title;
+    document.getElementById('spotlight-comment').textContent = comment;
+
+    const pubmedLink = document.getElementById('spotlight-pubmed-link');
+    if (pubmedLink) pubmedLink.href = sanitizeURL(paper.link);
+
+    const summaryLink = document.getElementById('spotlight-summary-link');
+    if (summaryLink) {
+        const hasSummary = /^\d+$/.test(pmid) && heldSummaryPmids.has(pmid);
+        summaryLink.hidden = !hasSummary;
+        if (hasSummary) summaryLink.href = `blog.html?pmid=${encodeURIComponent(pmid)}`;
+    }
+
+    const copyBtn = document.getElementById('spotlight-copy-pmid');
+    if (copyBtn) {
+        copyBtn.hidden = !pmid;
+        copyBtn.dataset.pmid = pmid;
+        copyBtn.textContent = 'Copy PMID';
+    }
+
+    if (!dialog.open) dialog.showModal();
+}
+
+function openRandomPaperSpotlight() {
+    const pool = filteredPapers.length ? filteredPapers : allPapers;
+    if (!pool.length) return;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    triggerHaptic('light');
+    openPaperSpotlight(pick);
+}
+
+async function fetchPapers() {
+    const container = document.getElementById('paper-container');
+    const pager = document.getElementById('papers-pager');
+    container.setAttribute('aria-busy', 'true');
+    container.innerHTML = createSkeletonUI(4, 'card');
+
+    const papers = await fetchWithFallback('./papers.json');
+    container.setAttribute('aria-busy', 'false');
+
+    if (!Array.isArray(papers) || papers.length === 0) {
+        if (pager) pager.hidden = true;
+        container.innerHTML = createErrorUI('Failed to load latest papers. Please check your connection and try again.', fetchPapers);
+        return;
+    }
+
+    allPapers = papers;
+    renderPaperPages(allPapers);
+
+    document.getElementById('papers-meta').textContent = `${papers.length} papers, latest ${papers[0].date}`;
+
+    // The hero's figure is the real count from papers.json, never a set number.
+    const heroFigure = document.getElementById('hero-figure');
+    if (heroFigure) {
+        const countEl = document.getElementById('hero-count');
+        document.getElementById('hero-count-label').textContent = `papers, latest ${papers[0].date}`;
+        heroFigure.hidden = false;
+        animateCount(countEl, papers.length);
     }
 
     announceToScreenReader(`Loaded ${papers.length} research papers`);
@@ -367,27 +485,27 @@ function fitPaperText(container) {
 function showReaderCount(count) {
     const figure = document.getElementById('hero-blog-figure');
     if (!figure || !count) return;
-    document.getElementById('hero-blog-count').textContent = count.toLocaleString('en-GB');
     figure.hidden = false;
+    animateCount(document.getElementById('hero-blog-count'), count, (n) => n.toLocaleString('en-GB'));
 }
 
 async function linkSummaries(container) {
     const pmids = await fetchWithFallback('./data/blog/pmids.json', null, 1);
     if (!Array.isArray(pmids)) return;
-    const held = new Set(pmids);
-    showReaderCount(held.size);
+    heldSummaryPmids = new Set(pmids.map(String));
+    showReaderCount(heldSummaryPmids.size);
     container.querySelectorAll('.paper-card[data-pmid]').forEach((card) => {
         const pmid = card.dataset.pmid;
-        if (!/^\d+$/.test(pmid) || !held.has(pmid) || card.querySelector('.paper-summary-link')) return;
+        if (!/^\d+$/.test(pmid) || !heldSummaryPmids.has(pmid) || card.querySelector('.paper-summary-link')) return;
         const link = document.createElement('a');
         link.className = 'paper-summary-link';
         link.href = `blog.html?pmid=${pmid}`;
         link.textContent = 'Read the Thai summary';
-        // Thirty-odd links share that text; name each by its paper for screen readers.
         const paperLink = card.querySelector('.paper-link');
         const name = paperLink?.getAttribute('title') || card.querySelector('.paper-title')?.textContent;
         if (name) link.setAttribute('aria-label', `Read the Thai summary of ${name}`);
-        card.querySelector('.paper-body').appendChild(link);
+        const actions = card.querySelector('.paper-card-actions') || card.querySelector('.paper-body');
+        actions.prepend(link);
     });
 }
 
@@ -427,7 +545,7 @@ async function fetchProjects() {
         const tone = CATEGORY_TONES[category];
         const toneAttr = tone ? ` data-tone="${tone}"` : '';
         return `
-        <div class="project-group"${toneAttr}>
+        <div class="project-group" data-category="${escapeHTML(category)}"${toneAttr}>
             <h3 class="project-group-title">${escapeHTML(category)}</h3>
             <ul class="project-list" role="list">
                 ${items.map(project => `
@@ -444,6 +562,168 @@ async function fetchProjects() {
             </ul>
         </div>`;
     }).join('');
+
+    // Interactive category filter tabs on the ultramarine band
+    const tabsEl = document.getElementById('works-tabs');
+    if (tabsEl) {
+        const tabs = [
+            { key: 'all', label: 'All', count: projects.length },
+            ...Array.from(groups, ([cat, items]) => ({ key: cat, label: cat, count: items.length }))
+        ];
+        tabsEl.innerHTML = tabs.map((t, i) => `
+            <button type="button" class="works-tab" role="tab" data-cat="${escapeHTML(t.key)}" aria-selected="${i === 0 ? 'true' : 'false'}">
+                <span>${escapeHTML(t.label)}</span>
+                <span class="works-tab-count">${t.count}</span>
+            </button>
+        `).join('');
+
+        tabsEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('.works-tab');
+            if (!btn) return;
+            const cat = btn.dataset.cat;
+            tabsEl.querySelectorAll('.works-tab').forEach((b) => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+            container.querySelectorAll('.project-group').forEach((group) => {
+                group.hidden = cat !== 'all' && group.dataset.category !== cat;
+            });
+            triggerHaptic('light');
+        });
+    }
+
+    // Subtle magnetic micro-offset on tool icons (fine pointers, motion allowed)
+    if (window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+        container.querySelectorAll('.project-card').forEach((card) => {
+            const icon = card.querySelector('.project-icon');
+            if (!icon) return;
+            card.addEventListener('pointermove', (e) => {
+                const r = icon.getBoundingClientRect();
+                const dx = Math.max(-5, Math.min(5, (e.clientX - (r.left + r.width / 2)) * 0.14));
+                const dy = Math.max(-5, Math.min(5, (e.clientY - (r.top + r.height / 2)) * 0.14));
+                icon.style.setProperty('--mag-x', `${dx.toFixed(1)}px`);
+                icon.style.setProperty('--mag-y', `${dy.toFixed(1)}px`);
+            });
+            card.addEventListener('pointerleave', () => {
+                icon.style.setProperty('--mag-x', '0px');
+                icon.style.setProperty('--mag-y', '0px');
+            });
+        });
+    }
+}
+
+function setupHeroPointerField() {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
+    const hero = document.getElementById('hero-section');
+    const field = hero?.querySelector('.hero-field');
+    if (!hero || !field) return;
+
+    let target = 0;
+    let current = 0;
+    let raf = null;
+
+    const step = () => {
+        current += (target - current) * 0.1;
+        if (Math.abs(target - current) < 0.08) {
+            current = target;
+            field.style.setProperty('--field-pointer', `${current.toFixed(2)}px`);
+            raf = null;
+            return;
+        }
+        field.style.setProperty('--field-pointer', `${current.toFixed(2)}px`);
+        raf = requestAnimationFrame(step);
+    };
+
+    const kick = () => { if (!raf) raf = requestAnimationFrame(step); };
+
+    hero.addEventListener('pointermove', (e) => {
+        const ratio = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+        target = ratio * 26;
+        kick();
+    }, { passive: true });
+
+    hero.addEventListener('pointerleave', () => {
+        target = 0;
+        kick();
+    });
+}
+
+function setupScrollProgressAndRail() {
+    const bar = document.getElementById('page-progress-bar');
+    const rail = document.getElementById('section-rail');
+    const supportsScrollTimeline = CSS.supports && CSS.supports('animation-timeline: scroll()');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (bar && (!supportsScrollTimeline || reduced)) {
+        const updateBar = () => {
+            const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            const pct = Math.min(1, Math.max(0, window.scrollY / max));
+            bar.style.transform = `scaleX(${pct})`;
+        };
+        window.addEventListener('scroll', updateBar, { passive: true });
+        window.addEventListener('resize', updateBar, { passive: true });
+        updateBar();
+    }
+
+    if (!rail || !('IntersectionObserver' in window)) return;
+    const links = Array.from(rail.querySelectorAll('.rail-link'));
+    const sections = links.map((a) => document.getElementById(a.dataset.section)).filter(Boolean);
+    if (!sections.length) return;
+
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.id;
+            links.forEach((a) => a.setAttribute('aria-current', a.dataset.section === id ? 'true' : 'false'));
+            rail.classList.toggle('is-on-field', id === 'works-section' || id === 'close-section');
+        });
+    }, { rootMargin: '-40% 0px -45% 0px', threshold: 0 });
+
+    sections.forEach((sec) => io.observe(sec));
+}
+
+function setupPaperInteractiveControls() {
+    const filterInput = document.getElementById('papers-filter-input');
+    const thaiBtn = document.getElementById('papers-thai-only');
+    const randomBtn = document.getElementById('papers-random-btn');
+    const track = document.getElementById('paper-container');
+    const spotlight = document.getElementById('paper-spotlight');
+    const closeBtn = document.getElementById('spotlight-close-btn');
+    const copyBtn = document.getElementById('spotlight-copy-pmid');
+    const nextRandomBtn = document.getElementById('spotlight-random-btn');
+
+    if (filterInput) filterInput.addEventListener('input', debounce(applyPaperFilters, 160));
+    if (thaiBtn) {
+        thaiBtn.addEventListener('click', () => {
+            const next = thaiBtn.getAttribute('aria-pressed') !== 'true';
+            thaiBtn.setAttribute('aria-pressed', String(next));
+            triggerHaptic('light');
+            applyPaperFilters();
+        });
+    }
+    if (randomBtn) randomBtn.addEventListener('click', openRandomPaperSpotlight);
+    if (nextRandomBtn) nextRandomBtn.addEventListener('click', openRandomPaperSpotlight);
+    if (closeBtn && spotlight) closeBtn.addEventListener('click', () => spotlight.close());
+
+    if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+            const pmid = copyBtn.dataset.pmid;
+            if (!pmid) return;
+            try {
+                await navigator.clipboard.writeText(pmid);
+                copyBtn.textContent = 'Copied PMID';
+                triggerHaptic('light');
+                setTimeout(() => { copyBtn.textContent = 'Copy PMID'; }, 1600);
+            } catch (e) { /* clipboard blocked */ }
+        });
+    }
+
+    if (track) {
+        track.addEventListener('click', (e) => {
+            const btn = e.target.closest('.paper-preview-btn');
+            if (!btn) return;
+            const pmid = btn.dataset.previewPmid;
+            const paper = allPapers.find((p) => String(p.pmid) === pmid);
+            if (paper) openPaperSpotlight(paper);
+        });
+    }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -451,10 +731,42 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', debounce(() => fitPaperText(track), 150), { passive: true });
     fetchPapers();
     fetchProjects();
+    setupPaperInteractiveControls();
+    setupHeroPointerField();
+    setupScrollProgressAndRail();
     const yearEl = document.getElementById('footer-year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
     setupBackToTop();
     setupHelloWorldPortal();
+
+    if (window.NTWKKM && window.NTWKKM.registerCommands) {
+        window.NTWKKM.registerCommands([
+            {
+                group: 'Homepage',
+                title: 'Random paper spotlight',
+                sub: 'Surface a random PubMed paper & Thai note',
+                meta: 'RANDOM',
+                keywords: 'random surprise paper spotlight',
+                run: openRandomPaperSpotlight
+            },
+            {
+                group: 'Homepage',
+                title: 'Jump to Latest Papers',
+                sub: 'Section 02 — PubMed research ledger',
+                meta: '02',
+                keywords: 'papers pubmed research',
+                run: () => document.getElementById('papers-section')?.scrollIntoView({ behavior: 'smooth' })
+            },
+            {
+                group: 'Homepage',
+                title: 'Jump to Clinical Systems & Tools',
+                sub: 'Section 03 — Ultramarine tool index',
+                meta: '03',
+                keywords: 'tools clinical simulators works',
+                run: () => document.getElementById('works-section')?.scrollIntoView({ behavior: 'smooth' })
+            }
+        ]);
+    }
 });
 
 /**

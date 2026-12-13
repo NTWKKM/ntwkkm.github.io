@@ -1,6 +1,6 @@
 # NTWKKM Design System & Guidelines (DESIGN.md)
 
-Last updated: *2026-11-21* (ADR-030, Grid redesign)
+Last updated: *2026-12-13* (ADR-030 Grid + UI/UX Pro Max Interactive Swiss Precision Layer)
 
 This document is the **core design guideline** for any AI agent or developer changing or creating interfaces in this repository (`index`, `blog`). Every UI change MUST follow it. The separately maintained `/pl/` sub-app follows its own guidelines in the private `NTWKKM/pl` repository.
 
@@ -49,6 +49,7 @@ All colours MUST be tokens declared in `shared.css` (`:root` and `[data-theme="d
 | `--color-mark` | `oklch(57% 0.215 29)` | Swiss red, marks and fills |
 | `--color-mark-text` | `oklch(51% 0.2 29)` | red as small text (hover) |
 | `--color-focus` | `oklch(46% 0.2 266)` | 2px focus ring |
+| `--color-grid-line` / `-fill` | `oklch(57% 0.215 29 / 0.22)` / `0.045` | 12-column Swiss grid blueprint (`G`) |
 
 ### 3.2. Dark
 
@@ -97,6 +98,16 @@ Re-derived in `[data-theme="dark"]` from the same hues; see `shared.css` for val
 - **Icon Button** (`.icon-btn`): 36px square (44px in the masthead and on coarse pointers), borderless, always with an `aria-label`.
 - **Pager**: square marks, the current one red and scaled 1.5; at `<= 40rem` a count (`1 / 12`) between two 44px buttons replaces them.
 - Every clickable thing is a `<button>` or `<a>`; `:focus-visible` shows a 2px `--color-focus` ring (field-ink on the ultramarine); `:disabled` is 45% opacity.
+
+### 4.6. Interactive & Kinetic Layer (Swiss Modernism 2.0)
+
+Every interactive gimmick obeys the core Grid invariants (zero radius, 1px hairlines, OKLCH tokens from `shared.css`, no shadows on in-flow content, instant fallback under `prefers-reduced-motion: reduce`):
+
+- **Universal Command Palette (`⌘K` / `Ctrl+K`)**: Native `<dialog closedby="any">` (`dialog.cmd-dialog`) with `overscroll-behavior: contain` and Safari click-outside fallback (`shared.js`). Lazily indexes `projects.json`, `papers.json`, and page-registered commands (`window.NTWKKM.registerCommands`). Triggered via keyboard or `.cmd-trigger`.
+- **12-Column Swiss Grid Blueprint (`G`)**: Non-interactive (`pointer-events: none`) architectural overlay (`.swiss-grid-overlay`) showing 12 numbered columns (`01`–`12`, 4 on mobile) plus a live viewport/column telemetry HUD (`.swiss-grid-hud`).
+- **Pointer-Reactive Overprint Hero**: On fine-pointer desktops without reduced motion, `.hero` smoothly interpolates `--field-pointer` (`±26px`) inside `.hero-field`'s `--foot` calculation without conflicting with scroll (`--field-shift`) or entrance (`--field-enter`). `#hero-count` and `#hero-blog-count` roll up on load with `tabular-nums`.
+- **Homepage Navigation & Discovery**: Top 2px Swiss red `.page-progress-bar` (scroll-driven with JS fallback), desktop `.section-rail` (`01`–`04`, auto-switching ink on the ultramarine/close bands), `#papers-section` inline keyword + `"Thai summary"` filter + `"Random"` button + `#paper-spotlight` `<dialog closedby="any">` full-text preview with PMID copy, and `#works-section` category filter tabs with subtle magnetic `.project-icon` micro-offset (`--mag-x`, `--mag-y`).
+- **Research Reader Power Controls**: Local-first `localStorage` bookmarks (`ntwkkm_saved_papers`, `B` shortcut, `#saved-filter-btn` + red square marker in sidebar), Focus / Zen Reading Mode (`F` shortcut, `.focus-mode` hides sidebar and centers `68ch` prose), and Random Paper Discovery (`R` shortcut).
 
 ---
 
