@@ -1,6 +1,6 @@
 # NTWKKM Design System & Guidelines (DESIGN.md)
 
-Last updated: *2026-12-13* (Clinical Editorial Aegean Teal & Slate + Signal Vermilion Redesign via UI/UX Pro Max — Master spec in `design-system/ntwkkm/MASTER.md`)
+Last updated: *2026-12-13* (Clinical Editorial Cobalt Blue & Slate + Signal Vermilion Redesign via UI/UX Pro Max — Master spec in `design-system/ntwkkm/MASTER.md`)
 
 This document is the **core design guideline** for any AI agent or developer changing or creating interfaces in this repository (`index`, `blog`). Every UI change MUST follow it. The separately maintained `/pl/` sub-app follows its own guidelines in the private `NTWKKM/pl` repository.
 
@@ -8,7 +8,7 @@ This document is the **core design guideline** for any AI agent or developer cha
 
 ## 1. Core Philosophy
 
-- **Clinical Editorial (Aegean Teal & Slate + Signal Vermilion)**: crisp alabaster-slate paper (`--color-paper`), pure white elevated cards (`--color-card`), deep slate ink (`--color-ink`), rich clinical Aegean teal accent (`--color-accent`), luminous Aegean teal showcase band (`--color-field`, complementary to vermilion in both light and dark modes), and signal vermilion/orange (`--color-mark`) for brand marks and primary CTAs. Master design system and tokens are persisted in `design-system/ntwkkm/MASTER.md` (`tokens.json`, `tokens.css`).
+- **Clinical Editorial (Cobalt Blue & Slate + Signal Vermilion)**: crisp alabaster-slate paper (`--color-paper`), pure white elevated cards (`--color-card`), deep slate ink (`--color-ink`), vivid clinical Cobalt blue accent (`--color-accent`), vibrant Cobalt blue showcase band (`--color-field`, luminous deep Cobalt in dark mode), and signal vermilion/orange (`--color-mark`) for brand marks and primary CTAs. Master design system and tokens are persisted in `design-system/ntwkkm/MASTER.md` (`tokens.json`, `tokens.css`).
 - **Balanced 12-column structure & tactile surfaces**: repeating content (papers, tool groups, reader sheets) uses clean 1px `--color-rule` borders, soft clinical radii (`--radius-sm: 6px`, `--radius: 10px`, `--radius-lg: 14px`, `--radius-pill: 999px`), and subtle elevation shadows (`--shadow-sm`, `--shadow-hover`). Sticky frosted glass navigation bars (`--color-glass`, `backdrop-filter: blur(12px)`) keep primary navigation and `⌘K` search within reach.
 - **Proportion & zero-overlap discipline**: filter strips (`.papers-toolbar`, `.works-tabs`) span full grid width (`grid-column: 1 / -1`) with `white-space: nowrap` pill tabs so labels never stack into narrow columns; desktop `.section-rail` labels float out of flow (`position: absolute`) and only render at `>= 94rem` so rail markers align cleanly and never collide with content.
 - **Accessible motion**: GPU-only transitions (`transform`, `opacity`, colour, shadow — never `transition: all` or layout properties); content is visible with scripting off; under `prefers-reduced-motion: reduce` every motion settles immediately.
@@ -45,12 +45,12 @@ All colours MUST be tokens declared in `shared.css` (`:root` and `[data-theme="d
 | `--color-muted` | `oklch(48% 0.02 250)` | meta, captions (`> 6:1` contrast) |
 | `--color-rule` | `oklch(89% 0.012 252)` | crisp slate-navy card & row hairlines |
 | `--color-edge` | `oklch(68% 0.02 252)` | interactive control borders |
-| `--color-accent` | `oklch(49% 0.082 208)` | rich clinical Aegean teal accent & filter states |
-| `--color-accent-soft` | `oklch(95% 0.024 205)` | soft mist-teal hover & pill tints |
-| `--color-field` / `-card` | `oklch(44% 0.072 208)` / `oklch(49% 0.082 208)` | rich Aegean teal showcase band & luminous tool panels |
-| `--color-field-ink` | `oklch(98.5% 0.004 205)` | crisp white ink on Aegean teal band (`> 7:1` contrast) |
+| `--color-accent` | `oklch(49% 0.195 262)` | vivid clinical Cobalt blue accent & filter states |
+| `--color-accent-soft` | `oklch(95% 0.022 260)` | soft mist-cobalt hover & pill tints |
+| `--color-field` / `-card` | `oklch(46% 0.19 262)` / `oklch(51% 0.185 262)` | vivid Cobalt blue showcase band & elevated tool panels |
+| `--color-field-ink` | `oklch(99% 0.003 255)` | crisp white ink on Cobalt band (`> 7:1` contrast) |
 | `--color-mark` / `-text` | `oklch(57% 0.215 29)` / `oklch(51% 0.2 29)` | signal vermilion/orange brand mark, primary CTA, active pager & reading progress |
-| `--color-focus` | `oklch(52% 0.086 208)` | 2px keyboard focus ring |
+| `--color-focus` | `oklch(52% 0.2 262)` | 2px keyboard focus ring |
 | `--color-grid-line` / `-fill` | `oklch(57% 0.215 29 / 0.22)` / `0.045` | 12-column architectural grid blueprint (`G`) |
 
 ### 3.2. Dark
@@ -76,7 +76,7 @@ Re-derived in `[data-theme="dark"]` from the same hues; see `shared.css` for val
 - **Homepage nav**: sticky frosted clinical header (`72px`, `--color-glass`, `backdrop-filter: blur(12px)`, 1px `--color-rule` bottom border): left wordmark with rounded signal vermilion/orange mark (`.wordmark--line`), right controls (`Search ⌘K` pill trigger, `Research Blog`, `#theme-toggle`, GitHub).
 - **Sections & scroll margin**: `#papers-section` and `#works-section` set `scroll-margin-top: 72px` so anchor navigation clears the sticky header cleanly.
 - **Papers**: six to a page in a 3-column grid of elevated white editorial cards (`.paper-card`, 2 columns from `40rem`, 1 column on phones) below a full-width `.papers-toolbar` strip.
-- **Tools**: `#works-section` uses the rich Aegean teal showcase band (`--color-field`). `.works-tabs` spans `grid-column: 1 / -1` directly under `.section-heading` with `white-space: nowrap` pill tabs so filters always stay on a crisp horizontal row; each `.project-group` sits in an elevated `--color-field-card` panel.
+- **Tools**: `#works-section` uses the vivid Cobalt blue showcase band (`--color-field`). `.works-tabs` spans `grid-column: 1 / -1` directly under `.section-heading` with `white-space: nowrap` pill tabs so filters always stay on a crisp horizontal row; each `.project-group` sits in an elevated `--color-field-card` panel.
 - **Reader** (`blog.html`): frosted `.reader-toolbar`, soft mist sidebar (`--color-paper-2`), and elevated white `.article-view` reading sheet (`--color-card`) with `68ch` focus mode.
 - **Favicons / PWA icons**: signal vermilion SVG favicon (`#D9241B`, matching `oklch(57% 0.215 29)` rounded square, `#F8FAFC` letter); `manifest.json` background and theme colours match `--color-paper` (`#F8FAFC`).
 

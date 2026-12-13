@@ -29,15 +29,15 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 | Ink 2 (Secondary) | `oklch(35% 0.024 252)` | `#334155` | `--color-ink-2` |
 | Muted (Meta Text) | `oklch(48% 0.02 250)` | `#475569` | `--color-muted` |
 | Rule (Border) | `oklch(89% 0.012 252)` | `#D8E0EC` | `--color-rule` |
-| Accent (Clinical Aegean Teal) | `oklch(49% 0.082 208)` | `#0A6D79` | `--color-accent` |
-| On Accent | `oklch(99% 0.003 205)` | `#FAFCFD` | `--color-accent-ink` |
-| Accent Soft | `oklch(95% 0.024 205)` | `#DDF4F6` | `--color-accent-soft` |
-| Field (Rich Aegean Teal Band) | `oklch(44% 0.072 208)` | `#085E68` | `--color-field` |
-| Field Ink | `oklch(98.5% 0.004 205)` | `#F7FBFB` | `--color-field-ink` |
+| Accent (Clinical Cobalt) | `oklch(49% 0.195 262)` | `#1855CC` | `--color-accent` |
+| On Accent | `oklch(99% 0.003 255)` | `#FAFCFE` | `--color-accent-ink` |
+| Accent Soft | `oklch(95% 0.022 260)` | `#E7F0FD` | `--color-accent-soft` |
+| Field (Vivid Cobalt Band) | `oklch(46% 0.19 262)` | `#114CBF` | `--color-field` |
+| Field Ink | `oklch(99% 0.003 255)` | `#FAFCFE` | `--color-field-ink` |
 | Mark (Signal Vermilion) | `oklch(57% 0.215 29)` | `#D9241B` | `--color-mark` |
 | Mark Text (Small Text) | `oklch(51% 0.2 29)` | `#C83B1E` | `--color-mark-text` |
 | Health (Status) | `oklch(55% 0.145 152)` | `#16A34A` | `--color-health` |
-| Focus Ring | `oklch(52% 0.086 208)` | `#0C7683` | `--color-focus` |
+| Focus Ring | `oklch(52% 0.2 262)` | `#1F5ED9` | `--color-focus` |
 
 **Color Notes:** Authoritative values live in `shared.css` (`:root` and `[data-theme="dark"]`). Root page stylesheets (`index.css`, `blog.css`) must reference tokens only (`lint-css.js` enforces zero literal colours outside `shared.css`).
 
