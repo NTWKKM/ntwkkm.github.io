@@ -67,13 +67,9 @@ This content reflects the repository structure (updated by GitHub Actions):
 |   |   |-- sarabun-thai-400.woff2
 |   |   `-- sarabun-thai-600.woff2
 |   |-- hello_world /
-|   |   |-- bg_side_0.png
-|   |   |-- bg_side_1.png
-|   |   |-- bg_side_2.png
-|   |   |-- bg_side_3.png
+|   |   |-- bg_windmill_cliffs.jpg
 |   |   |-- props.png
-|   |   |-- side.png
-|   |   `-- tiles.png
+|   |   `-- side.png
 |   |-- icons /
 |   |   |-- apple-touch-icon.png
 |   |   |-- icon-192.png
