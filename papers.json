@@ -1,5 +1,75 @@
 [
   {
+    "date": "13 Dec",
+    "title": "Peripheral Perfusion-Guided Resuscitation Compared to Standard Care or Lactate-Guided Resuscitation in Sepsis With Vasodilatory Shock.",
+    "comment": "การใช้ capillary refill time นำทาง resuscitation ใน sepsis shock ช่วยลด mortality ได้ดีกว่า lactate-guided",
+    "pmid": "43177775",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43177775/"
+  },
+  {
+    "date": "13 Dec",
+    "title": "Diagnosis and Treatment of Acute Appendicitis in African Low- and Middle-Income Countries: A Delphi Consensus on 2025 Edition of the World Society of Emergency Surgery Jerusalem Guidelines.",
+    "comment": "แนวทางใหม่ WSES 2025 สำหรับการจัดการไส้ติ่งอักเสบในทรัพยากรจำกัด ปรับปรุงมาตรฐานการรักษาและการส่งต่อ",
+    "pmid": "43175383",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43175383/"
+  },
+  {
+    "date": "13 Dec",
+    "title": "Catheter-Based Therapy for Acute Pulmonary Embolism: A State-of-the-Art Review.",
+    "comment": "สรุปเทคโนโลยีการรักษา PE แบบใช้สายสวนล่าสุด สำหรับผู้ป่วยที่เข้าเกณฑ์ระดับ intermediate-high risk",
+    "pmid": "43175377",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43175377/"
+  },
+  {
+    "date": "13 Dec",
+    "title": "High-Sensitivity Cardiac Troponin I at the Point of Care in Suspected Myocardial Infarction: From Analytical Performance to Clinical Utility.",
+    "comment": "ข้อมูลสำคัญเกี่ยวกับความแม่นยำของ hs-cTnI แบบ point-of-care ในการคัดกรอง AMI ที่ห้องฉุกเฉิน",
+    "pmid": "43175550",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43175550/"
+  },
+  {
+    "date": "13 Dec",
+    "title": "Admission Lymphocyte-to-C-Reactive Protein Ratio for Early Risk Stratification of Acute Pancreatitis in the Emergency Department: A Retrospective Cohort Study Comparing It with BISAP.",
+    "comment": "LCR เป็นตัวบ่งชี้ความรุนแรงของตับอ่อนอักเสบเฉียบพลันที่ทำได้ง่ายและแม่นยำกว่า BISAP ในช่วงแรก",
+    "pmid": "43175294",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43175294/"
+  },
+  {
+    "date": "13 Dec",
+    "title": "Prognostic Nutritional Index and In-Hospital Mortality in Acute Pulmonary Embolism: Incremental Value Beyond PESI and sPESI.",
+    "comment": "การใช้ PNI ช่วยพยากรณ์อัตราเสียชีวิตในผู้ป่วย PE ได้แม่นยำขึ้นเมื่อใช้ร่วมกับ score เดิม",
+    "pmid": "43175261",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43175261/"
+  },
+  {
+    "date": "13 Dec",
+    "title": "Rhabdomyolysis in the Emergency Department: Diagnostic Labeling, Presentation Context, and Renal Associations in a Retrospective Cohort Study.",
+    "comment": "วิเคราะห์ปัจจัยเสี่ยงและแนวทางการวินิจฉัยภาวะกล้ามเนื้อสลายใน ER เพื่อป้องกันภาวะไตวายเฉียบพลัน",
+    "pmid": "43175556",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43175556/"
+  },
+  {
+    "date": "13 Dec",
+    "title": "Final Documented Airway Use and Device Transitions in Adult Out-of-Hospital Cardiac Arrest: A Retrospective Descriptive Emergency Medical Services Study.",
+    "comment": "ภาพรวมความสำเร็จและโอกาสพลาดในการจัดการทางเดินหายใจนอกโรงพยาบาลในผู้ป่วยหัวใจหยุดเต้น",
+    "pmid": "43175551",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43175551/"
+  },
+  {
+    "date": "13 Dec",
+    "title": "Determining a Practical Right Posterior Oblique-Equivalent Chest Radiographic Projection for Central Venous Catheter Tip Confirmation and Detection of Malposition into the Right Internal Thoracic Vein: A CT-Based Anatomical Study.",
+    "comment": "เทคนิคการวางท่า X-ray เพื่อยืนยันตำแหน่ง CVC ที่แม่นยำขึ้น ป้องกันการวางสายผิดเส้น",
+    "pmid": "43175122",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43175122/"
+  },
+  {
+    "date": "13 Dec",
+    "title": "Clinically Significant Unplanned Revisits Within 72 Hours After Emergency Department Discharge: A Retrospective Cohort Study.",
+    "comment": "ระบุปัจจัยทำนายการกลับมา ER ซ้ำภายใน 72 ชม. ช่วยลดความเสี่ยงจากการปล่อยผู้ป่วยกลับบ้านเร็วเกินไป",
+    "pmid": "43175091",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43175091/"
+  },
+  {
     "date": "11 Dec",
     "title": "Vision-enabled ChatGPT for emergency thoracic trauma triage: Diagnostic accuracy compared to thoracic surgery consensus using representative computed tomography slices.",
     "comment": "AI ช่วยคัดกรองบาดเจ็บทรวงอกผ่าน CT มีความแม่นยำสูง ช่วยลดภาระและเวลาใน ER",
@@ -418,75 +488,5 @@
     "comment": "Safety Signal ที่สำคัญของยาลดน้ำหนักกลุ่มใหม่ที่กำลังเป็นที่นิยมและอาจพบในผู้ป่วย ER",
     "pmid": "43119116",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43119116/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "A normal urinalysis does not rule out ureteral stones: Evidence from a CT-confirmed emergency department cohort.",
-    "comment": "เตือนแพทย์อย่าใช้ผล urinalysis ปกติมาตัดประเด็นนิ่วในท่อไตทิ้งในผู้ป่วยที่สงสัย",
-    "pmid": "43116662",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43116662/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Emergency department visits for alleged spiking: a prospective analytical study.",
-    "comment": "ข้อมูลสถานการณ์การได้รับยาแฝง (spiking) ในผู้ป่วยฉุกเฉิน ช่วยในการคัดกรองและประเมินความเสี่ยง",
-    "pmid": "43117769",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43117769/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Improving In-Hospital Cardiac Arrest Teamwork and Guideline Adherence Through a Novel Nurse Leader Role and Preassigned Nurse Roles.",
-    "comment": "การกำหนดบทบาทพยาบาลหัวหน้าทีมช่วยเพิ่มคุณภาพการทำ CPR และการปฏิบัติตาม Guideline",
-    "pmid": "43118190",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43118190/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Reducing Antibiotic Administration Delays for Hospitalized Patients: Experience of a Sepsis Response Team.",
-    "comment": "แนวทางการลด Delay ของยาปฏิชีวนะในผู้ป่วย Sepsis โดยใช้ทีมตอบโต้ฉุกเฉิน",
-    "pmid": "43118187",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43118187/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Prehospital Pharmacologic Bundle Adherence and Outcomes in Suspected ST-Segment Elevation Myocardial Infarction.",
-    "comment": "ยืนยันความสำคัญของการทำตาม Bundle ยาในภาวะ STEMI เพื่อผลลัพธ์ที่ดีขึ้น",
-    "pmid": "43117731",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43117731/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "The mediastinum in crisis: a structure-based CT approach to acute mediastinal syndromes.",
-    "comment": "สรุปแนวทางการอ่าน CT เพื่อวินิจฉัยภาวะวิกฤตในช่องอกแบบรวดเร็วและแม่นยำ",
-    "pmid": "43117681",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43117681/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Delirium in the emergency department (III): ten things to do.",
-    "comment": "แนวทางปฏิบัติ 10 ประการสำหรับจัดการภาวะ Delirium ในห้องฉุกเฉิน",
-    "pmid": "43117684",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43117684/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Prognostic Performance of the Composite Acidosis Score in Septic Shock: A Multicenter Retrospective Validation from a Low- and Middle-Income Country.",
-    "comment": "ใช้คะแนน Composite Acidosis ช่วยพยากรณ์ความรุนแรงใน Septic Shock ได้แม่นยำขึ้น",
-    "pmid": "43117898",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43117898/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Large language models can disambiguate opioid slang on social media.",
-    "comment": "เทคโนโลยี AI ช่วยแปลคำสแลงยาเสพติด เพิ่มประสิทธิภาพการเฝ้าระวังผู้ป่วย Overdose",
-    "pmid": "43118125",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43118125/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Authors' reply to comment on \"evaluating clinical characteristics and outcomes associated with body stuffers presenting to the emergency department: a five-year retrospective analysis from a United States Poison Center\".",
-    "comment": "ข้อมูลเพิ่มเติมสำคัญเกี่ยวกับการจัดการผู้ป่วย Body stuffer ใน ER",
-    "pmid": "43118270",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43118270/"
   }
 ]
