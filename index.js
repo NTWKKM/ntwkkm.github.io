@@ -797,8 +797,8 @@ function setupBackToTop() {
 }
 
 // ---------------------------------------------------------------------------
-// hello_world side-scrolling pixel portal at the foot of index.html
-// Assets live locally in assets/hello_world/ (copied from hello_world).
+// hello_world side-scrolling Studio Ghibli HD portal at the foot of index.html
+// Assets live locally in assets/hello_world/ (synced from hello_world).
 // ---------------------------------------------------------------------------
 function setupHelloWorldPortal() {
     const portalWrap = document.getElementById('hw-portal');
@@ -813,51 +813,55 @@ function setupHelloWorldPortal() {
 
     const TARGET_URL = enterLink?.href || 'https://ntwkkm.github.io/hello_world/';
     const ASSET_BASE = 'assets/hello_world/';
-    const WORLD_H = 112;
-    const GROUND_Y = 92;
-    const SPRITE_CELL = 96;
-    const SPRITE_DRAW = 48;
-    const GRAVITY = 680;
-    const JUMP_VEL = -215;
+    const WORLD_H = 180;
+    const GROUND_Y = 148;
+    const SPRITE_CELL = 192;
+    const SPRITE_DRAW = 74;
+    const GRAVITY = 880;
+    const JUMP_VEL = -295;
+    const SPRING_VEL = -365;
     const WARP_DURATION = 0.28;
 
+    // Exact animation clips from hello_world/assets/sprites/hd/side.json (ghibli_hd)
     const CLIPS = {
-        idle: { frames: [0, 0, 0, 1, 2, 3, 4, 4, 5, 6], fps: 10, loop: true },
-        run: { frames: [7, 8, 9, 10, 11, 12, 13, 14], fps: 14.1, loop: true },
-        jump: { frames: [23, 24, 25, 26], fps: 14, loop: false },
-        fall: { frames: [27], fps: 14, loop: false },
-        land: { frames: [28, 29], fps: 14, loop: false },
+        idle: { frames: [0, 1, 2, 3, 2, 1], fps: 6, loop: true },
+        run: { frames: [8, 9, 10, 11], fps: 11.5, loop: true },
+        jump: { frames: [24, 25, 26, 27], fps: 12, loop: false },
+        fall: { frames: [28, 29, 30, 31], fps: 9.5, loop: true },
+        land: { frames: [4, 5], fps: 12, loop: false },
+        spring: { frames: [22, 23], fps: 7.5, loop: false },
     };
 
-    // Exact atlas rectangles from hello_world/assets/world/props.json
+    // Exact atlas rectangles from hello_world/assets/sprites/hd/props.json (256x256 cells)
     const PROPS = {
-        house1: { x: 232, y: 0, w: 96, h: 104 },
-        tree1: { x: 320, y: 152, w: 64, h: 88 },
-        tree2: { x: 386, y: 152, w: 60, h: 80 },
-        tree3: { x: 196, y: 152, w: 72, h: 96 },
-        pine: { x: 270, y: 152, w: 48, h: 96 },
-        bush: { x: 374, y: 324, w: 32, h: 24 },
-        rock: { x: 468, y: 324, w: 26, h: 20 },
-        crate: { x: 442, y: 324, w: 24, h: 24 },
-        lamp: { x: 0, y: 324, w: 20, h: 56 },
-        coin: { x: 46, y: 382, w: 16, h: 16 },
-        p_side: { x: 350, y: 258, w: 48, h: 64 },
+        cat_idle: { x: 0, y: 0, w: 256, h: 256 },
+        cat_walk: { x: 256, y: 0, w: 256, h: 256 },
+        shrine_unlit: { x: 512, y: 0, w: 256, h: 256 },
+        shrine_lit: { x: 768, y: 0, w: 256, h: 256 },
+        checkpoint_unlit: { x: 0, y: 256, w: 256, h: 256 },
+        checkpoint_lit: { x: 256, y: 256, w: 256, h: 256 },
+        sky_relic: { x: 512, y: 256, w: 256, h: 256 },
+        spring_canopy: { x: 768, y: 256, w: 256, h: 256 },
     };
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const images = {};
     let assetsStarted = false;
 
-    let viewW = 480;
-    let scale = 1.5;
+    let viewW = 540;
+    let scale = 1.2;
     let dpr = 1;
-    let worldW = 740;
-    let portalX = 688;
-    let autoSpeed = 240;
-    let scenery = [];
-    let coins = [];
+    let worldW = 840;
+    let portalX = 772;
+    let autoSpeed = 260;
+    let catX = 112;
+    let springX = 340;
+    let springBounce = 0;
+    let lanterns = [];
+    let relics = [];
     let jumpTriggers = [];
     let particles = [];
+    let motes = [];
 
     const keys = { left: false, right: false };
     let activePointerId = null;
@@ -876,12 +880,13 @@ function setupHelloWorldPortal() {
     let elapsed = 0;
 
     const player = {
-        x: 64,
+        x: 68,
         y: GROUND_Y,
         vx: 0,
         vy: 0,
         facing: 1,
         grounded: true,
+        springing: false,
         landTimer: 0,
         clip: 'idle',
         frameTime: 0,
@@ -890,6 +895,10 @@ function setupHelloWorldPortal() {
     let camX = 0;
 
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const hash1 = (n) => {
+        const s = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+        return s - Math.floor(s);
+    };
 
     function syncPauseButton() {
         if (!pauseBtn) return;
@@ -902,12 +911,8 @@ function setupHelloWorldPortal() {
         assetsStarted = true;
         const manifest = {
             side: 'side.png',
-            bg0: 'bg_side_0.png',
-            bg1: 'bg_side_1.png',
-            bg2: 'bg_side_2.png',
-            bg3: 'bg_side_3.png',
-            tiles: 'tiles.png',
             props: 'props.png',
+            bg: 'bg_windmill_cliffs.jpg',
         };
         const onLoad = () => {
             render();
@@ -924,39 +929,46 @@ function setupHelloWorldPortal() {
     }
 
     function buildWorld() {
-        const scrollSpan = Math.round(clamp(viewW * 0.42, 240, 320));
-        worldW = Math.max(Math.round(viewW + scrollSpan), 560);
-        portalX = worldW - 52;
-        autoSpeed = clamp(Math.round(worldW * 0.34), 210, 300);
+        const scrollSpan = Math.round(clamp(viewW * 0.45, 260, 380));
+        worldW = Math.max(Math.round(viewW + scrollSpan), 680);
+        portalX = worldW - 68;
+        autoSpeed = clamp(Math.round(worldW * 0.34), 230, 320);
 
-        // Space obstacles beyond one full jump arc so both auto-hops always land cleanly
-        const span = Math.max(240, portalX - 150);
-        const jumpAirTime = (2 * Math.abs(JUMP_VEL)) / GRAVITY;
-        const minJumpGap = Math.ceil(jumpAirTime * autoSpeed + 28);
-        const crateX = Math.round(140 + span * 0.34);
-        const rockX = Math.min(portalX - 68, Math.max(Math.round(140 + span * 0.78), crateX + minJumpGap));
+        const span = Math.max(280, portalX - 180);
+        catX = 122;
+        const lamp1X = Math.round(160 + span * 0.16);
+        springX = Math.round(160 + span * 0.42);
+        const shrineX = Math.min(portalX - 110, Math.round(160 + span * 0.74));
+        const lamp2X = portalX - 62;
 
-        scenery = [
-            { k: 'house1', x: 54, s: 0.62, layer: 0 },
-            { k: 'lamp', x: 108, s: 0.66, layer: 0 },
-            { k: 'tree1', x: 148, s: 0.68, layer: 0 },
-            { k: 'bush', x: Math.round(140 + span * 0.16), s: 0.8, layer: 0 },
-            { k: 'pine', x: Math.round(140 + span * 0.56), s: 0.72, layer: 0 },
-            { k: 'crate', x: crateX, s: 0.75, layer: 1 },
-            { k: 'tree2', x: Math.round((crateX + rockX) / 2), s: 0.68, layer: 0 },
-            { k: 'rock', x: rockX, s: 0.75, layer: 1 },
-            { k: 'tree3', x: Math.min(portalX - 76, Math.round(140 + span * 0.88)), s: 0.66, layer: 0 },
-            { k: 'lamp', x: portalX - 42, s: 0.66, layer: 0 },
+        lanterns = [
+            { kind: 'checkpoint', x: lamp1X, drawH: 76, lit: false },
+            { kind: 'shrine', x: shrineX, drawH: 64, lit: false },
+            { kind: 'checkpoint', x: lamp2X, drawH: 76, lit: false },
         ];
 
-        jumpTriggers = [crateX - 28, rockX - 26];
+        // Auto-hop trigger for the shrine's floating sky relic; spring canopy auto-launches on contact
+        jumpTriggers = [shrineX - 48];
 
-        coins = [
-            { x: crateX - 18, y: GROUND_Y - 28, taken: false },
-            { x: crateX, y: GROUND_Y - 38, taken: false },
-            { x: crateX + 18, y: GROUND_Y - 28, taken: false },
-            { x: rockX, y: GROUND_Y - 32, taken: false },
+        relics = [
+            { x: springX + 26, y: GROUND_Y - 72, taken: false },
+            { x: springX + 64, y: GROUND_Y - 94, taken: false },
+            { x: springX + 102, y: GROUND_Y - 78, taken: false },
+            { x: shrineX, y: GROUND_Y - 70, taken: false },
         ];
+
+        if (motes.length === 0) {
+            for (let i = 0; i < 16; i += 1) {
+                motes.push({
+                    x: hash1(i * 3 + 1),
+                    y: 0.1 + hash1(i * 3 + 2) * 0.72,
+                    speed: 0.012 + hash1(i * 3 + 3) * 0.018,
+                    size: 1.4 + hash1(i * 5 + 4) * 1.8,
+                    phase: hash1(i * 7 + 5) * Math.PI * 2,
+                    warm: i % 3 !== 0,
+                });
+            }
+        }
     }
 
     function resize() {
@@ -964,15 +976,15 @@ function setupHelloWorldPortal() {
         if (!rect.width || !rect.height) return;
         dpr = Math.min(window.devicePixelRatio || 1, 2);
         scale = rect.height / WORLD_H;
-        viewW = Math.max(200, rect.width / scale);
+        viewW = Math.max(240, rect.width / scale);
         canvas.width = Math.max(1, Math.round(rect.width * dpr));
         canvas.height = Math.max(1, Math.round(rect.height * dpr));
         const prevRatio = worldW > 0 ? player.x / worldW : 0;
         buildWorld();
         if (!autoRun && !warping && prevRatio <= 0.15) {
-            player.x = 64;
+            player.x = 68;
         } else {
-            player.x = clamp(player.x, 24, portalX - 16);
+            player.x = clamp(player.x, 28, portalX - 18);
         }
         camX = clamp(player.x - viewW * 0.34, 0, Math.max(0, worldW - viewW));
         render();
@@ -988,38 +1000,42 @@ function setupHelloWorldPortal() {
         activePointerId = null;
         pointerDragged = false;
         dragDir = 0;
-        player.x = 64;
+        springBounce = 0;
+        player.x = 68;
         player.y = GROUND_Y;
         player.vx = 0;
         player.vy = 0;
         player.facing = 1;
         player.grounded = true;
+        player.springing = false;
         player.landTimer = 0;
         player.clip = 'idle';
         player.frameTime = 0;
         particles = [];
-        coins.forEach((c) => { c.taken = false; });
+        relics.forEach((r) => { r.taken = false; });
+        lanterns.forEach((l) => { l.lit = false; });
         camX = 0;
         stage.classList.remove('is-active', 'is-warping');
         render();
         syncLoop();
     }
 
-    function spawnParticles(x, y, count, gold) {
+    function spawnParticles(x, y, count, tone) {
         for (let i = 0; i < count; i += 1) {
-            const angle = gold
-                ? (Math.PI * 2 * i) / count + Math.random() * 0.4
-                : -Math.PI * (0.2 + Math.random() * 0.6);
-            const speed = gold ? 28 + Math.random() * 34 : 14 + Math.random() * 24;
+            const radial = tone === 'relic' || tone === 'gold';
+            const angle = radial
+                ? (Math.PI * 2 * i) / count + Math.random() * 0.45
+                : -Math.PI * (0.18 + Math.random() * 0.64);
+            const speed = radial ? 34 + Math.random() * 44 : 18 + Math.random() * 28;
             particles.push({
                 x,
                 y,
                 vx: Math.cos(angle) * speed,
-                vy: Math.sin(angle) * speed - (gold ? 18 : 6),
+                vy: Math.sin(angle) * speed - (radial ? 22 : 8),
                 life: 0,
-                max: gold ? 0.42 : 0.28,
-                size: gold ? 2 : 1.5,
-                gold,
+                max: radial ? 0.52 : 0.34,
+                size: radial ? 2.6 : 2.1,
+                tone,
             });
         }
     }
@@ -1028,9 +1044,20 @@ function setupHelloWorldPortal() {
         if (!player.grounded || warping) return;
         player.vy = JUMP_VEL;
         player.grounded = false;
+        player.springing = false;
         player.clip = 'jump';
         player.frameTime = 0;
-        spawnParticles(player.x, GROUND_Y, 4, false);
+        spawnParticles(player.x, GROUND_Y, 5, 'dust');
+    }
+
+    function triggerSpringLaunch() {
+        player.vy = SPRING_VEL;
+        player.grounded = false;
+        player.springing = true;
+        player.clip = 'spring';
+        player.frameTime = 0;
+        springBounce = 1;
+        spawnParticles(springX, GROUND_Y - 26, 9, 'gold');
     }
 
     function navigateToTarget() {
@@ -1062,7 +1089,7 @@ function setupHelloWorldPortal() {
         warpElapsed = 0;
         autoRun = false;
         player.vx = 0;
-        spawnParticles(portalX, GROUND_Y - 26, 12, true);
+        spawnParticles(portalX, GROUND_Y - 38, 16, 'relic');
         stage.classList.add('is-warping');
     }
 
@@ -1075,6 +1102,10 @@ function setupHelloWorldPortal() {
             if (warpElapsed >= WARP_DURATION) {
                 navigateToTarget();
             }
+        }
+
+        if (springBounce > 0) {
+            springBounce = Math.max(0, springBounce - dt * 3.4);
         }
 
         // Determine desired horizontal direction
@@ -1091,18 +1122,18 @@ function setupHelloWorldPortal() {
             moveDir = -1;
         }
 
-        const speed = autoRun ? autoSpeed : 185;
+        const speed = autoRun ? autoSpeed : 210;
         player.vx = moveDir * speed;
         if (moveDir !== 0) {
             player.facing = moveDir;
             stage.classList.add('is-active');
         }
 
-        // Auto-hop over obstacles during auto-run so the hero collects the coin arc
+        // Auto-hop before floating relic near shrine
         if (autoRun && player.grounded) {
             for (let i = 0; i < jumpTriggers.length; i += 1) {
                 const tx = jumpTriggers[i];
-                if (player.x >= tx - 8 && player.x <= tx + 10) {
+                if (player.x >= tx - 10 && player.x <= tx + 12) {
                     triggerJump();
                     break;
                 }
@@ -1110,7 +1141,18 @@ function setupHelloWorldPortal() {
         }
 
         const prevX = player.x;
-        player.x = clamp(player.x + player.vx * dt, 22, portalX);
+        player.x = clamp(player.x + player.vx * dt, 26, portalX);
+
+        // Bounce off the red-and-cream spring canopy when stepping onto it
+        if (
+            !warping &&
+            player.vy >= -40 &&
+            Math.abs(player.x - springX) < 18 &&
+            player.y >= GROUND_Y - 26 &&
+            springBounce <= 0.25
+        ) {
+            triggerSpringLaunch();
+        }
 
         if (!player.grounded) {
             player.vy += GRAVITY * dt;
@@ -1119,8 +1161,9 @@ function setupHelloWorldPortal() {
                 player.y = GROUND_Y;
                 player.vy = 0;
                 player.grounded = true;
-                player.landTimer = 0.12;
-                spawnParticles(player.x, GROUND_Y, 4, false);
+                player.springing = false;
+                player.landTimer = 0.14;
+                spawnParticles(player.x, GROUND_Y, 5, 'dust');
             }
         } else if (player.landTimer > 0) {
             player.landTimer = Math.max(0, player.landTimer - dt);
@@ -1129,16 +1172,20 @@ function setupHelloWorldPortal() {
         // Running heel dust
         if (player.grounded && Math.abs(player.vx) > 20) {
             player.dustTimer += dt;
-            if (player.dustTimer >= 0.14) {
+            if (player.dustTimer >= 0.15) {
                 player.dustTimer = 0;
-                spawnParticles(player.x - player.facing * 8, GROUND_Y, 2, false);
+                spawnParticles(player.x - player.facing * 12, GROUND_Y, 2, 'dust');
             }
         }
 
         // Choose sprite clip
         let nextClip = 'idle';
         if (!player.grounded) {
-            nextClip = player.vy < -30 ? 'jump' : 'fall';
+            if (player.springing && player.vy < -60) {
+                nextClip = 'spring';
+            } else {
+                nextClip = player.vy < -35 ? 'jump' : 'fall';
+            }
         } else if (player.landTimer > 0 && Math.abs(player.vx) < 10) {
             nextClip = 'land';
         } else if (Math.abs(player.vx) > 10) {
@@ -1151,15 +1198,24 @@ function setupHelloWorldPortal() {
             player.frameTime += dt;
         }
 
-        // Coin pickup
-        for (let i = 0; i < coins.length; i += 1) {
-            const c = coins[i];
-            if (c.taken) continue;
-            const dx = player.x - c.x;
-            const dy = (player.y - 20) - c.y;
-            if (dx * dx + dy * dy < 20 * 20) {
-                c.taken = true;
-                spawnParticles(c.x, c.y, 7, true);
+        // Light up streetlamps & mossy stone shrine as the hero passes
+        for (let i = 0; i < lanterns.length; i += 1) {
+            const l = lanterns[i];
+            if (!l.lit && player.x >= l.x - 18) {
+                l.lit = true;
+                spawnParticles(l.x, GROUND_Y - l.drawH * 0.62, 8, 'gold');
+            }
+        }
+
+        // Sky relic pickup
+        for (let i = 0; i < relics.length; i += 1) {
+            const r = relics[i];
+            if (r.taken) continue;
+            const dx = player.x - r.x;
+            const dy = (player.y - 32) - r.y;
+            if (dx * dx + dy * dy < 30 * 30) {
+                r.taken = true;
+                spawnParticles(r.x, r.y, 10, 'relic');
             }
         }
 
@@ -1174,126 +1230,374 @@ function setupHelloWorldPortal() {
             p.life += dt;
             p.x += p.vx * dt;
             p.y += p.vy * dt;
-            p.vy += 120 * dt;
+            p.vy += (p.tone === 'dust' ? 140 : 75) * dt;
             if (p.life >= p.max) particles.splice(i, 1);
         }
 
         // Enter portal only on an active rightward step into the archway (never from resize clamping)
-        if (!warping && player.vx > 0 && player.x > prevX && player.x >= portalX - 10) {
+        if (!warping && player.vx > 0 && player.x > prevX && player.x >= portalX - 14) {
             beginWarp();
         }
     }
 
-    function drawParallaxStrip(img, sy, sh, drawY, drawH, rate, drift) {
-        if (!img || !img.complete || !img.naturalWidth) return;
-        const tileW = Math.round((img.naturalWidth * drawH) / sh);
-        if (tileW <= 0) return;
-        let offset = -((camX * rate + drift) % tileW);
-        if (offset > 0) offset -= tileW;
-        for (let x = offset; x < viewW; x += tileW) {
-            ctx.drawImage(img, 0, sy, img.naturalWidth, sh, Math.floor(x), drawY, tileW + 1, drawH);
-        }
-    }
-
-    function drawProp(name, worldX, groundY, propScale) {
+    function drawPropSprite(name, worldX, groundY, drawH, opts = {}) {
         const img = images.props;
         const r = PROPS[name];
         if (!img || !img.complete || !img.naturalWidth || !r) return;
-        const dw = Math.round(r.w * propScale);
-        const dh = Math.round(r.h * propScale);
-        const sx = Math.round(worldX - camX - dw / 2);
-        if (sx + dw < -16 || sx > viewW + 16) return;
-        ctx.drawImage(img, r.x, r.y, r.w, r.h, sx, Math.round(groundY - dh), dw, dh);
+        const drawW = drawH * (r.w / r.h);
+        const sx = worldX - camX;
+        if (sx + drawW / 2 < -24 || sx - drawW / 2 > viewW + 24) return;
+        const scaleX = opts.scaleX || 1;
+        const scaleY = opts.scaleY || 1;
+        ctx.save();
+        ctx.translate(sx, groundY);
+        ctx.scale(scaleX, scaleY);
+        ctx.drawImage(img, r.x, r.y, r.w, r.h, -drawW / 2, -drawH, drawW, drawH);
+        ctx.restore();
+    }
+
+    function drawBackdrop() {
+        const img = images.bg;
+        if (img?.complete && img.naturalWidth) {
+            // Render one unbroken cinema-wide panoramic slice (cover-fit + gentle parallax pan, zero seams)
+            const drawH = GROUND_Y + 12;
+            const maxCam = Math.max(0, worldW - viewW);
+            const panRange = Math.round(maxCam * 0.16);
+            const targetW = viewW + panRange;
+            const naturalAspect = img.naturalWidth / img.naturalHeight;
+            const targetAspect = targetW / drawH;
+
+            let sx = 0;
+            let sy = 0;
+            let sw = img.naturalWidth;
+            let sh = img.naturalHeight;
+            if (targetAspect > naturalAspect) {
+                // Wide stage: crop a horizontal panoramic band centered on the coastal cliffs & windmills
+                sh = Math.max(160, Math.round(img.naturalWidth / targetAspect));
+                sy = Math.round((img.naturalHeight - sh) * 0.42);
+            } else {
+                // Narrow mobile stage: crop horizontally while keeping full sky-to-cliff height
+                sw = Math.round(img.naturalHeight * targetAspect);
+                sx = Math.round((img.naturalWidth - sw) * 0.5);
+            }
+            const panX = maxCam > 0 ? Math.round((camX / maxCam) * panRange) : 0;
+            ctx.drawImage(img, sx, sy, sw, sh, -panX, 0, targetW, drawH);
+        } else {
+            // Warm Ghibli sky fallback while backdrop loads
+            const sky = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+            sky.addColorStop(0, '#6db0d9');
+            sky.addColorStop(0.65, '#b8dfeb');
+            sky.addColorStop(1, '#f4ebd2');
+            ctx.fillStyle = sky;
+            ctx.fillRect(0, 0, viewW, GROUND_Y + 4);
+        }
+
+        // Soft sunlit horizon mist for foreground readability
+        const mist = ctx.createLinearGradient(0, GROUND_Y - 38, 0, GROUND_Y + 2);
+        mist.addColorStop(0, 'rgba(255, 249, 232, 0)');
+        mist.addColorStop(1, 'rgba(255, 247, 224, 0.24)');
+        ctx.fillStyle = mist;
+        ctx.fillRect(0, GROUND_Y - 38, viewW, 40);
+    }
+
+    function drawPainterlyGround() {
+        const groundH = WORLD_H - GROUND_Y;
+
+        // 1. Layered warm terracotta/earth gradient base (matching Ghibli cliff stone & soil)
+        const soil = ctx.createLinearGradient(0, GROUND_Y, 0, WORLD_H);
+        soil.addColorStop(0, '#8d7355');
+        soil.addColorStop(0.28, '#6e523a');
+        soil.addColorStop(0.7, '#543c29');
+        soil.addColorStop(1, '#3b281b');
+        ctx.fillStyle = soil;
+        ctx.fillRect(0, GROUND_Y, viewW, groundH + 2);
+
+        // Soft cast shadow beneath the grassy overhang
+        const lipShadow = ctx.createLinearGradient(0, GROUND_Y + 4, 0, GROUND_Y + 13);
+        lipShadow.addColorStop(0, 'rgba(34, 24, 16, 0.34)');
+        lipShadow.addColorStop(1, 'rgba(34, 24, 16, 0)');
+        ctx.fillStyle = lipShadow;
+        ctx.fillRect(0, GROUND_Y + 4, viewW, 9);
+
+        // 2. Painterly stone wall & packed-earth pebbles (matching Windmill Cliffs stonework)
+        const stoneStep = 28;
+        const startCol = Math.floor(camX / stoneStep) - 1;
+        const endCol = Math.ceil((camX + viewW) / stoneStep) + 1;
+        for (let col = startCol; col <= endCol; col += 1) {
+            const h1 = hash1(col * 11 + 3);
+            const h2 = hash1(col * 17 + 7);
+            const h3 = hash1(col * 29 + 13);
+            const sx = col * stoneStep - camX;
+
+            // Warm sunlit stone block along upper footpath edge
+            const bw = 14 + h1 * 10;
+            const bh = 6.5 + h2 * 3;
+            const bx = sx + 2 + h3 * 4;
+            const by = GROUND_Y + 7 + h2 * 2;
+            ctx.fillStyle = h1 > 0.55 ? '#c7b595' : (h1 > 0.25 ? '#b39f7f' : '#9f8c70');
+            ctx.beginPath();
+            ctx.roundRect(bx, by, bw, bh, 2.5);
+            ctx.fill();
+            // Sunlit top bevel highlight
+            ctx.fillStyle = 'rgba(255, 248, 224, 0.25)';
+            ctx.fillRect(bx + 1.5, by + 0.8, bw - 3, 1.5);
+            ctx.strokeStyle = 'rgba(56, 42, 28, 0.42)';
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+
+            // Lower nestled cliff stones
+            const lw = 12 + h2 * 11;
+            const lh = 6 + h3 * 3.5;
+            const lx = sx + 10 + h1 * 8;
+            const ly = GROUND_Y + 17 + h1 * 6;
+            ctx.fillStyle = h2 > 0.5 ? '#7c6d59' : '#6b5e4c';
+            ctx.beginPath();
+            ctx.roundRect(lx, ly, lw, lh, 2.5);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(38, 26, 17, 0.48)';
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+        }
+
+        // 3. Soft painterly meadow turf ribbon along GROUND_Y
+        const grassGrad = ctx.createLinearGradient(0, GROUND_Y - 3, 0, GROUND_Y + 7);
+        grassGrad.addColorStop(0, '#9bc75a');
+        grassGrad.addColorStop(0.5, '#6fa342');
+        grassGrad.addColorStop(1, '#4b7830');
+        ctx.fillStyle = grassGrad;
+        ctx.fillRect(0, GROUND_Y - 2, viewW, 7);
+
+        // Organic overhanging moss tufts, swaying grass blades & wildflowers
+        const tuftStep = 18;
+        const tStart = Math.floor(camX / tuftStep) - 1;
+        const tEnd = Math.ceil((camX + viewW) / tuftStep) + 1;
+        for (let col = tStart; col <= tEnd; col += 1) {
+            const h1 = hash1(col * 19 + 5);
+            const h2 = hash1(col * 23 + 11);
+            const tx = col * tuftStep - camX;
+            const sway = Math.sin(elapsed * 2.1 + col * 0.7) * 1.1;
+
+            // Irregular soft overhanging moss/grass edge
+            ctx.fillStyle = h1 > 0.5 ? '#5b8f38' : '#4f8031';
+            ctx.beginPath();
+            ctx.ellipse(tx + 5 + h1 * 8, GROUND_Y + 4.8, 7 + h2 * 5, 2.4 + h1 * 1.6, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Sunlit grass blades
+            ctx.strokeStyle = h1 > 0.45 ? '#add667' : '#80b548';
+            ctx.lineWidth = 1.3;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(tx + 4, GROUND_Y - 1);
+            ctx.quadraticCurveTo(tx + 4 + sway, GROUND_Y - 4.5 - h1 * 3, tx + 2.5 + sway * 1.2, GROUND_Y - 5.5 - h2 * 2.5);
+            ctx.moveTo(tx + 11, GROUND_Y - 1);
+            ctx.quadraticCurveTo(tx + 12 + sway, GROUND_Y - 3.5 - h2 * 2.5, tx + 13 + sway * 1.2, GROUND_Y - 4.8 - h1 * 2.2);
+            ctx.stroke();
+
+            // Tiny Ghibli wildflowers
+            if (h1 > 0.66) {
+                const fx = tx + 8 + sway * 0.85;
+                const fy = GROUND_Y - 3.8 - h2 * 3;
+                ctx.fillStyle = h2 > 0.66 ? '#fff6cf' : (h2 > 0.33 ? '#f8d35e' : '#f49aa2');
+                ctx.beginPath();
+                ctx.arc(fx, fy, 1.8, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        // Subtle sunlit rim highlight along top of meadow
+        ctx.strokeStyle = 'rgba(232, 245, 178, 0.45)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, GROUND_Y - 2);
+        ctx.lineTo(viewW, GROUND_Y - 2);
+        ctx.stroke();
+    }
+
+    function drawGhibliPortal(screenX) {
+        if (screenX < -80 || screenX > viewW + 80) return;
+
+        const archW = 54;
+        const archH = 74;
+        const centerY = GROUND_Y - 32;
+        const pulse = 0.28 + 0.14 * Math.sin(elapsed * 3.2);
+
+        // Soft emerald-gold atmospheric halo
+        ctx.save();
+        const halo = ctx.createRadialGradient(screenX, centerY, 6, screenX, centerY, 54);
+        halo.addColorStop(0, `rgba(116, 232, 210, ${pulse + 0.22})`);
+        halo.addColorStop(0.55, `rgba(248, 224, 146, ${pulse * 0.45})`);
+        halo.addColorStop(1, 'rgba(116, 232, 210, 0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(screenX, centerY, 54, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Swirling spirit-light portal interior
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(screenX - 18, GROUND_Y + 1);
+        ctx.lineTo(screenX - 18, GROUND_Y - 40);
+        ctx.arc(screenX, GROUND_Y - 40, 18, Math.PI, 0, false);
+        ctx.lineTo(screenX + 18, GROUND_Y + 1);
+        ctx.closePath();
+        ctx.clip();
+
+        const vortex = ctx.createRadialGradient(screenX, centerY, 2, screenX, centerY, 34);
+        vortex.addColorStop(0, '#f8fff5');
+        vortex.addColorStop(0.4, '#7de6d4');
+        vortex.addColorStop(0.8, '#2c939c');
+        vortex.addColorStop(1, '#1c4d5e');
+        ctx.fillStyle = vortex;
+        ctx.fillRect(screenX - 20, GROUND_Y - 62, 40, 64);
+
+        // Gently rotating stardust rings inside archway
+        ctx.strokeStyle = 'rgba(255, 248, 214, 0.55)';
+        ctx.lineWidth = 1.4;
+        for (let r = 0; r < 2; r += 1) {
+            ctx.beginPath();
+            ctx.arc(
+                screenX,
+                centerY,
+                10 + r * 6,
+                elapsed * (1.4 - r * 0.4) + r * 2,
+                elapsed * (1.4 - r * 0.4) + r * 2 + Math.PI * 1.15
+            );
+            ctx.stroke();
+        }
+        ctx.restore();
+
+        // Hand-painted mossy stone archway frame
+        ctx.fillStyle = '#9b9687';
+        ctx.strokeStyle = '#3f3830';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(screenX - archW / 2, GROUND_Y + 2);
+        ctx.lineTo(screenX - archW / 2, GROUND_Y - 42);
+        ctx.arc(screenX, GROUND_Y - 42, archW / 2, Math.PI, 0, false);
+        ctx.lineTo(screenX + archW / 2, GROUND_Y + 2);
+        ctx.lineTo(screenX + 18, GROUND_Y + 2);
+        ctx.lineTo(screenX + 18, GROUND_Y - 40);
+        ctx.arc(screenX, GROUND_Y - 40, 18, 0, Math.PI, true);
+        ctx.lineTo(screenX - 18, GROUND_Y + 2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Warm sunlit moss patches on arch crown (separate subpaths so they never bridge the opening)
+        ctx.fillStyle = '#6ea043';
+        [
+            [screenX - 13, GROUND_Y - 62, 9, 4.5, -0.35],
+            [screenX + 11, GROUND_Y - 64, 7.5, 4, 0.3],
+            [screenX - 22, GROUND_Y - 22, 4, 7, 0.1],
+        ].forEach(([mx, my, rx, ry, rot]) => {
+            ctx.beginPath();
+            ctx.ellipse(mx, my, rx, ry, rot, 0, Math.PI * 2);
+            ctx.fill();
+        });
+
+        // Floating signpost label above portal
+        const bob = Math.sin(elapsed * 2.6) * 2;
+        ctx.font = '600 9.5px ui-monospace, Menlo, monospace';
+        ctx.textAlign = 'center';
+        const pillW = 78;
+        const pillH = 16;
+        const pillX = screenX - pillW / 2;
+        const pillY = GROUND_Y - archH - 20 + bob;
+        ctx.fillStyle = 'rgba(24, 30, 38, 0.78)';
+        ctx.beginPath();
+        ctx.roundRect(pillX, pillY, pillW, pillH, 4);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(245, 240, 224, 0.35)';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+        ctx.fillStyle = '#f8f5ec';
+        ctx.fillText('hello_world', screenX, pillY + 11);
+        ctx.restore();
+    }
+
+    function drawGroundShadow(worldX, radiusX) {
+        const sx = worldX - camX;
+        if (sx < -40 || sx > viewW + 40) return;
+        ctx.save();
+        ctx.fillStyle = 'rgba(30, 38, 22, 0.24)';
+        ctx.beginPath();
+        ctx.ellipse(sx, GROUND_Y + 1, radiusX, 3.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
     }
 
     function render() {
         ctx.setTransform(scale * dpr, 0, 0, scale * dpr, 0, 0);
-        ctx.imageSmoothingEnabled = false;
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
         ctx.clearRect(0, 0, viewW, WORLD_H);
 
-        // 1. Sky + sun (bg_side_0.png) — keep exact 1:1 aspect ratio so sun stays circular
-        if (images.bg0?.complete && images.bg0.naturalWidth) {
-            const img = images.bg0;
-            const sy = 150;
-            const sh = img.naturalHeight - sy;
-            const drawH = GROUND_Y + 2;
-            const drawW = Math.round((img.naturalWidth * drawH) / sh);
-            // Stretch a clean cloud/sun-free sky column across the full viewport first
-            ctx.drawImage(img, img.naturalWidth - 16, sy, 16, sh, 0, 0, viewW, drawH);
-            const sunX = Math.round(viewW * 0.12 - camX * 0.06);
-            ctx.drawImage(img, 0, sy, img.naturalWidth, sh, sunX, 0, drawW, drawH);
-        }
+        // 1. Studio Ghibli HD painted backdrop (Windmill Cliffs)
+        drawBackdrop();
 
-        // 2. Parallax clouds, distant mountains, pine treeline
-        drawParallaxStrip(images.bg1, 155, 220, 4, 52, 0.12, elapsed * 5);
-        drawParallaxStrip(images.bg2, 330, 182, GROUND_Y - 48, 50, 0.24, 0);
-        drawParallaxStrip(images.bg3, 386, 126, GROUND_Y - 30, 32, 0.44, 0);
+        // 2. Painterly Ghibli meadow grass & cobblestone ground strip
+        drawPainterlyGround();
 
-        // 3. Background scenery props
-        scenery.forEach((p) => {
-            if (p.layer === 0) drawProp(p.k, p.x, GROUND_Y + 1, p.s);
-        });
-
-        // 4. Destination portal (p_side) with subtle pulsing aura
-        const portalScreenX = Math.round(portalX - camX);
-        if (portalScreenX > -60 && portalScreenX < viewW + 60) {
-            const pulse = 0.22 + 0.12 * Math.sin(elapsed * 3.6);
-            ctx.save();
-            const grad = ctx.createRadialGradient(
-                portalScreenX, GROUND_Y - 26, 4,
-                portalScreenX, GROUND_Y - 26, 36
-            );
-            grad.addColorStop(0, `rgba(130, 240, 180, ${pulse + 0.18})`);
-            grad.addColorStop(1, 'rgba(130, 240, 180, 0)');
-            ctx.fillStyle = grad;
-            ctx.beginPath();
-            ctx.arc(portalScreenX, GROUND_Y - 26, 36, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-
-            drawProp('p_side', portalX, GROUND_Y + 1, 0.86);
-
-            // Pixel signpost label floating gently above portal
-            const bob = Math.round(Math.sin(elapsed * 2.8) * 1.5);
-            ctx.save();
-            ctx.font = '600 8px ui-monospace, Menlo, monospace';
-            ctx.textAlign = 'center';
-            ctx.fillStyle = 'rgba(12, 16, 28, 0.72)';
-            ctx.fillRect(portalScreenX - 31, GROUND_Y - 70 + bob, 62, 12);
-            ctx.fillStyle = '#f5f4ef';
-            ctx.fillText('hello_world', portalScreenX, GROUND_Y - 61 + bob);
-            ctx.restore();
-        }
-
-        // 5. Grass + dirt ground tiles (tiles.png row 3: cols 0-2 grass top, 3-5 dirt fill)
-        if (images.tiles?.complete && images.tiles.naturalWidth) {
-            const tile = 16;
-            // Solid soil backing sampled from tiles.png prevents subpixel seams at fractional zoom
-            ctx.drawImage(images.tiles, 52, 54, 8, 8, 0, GROUND_Y + 4, viewW, WORLD_H - GROUND_Y);
-            const startCol = Math.floor(camX / tile);
-            const endCol = Math.ceil((camX + viewW) / tile) + 1;
-            for (let col = startCol; col <= endCol; col += 1) {
-                const x0 = Math.floor(col * tile - camX);
-                const w = Math.floor((col + 1) * tile - camX) - x0;
-                const topIdx = ((col % 3) + 3) % 3;
-                const fillIdx = 3 + (((col * 2) % 3 + 3) % 3);
-                ctx.drawImage(images.tiles, topIdx * tile, 48, tile, tile, x0, GROUND_Y, w, tile);
-                ctx.drawImage(images.tiles, fillIdx * tile, 48, tile, tile, x0, GROUND_Y + tile, w, tile);
+        // 3. Background interactive lanterns & mossy stone shrine
+        lanterns.forEach((l) => {
+            const screenX = l.x - camX;
+            if (l.lit && screenX > -60 && screenX < viewW + 60) {
+                const glowY = GROUND_Y - l.drawH * (l.kind === 'checkpoint' ? 0.68 : 0.62);
+                const pulse = 0.24 + 0.08 * Math.sin(elapsed * 4.5 + l.x);
+                ctx.save();
+                const g = ctx.createRadialGradient(screenX, glowY, 2, screenX, glowY, 34);
+                g.addColorStop(0, `rgba(255, 220, 128, ${pulse + 0.26})`);
+                g.addColorStop(1, 'rgba(255, 200, 96, 0)');
+                ctx.fillStyle = g;
+                ctx.beginPath();
+                ctx.arc(screenX, glowY, 34, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
             }
-        }
-
-        // 6. Midground obstacle props (crate, rock) + bobbing coins
-        scenery.forEach((p) => {
-            if (p.layer === 1) drawProp(p.k, p.x, GROUND_Y + 1, p.s);
+            drawGroundShadow(l.x, l.kind === 'shrine' ? 14 : 10);
+            const spriteName = `${l.kind}_${l.lit ? 'lit' : 'unlit'}`;
+            drawPropSprite(spriteName, l.x, GROUND_Y + 2, l.drawH);
         });
 
-        coins.forEach((c, idx) => {
-            if (c.taken) return;
-            const bob = Math.sin(elapsed * 4.2 + idx * 0.9) * 2.5;
-            drawProp('coin', c.x, c.y + 6 + bob, 0.72);
+        // 4. Companion orange tabby cat near start (reacts gently when hero approaches)
+        const catNear = Math.abs(player.x - catX) < 55 && Math.abs(player.vx) > 10;
+        const catBob = catNear ? Math.abs(Math.sin(elapsed * 10)) * 2.2 : 0;
+        drawGroundShadow(catX, 11);
+        drawPropSprite(catNear ? 'cat_walk' : 'cat_idle', catX, GROUND_Y + 2 - catBob, 34);
+
+        // 5. Red-and-cream striped spring canopy with squash-and-stretch bounce
+        const bounceSquash = springBounce > 0 ? Math.sin(springBounce * Math.PI * 2) * 0.18 : 0;
+        drawGroundShadow(springX, 14);
+        drawPropSprite('spring_canopy', springX, GROUND_Y + 2, 42, {
+            scaleX: 1 - bounceSquash * 0.6,
+            scaleY: 1 + bounceSquash,
         });
 
-        // 7. Player character sprite (assets/hello_world/side.png, 96x96 HD cells)
+        // 6. Destination Studio Ghibli mossy stone portal
+        drawGhibliPortal(portalX - camX);
+
+        // 7. Floating glowing Sky Relics
+        relics.forEach((r, idx) => {
+            if (r.taken) return;
+            const bob = Math.sin(elapsed * 3.6 + idx * 1.1) * 3.5;
+            const screenX = r.x - camX;
+            const screenY = r.y + bob;
+            if (screenX > -32 && screenX < viewW + 32) {
+                ctx.save();
+                const aura = ctx.createRadialGradient(screenX, screenY - 12, 2, screenX, screenY - 12, 18);
+                aura.addColorStop(0, 'rgba(138, 240, 232, 0.45)');
+                aura.addColorStop(1, 'rgba(138, 240, 232, 0)');
+                ctx.fillStyle = aura;
+                ctx.beginPath();
+                ctx.arc(screenX, screenY - 12, 18, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+            drawPropSprite('sky_relic', r.x, screenY, 26);
+        });
+
+        // 8. Studio Ghibli HD Hero sprite (assets/hello_world/side.png, 192x192 cells)
         if (images.side?.complete && images.side.naturalWidth) {
             const clip = CLIPS[player.clip] || CLIPS.idle;
             const rawIdx = Math.floor(player.frameTime * clip.fps);
@@ -1304,23 +1608,23 @@ function setupHelloWorldPortal() {
             const col = frameId % 8;
             const row = Math.floor(frameId / 8);
 
-            const px = Math.round(player.x - camX);
-            const py = Math.round(player.y);
+            const px = player.x - camX;
+            const py = player.y;
 
             // Ground contact shadow
             const heightOff = Math.max(0, GROUND_Y - player.y);
-            const shadowScale = Math.max(0.45, 1 - heightOff / 75);
+            const shadowScale = Math.max(0.4, 1 - heightOff / 110);
             ctx.save();
-            ctx.fillStyle = 'rgba(12, 16, 28, 0.28)';
+            ctx.fillStyle = 'rgba(28, 34, 24, 0.28)';
             ctx.beginPath();
-            ctx.ellipse(px, GROUND_Y + 1, 10 * shadowScale, 2.5 * shadowScale, 0, 0, Math.PI * 2);
+            ctx.ellipse(px, GROUND_Y + 1, 14 * shadowScale, 3.6 * shadowScale, 0, 0, Math.PI * 2);
             ctx.fill();
             ctx.restore();
 
             ctx.save();
-            ctx.translate(px, py + 1);
+            ctx.translate(px, py + 2);
             if (player.facing < 0) ctx.scale(-1, 1);
-            const warpShrink = warping ? 0.78 : 1;
+            const warpShrink = warping ? Math.max(0.2, 1 - warpElapsed / WARP_DURATION) : 1;
             ctx.scale(warpShrink, warpShrink);
             ctx.drawImage(
                 images.side,
@@ -1336,13 +1640,31 @@ function setupHelloWorldPortal() {
             ctx.restore();
         }
 
-        // 8. Pixel dust & coin-sparkle particles
+        // 9. Ambient drifting sunlit pollen / petals
+        ctx.save();
+        motes.forEach((m) => {
+            const mx = (((m.x - elapsed * m.speed) % 1) + 1) % 1 * viewW;
+            const my = m.y * GROUND_Y + Math.sin(elapsed * 1.4 + m.phase) * 7;
+            ctx.fillStyle = m.warm ? 'rgba(255, 246, 204, 0.65)' : 'rgba(255, 255, 255, 0.55)';
+            ctx.beginPath();
+            ctx.arc(mx, my, m.size, 0, Math.PI * 2);
+            ctx.fill();
+        });
+        ctx.restore();
+
+        // 10. Dust, lantern ember & relic stardust particles
         particles.forEach((p) => {
             const alpha = Math.max(0, 1 - p.life / p.max);
-            ctx.fillStyle = p.gold
-                ? `rgba(255, 224, 122, ${alpha})`
-                : `rgba(235, 228, 214, ${alpha * 0.8})`;
-            ctx.fillRect(Math.round(p.x - camX), Math.round(p.y), p.size, p.size);
+            if (p.tone === 'relic') {
+                ctx.fillStyle = `rgba(148, 244, 236, ${alpha})`;
+            } else if (p.tone === 'gold') {
+                ctx.fillStyle = `rgba(255, 224, 128, ${alpha})`;
+            } else {
+                ctx.fillStyle = `rgba(240, 232, 212, ${alpha * 0.78})`;
+            }
+            ctx.beginPath();
+            ctx.arc(p.x - camX, p.y, p.size * 0.65, 0, Math.PI * 2);
+            ctx.fill();
         });
     }
 
