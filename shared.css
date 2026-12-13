@@ -70,9 +70,9 @@
 }
 
 /* ===================================================================
-   1. Clinical Editorial tokens: crisp alabaster-slate paper, bright
-      clinical cerulean accent, airy ice-sky showcase band, signal
-      vermilion mark. OKLCH throughout. Single source of truth.
+   1. Clinical Editorial tokens: crisp alabaster-slate paper, rich
+      Aegean teal accent & showcase band, signal vermilion mark.
+      OKLCH throughout. Single source of truth for all stylesheets.
    =================================================================== */
 :root {
     color-scheme: light;
@@ -88,25 +88,25 @@
     --color-rule:    oklch(89% 0.012 252);
     --color-edge:    oklch(68% 0.02 252);
 
-    /* Bright clinical cerulean primary, airy ice-sky showcase band, signal vermilion mark */
-    --color-accent:       oklch(52% 0.108 236);
-    --color-accent-hover: oklch(46% 0.098 236);
-    --color-accent-ink:   oklch(99% 0.003 234);
-    --color-accent-soft:  oklch(95% 0.026 232);
+    /* Rich clinical Aegean teal primary & showcase band, signal vermilion mark */
+    --color-accent:       oklch(49% 0.082 208);
+    --color-accent-hover: oklch(43% 0.072 208);
+    --color-accent-ink:   oklch(99% 0.003 205);
+    --color-accent-soft:  oklch(95% 0.024 205);
 
-    --color-field:        oklch(92.5% 0.032 230);
-    --color-field-card:   oklch(98.5% 0.008 230);
-    --color-field-ink:    oklch(26% 0.054 238);
-    --color-field-rule:   oklch(81% 0.044 230);
-    --color-field-dim:    oklch(41% 0.05 236);
-    --color-field-hover:  oklch(95.5% 0.022 230);
+    --color-field:        oklch(44% 0.072 208);
+    --color-field-card:   oklch(49% 0.082 208);
+    --color-field-ink:    oklch(98.5% 0.004 205);
+    --color-field-rule:   oklch(60% 0.068 208);
+    --color-field-dim:    oklch(91% 0.022 205);
+    --color-field-hover:  oklch(53% 0.084 208);
 
     --color-mark:         oklch(57% 0.215 29);
     --color-mark-hover:   oklch(51% 0.215 29);
     --color-mark-text:    oklch(51% 0.2 29);    /* vermilion small text >= 5:1 */
     --color-mark-ink:     oklch(99% 0.003 252);
     --color-health:       oklch(55% 0.145 152);
-    --color-focus:        oklch(55% 0.114 236);
+    --color-focus:        oklch(52% 0.086 208);
     --color-warn:         oklch(54% 0.14 68);
 
     --color-overlay:       oklch(16% 0.028 255 / 0.52);
@@ -172,7 +172,7 @@
     --accent-vermilion-tint: oklch(57% 0.215 29 / 0.09);
     --accent-teal:           var(--color-accent);
     --accent-teal-mark:      var(--color-accent);
-    --accent-teal-tint:      oklch(52% 0.108 236 / 0.11);
+    --accent-teal-tint:      oklch(49% 0.082 208 / 0.11);
     --on-accent:             var(--color-accent-ink);
     --signal-orange:         var(--color-mark);
     --primary:               var(--color-accent);
@@ -218,7 +218,7 @@
     interpolate-size: allow-keywords;
 }
 
-/* Dark: re-derived slate-obsidian with luminous sky-cerulean accent & coastal-sky field, never inverted. */
+/* Dark: re-derived slate-obsidian with luminous aqua-teal accent & rich Aegean teal field, never inverted. */
 [data-theme="dark"] {
     color-scheme: dark;
 
@@ -232,24 +232,24 @@
     --color-rule:    oklch(28% 0.024 256);
     --color-edge:    oklch(44% 0.028 256);
 
-    --color-accent:       oklch(79% 0.115 228);
-    --color-accent-hover: oklch(84% 0.098 228);
-    --color-accent-ink:   oklch(14% 0.02 236);
-    --color-accent-soft:  oklch(26% 0.048 232);
+    --color-accent:       oklch(78% 0.108 202);
+    --color-accent-hover: oklch(83% 0.098 202);
+    --color-accent-ink:   oklch(15% 0.022 210);
+    --color-accent-soft:  oklch(26% 0.042 208);
 
-    --color-field:        oklch(34% 0.064 232);
-    --color-field-card:   oklch(39% 0.066 232);
-    --color-field-ink:    oklch(98% 0.005 230);
-    --color-field-rule:   oklch(52% 0.06 232);
-    --color-field-dim:    oklch(89% 0.022 230);
-    --color-field-hover:  oklch(43% 0.07 232);
+    --color-field:        oklch(38% 0.064 208);
+    --color-field-card:   oklch(43% 0.072 208);
+    --color-field-ink:    oklch(98.5% 0.004 205);
+    --color-field-rule:   oklch(55% 0.064 208);
+    --color-field-dim:    oklch(90% 0.022 205);
+    --color-field-hover:  oklch(47% 0.076 208);
 
     --color-mark:         oklch(66% 0.19 29);
     --color-mark-hover:   oklch(71% 0.185 29);
     --color-mark-text:    oklch(72% 0.16 29);
     --color-mark-ink:     oklch(15% 0.018 256);
     --color-health:       oklch(72% 0.14 152);
-    --color-focus:        oklch(81% 0.112 228);
+    --color-focus:        oklch(80% 0.106 202);
     --color-warn:         oklch(80% 0.12 78);
 
     --color-overlay:       oklch(8% 0.014 256 / 0.72);
@@ -261,7 +261,7 @@
     --color-grid-fill:     oklch(66% 0.19 29 / 0.055);
 
     --accent-vermilion-tint: oklch(66% 0.19 29 / 0.14);
-    --accent-teal-tint:      oklch(79% 0.115 228 / 0.16);
+    --accent-teal-tint:      oklch(78% 0.108 202 / 0.16);
 
     --shadow-sm:    0 1px 2px oklch(0% 0 0 / 0.28);
     --shadow:       0 6px 18px oklch(0% 0 0 / 0.36);
