@@ -1,0 +1,45 @@
+/* Design Tokens - Clinical Editorial (Teal & Slate) */
+/* Aligned with shared.css and design-system/ntwkkm/tokens.json */
+
+:root {
+  --color-paper: oklch(98.6% 0.005 205);
+  --color-paper-2: oklch(95.8% 0.009 205);
+  --color-paper-3: oklch(92.4% 0.014 205);
+  --color-card: oklch(100% 0 0);
+  --color-ink: oklch(20.5% 0.028 228);
+  --color-ink-2: oklch(35% 0.024 226);
+  --color-muted: oklch(48% 0.02 222);
+  --color-rule: oklch(89% 0.014 208);
+  --color-edge: oklch(68% 0.024 212);
+  --color-accent: oklch(54% 0.125 204);
+  --color-accent-hover: oklch(48% 0.125 204);
+  --color-accent-ink: oklch(99% 0.004 205);
+  --color-accent-soft: oklch(94.5% 0.028 202);
+  --color-field: oklch(27% 0.056 208);
+  --color-field-card: oklch(31% 0.058 208);
+  --color-field-ink: oklch(98% 0.005 205);
+  --color-field-rule: oklch(41% 0.052 208);
+  --color-field-dim: oklch(84% 0.024 202);
+  --color-mark: oklch(54% 0.125 204);
+  --color-mark-text: oklch(44% 0.115 204);
+  --color-health: oklch(55% 0.145 152);
+  --color-focus: oklch(54% 0.125 204);
+
+  --font-display: "Radio Canada Big", "Sarabun", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Radio Canada", "Sarabun", ui-sans-serif, system-ui, sans-serif;
+  --font-thai: "Sarabun", "Radio Canada", system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, monospace;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+}

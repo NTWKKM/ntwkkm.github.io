@@ -96,6 +96,7 @@
     content: "";
     width: 18px;
     height: 18px;
+    border-radius: 4px;
     background: var(--color-mark);
     transition: transform 360ms var(--ease-out);
     transition-timing-function: linear(0, 0.38 14%, 0.92 34%, 1.07 52%, 0.99 72%, 1);
@@ -513,7 +514,9 @@ html:not(.js) .main-content {
     gap: var(--s-3);
     min-height: 56px;
     padding: var(--s-2) var(--gutter);
-    background: var(--bg-body);
+    background: var(--color-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
 }
 
@@ -537,6 +540,7 @@ html:not(.js) .main-content {
     flex: 0 0 auto;
     width: 1.15em;
     height: 1.15em;
+    border-radius: 4px;
     background: var(--color-mark);
     transition: transform 360ms var(--ease-out);
     transition-timing-function: linear(0, 0.38 14%, 0.92 34%, 1.07 52%, 0.99 72%, 1);
@@ -584,6 +588,21 @@ html:not(.js) .main-content {
 .article-view,
 .empty-state {
     grid-column: 2;
+}
+
+.article-view {
+    padding: clamp(24px, 4vw, 48px);
+    background: var(--color-card);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 640px) {
+    .article-view {
+        padding: var(--s-5) var(--s-4);
+        border-radius: var(--radius);
+    }
 }
 
 .article-view[hidden],
@@ -1268,7 +1287,8 @@ html:not(.js) .main-content {
     min-height: 36px;
     padding: 0 var(--s-2);
     border: 1px solid var(--border);
-    background: var(--bg-body);
+    border-radius: var(--radius);
+    background: var(--color-card);
     color: var(--text-main);
     font-family: var(--font-body);
     font-size: var(--text-xs);
@@ -1281,8 +1301,9 @@ html:not(.js) .main-content {
 }
 
 .sidebar-quick-btn:hover {
-    border-color: var(--text-main);
+    border-color: var(--color-accent);
     color: var(--color-mark-text);
+    background: var(--color-accent-soft);
 }
 
 .sidebar-quick-btn:active {
@@ -1290,14 +1311,15 @@ html:not(.js) .main-content {
 }
 
 .sidebar-quick-btn[aria-pressed="true"] {
-    background: var(--text-main);
-    border-color: var(--text-main);
-    color: var(--bg-body);
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-ink);
 }
 
 .saved-count-badge {
     font-size: 0.72rem;
-    padding: 0 4px;
+    padding: 0 5px;
+    border-radius: var(--radius-pill);
     background: var(--color-mark);
     color: var(--color-mark-ink);
     line-height: 1.4;
@@ -1307,6 +1329,7 @@ html:not(.js) .main-content {
     display: inline-block;
     width: 6px;
     height: 6px;
+    border-radius: var(--radius-pill);
     margin-right: 6px;
     vertical-align: middle;
     background: var(--color-mark);
@@ -1332,8 +1355,8 @@ html:not(.js) .main-content {
 }
 
 .focus-mode-btn[aria-pressed="true"] {
-    background: var(--text-main);
-    color: var(--bg-body);
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
 }
 
 /* Focus / Zen Reading Mode */
