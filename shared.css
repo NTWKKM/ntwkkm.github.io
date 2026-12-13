@@ -70,49 +70,49 @@
 }
 
 /* ===================================================================
-   1. Clinical Editorial tokens: crisp alabaster-teal paper, deep slate
-      ink, accessible medical teal accent, deep clinical teal field.
-      OKLCH throughout. Single source of truth for all page stylesheets.
+   1. Clinical Editorial tokens: crisp alabaster-slate paper, deep navy
+      ink & accent, deep editorial navy showcase band, signal vermilion
+      mark. OKLCH throughout. Single source of truth for all stylesheets.
    =================================================================== */
 :root {
     color-scheme: light;
 
     /* Paper, cards, ink and neutrals */
-    --color-paper:   oklch(98.6% 0.005 205);
-    --color-paper-2: oklch(95.8% 0.009 205);
-    --color-paper-3: oklch(92.4% 0.014 205);
+    --color-paper:   oklch(98.6% 0.004 252);
+    --color-paper-2: oklch(95.8% 0.008 252);
+    --color-paper-3: oklch(92.4% 0.012 252);
     --color-card:    oklch(100% 0 0);
-    --color-ink:     oklch(20.5% 0.028 228);
-    --color-ink-2:   oklch(35% 0.024 226);
-    --color-muted:   oklch(48% 0.02 222);
-    --color-rule:    oklch(89% 0.014 208);
-    --color-edge:    oklch(68% 0.024 212);
+    --color-ink:     oklch(20.5% 0.028 255);
+    --color-ink-2:   oklch(35% 0.024 252);
+    --color-muted:   oklch(48% 0.02 250);
+    --color-rule:    oklch(89% 0.012 252);
+    --color-edge:    oklch(68% 0.02 252);
 
-    /* Clinical teal primary, deep teal showcase band, health emerald accent */
-    --color-accent:       oklch(54% 0.125 204);
-    --color-accent-hover: oklch(48% 0.125 204);
-    --color-accent-ink:   oklch(99% 0.004 205);
-    --color-accent-soft:  oklch(94.5% 0.028 202);
+    /* Clinical navy primary, deep editorial navy showcase band, signal vermilion mark */
+    --color-accent:       oklch(41% 0.115 256);
+    --color-accent-hover: oklch(35% 0.11 256);
+    --color-accent-ink:   oklch(99% 0.003 252);
+    --color-accent-soft:  oklch(94.5% 0.024 254);
 
-    --color-field:        oklch(27% 0.056 208);
-    --color-field-card:   oklch(31% 0.058 208);
-    --color-field-ink:    oklch(98% 0.005 205);
-    --color-field-rule:   oklch(41% 0.052 208);
-    --color-field-dim:    oklch(84% 0.024 202);
-    --color-field-hover:  oklch(35% 0.064 206);
+    --color-field:        oklch(25% 0.068 256);
+    --color-field-card:   oklch(29% 0.068 256);
+    --color-field-ink:    oklch(98% 0.004 252);
+    --color-field-rule:   oklch(39% 0.06 256);
+    --color-field-dim:    oklch(84% 0.022 252);
+    --color-field-hover:  oklch(33% 0.072 256);
 
     --color-mark:         oklch(57% 0.215 29);
     --color-mark-hover:   oklch(51% 0.215 29);
     --color-mark-text:    oklch(51% 0.2 29);    /* vermilion small text >= 5:1 */
-    --color-mark-ink:     oklch(99% 0.004 205);
+    --color-mark-ink:     oklch(99% 0.003 252);
     --color-health:       oklch(55% 0.145 152);
-    --color-focus:        oklch(54% 0.125 204);
+    --color-focus:        oklch(45% 0.125 256);
     --color-warn:         oklch(54% 0.14 68);
 
-    --color-overlay:       oklch(16% 0.028 225 / 0.52);
-    --color-overlay-clear: oklch(16% 0.028 225 / 0);
-    --color-scroll-shadow: oklch(18% 0.028 225 / 0.1);
-    --color-glass:         oklch(98.6% 0.005 205 / 0.86);
+    --color-overlay:       oklch(16% 0.028 255 / 0.52);
+    --color-overlay-clear: oklch(16% 0.028 255 / 0);
+    --color-scroll-shadow: oklch(18% 0.028 255 / 0.1);
+    --color-glass:         oklch(98.6% 0.004 252 / 0.86);
     --color-highlight:     oklch(57% 0.215 29 / 0.2);
     --color-grid-line:     oklch(57% 0.215 29 / 0.22);
     --color-grid-fill:     oklch(57% 0.215 29 / 0.045);
@@ -172,7 +172,7 @@
     --accent-vermilion-tint: oklch(57% 0.215 29 / 0.09);
     --accent-teal:           var(--color-accent);
     --accent-teal-mark:      var(--color-accent);
-    --accent-teal-tint:      oklch(54% 0.125 204 / 0.1);
+    --accent-teal-tint:      oklch(41% 0.115 256 / 0.1);
     --on-accent:             var(--color-accent-ink);
     --signal-orange:         var(--color-mark);
     --primary:               var(--color-accent);
@@ -218,50 +218,50 @@
     interpolate-size: allow-keywords;
 }
 
-/* Dark: re-derived slate-obsidian & luminous clinical teal, never inverted. */
+/* Dark: re-derived midnight navy & sky-navy accent, never inverted. */
 [data-theme="dark"] {
     color-scheme: dark;
 
-    --color-paper:   oklch(15% 0.018 225);
-    --color-paper-2: oklch(18.5% 0.02 222);
-    --color-paper-3: oklch(23% 0.022 220);
-    --color-card:    oklch(18.5% 0.02 222);
-    --color-ink:     oklch(95% 0.008 205);
-    --color-ink-2:   oklch(84% 0.014 210);
-    --color-muted:   oklch(70% 0.018 214);
-    --color-rule:    oklch(28% 0.022 218);
-    --color-edge:    oklch(44% 0.026 215);
+    --color-paper:   oklch(15% 0.018 256);
+    --color-paper-2: oklch(18.5% 0.022 256);
+    --color-paper-3: oklch(23% 0.025 256);
+    --color-card:    oklch(18.5% 0.022 256);
+    --color-ink:     oklch(95% 0.008 250);
+    --color-ink-2:   oklch(84% 0.014 252);
+    --color-muted:   oklch(70% 0.018 252);
+    --color-rule:    oklch(28% 0.024 256);
+    --color-edge:    oklch(44% 0.028 256);
 
-    --color-accent:       oklch(72% 0.125 198);
-    --color-accent-hover: oklch(78% 0.12 198);
-    --color-accent-ink:   oklch(14% 0.02 222);
-    --color-accent-soft:  oklch(26% 0.042 206);
+    --color-accent:       oklch(72% 0.115 252);
+    --color-accent-hover: oklch(78% 0.11 252);
+    --color-accent-ink:   oklch(14% 0.02 256);
+    --color-accent-soft:  oklch(25% 0.045 256);
 
-    --color-field:        oklch(20% 0.038 210);
-    --color-field-card:   oklch(24.5% 0.042 210);
-    --color-field-ink:    oklch(96% 0.006 205);
-    --color-field-rule:   oklch(34% 0.042 208);
-    --color-field-dim:    oklch(82% 0.022 204);
-    --color-field-hover:  oklch(28.5% 0.048 208);
+    --color-field:        oklch(20% 0.048 256);
+    --color-field-card:   oklch(24.5% 0.052 256);
+    --color-field-ink:    oklch(96% 0.006 250);
+    --color-field-rule:   oklch(34% 0.05 256);
+    --color-field-dim:    oklch(82% 0.022 252);
+    --color-field-hover:  oklch(28.5% 0.058 256);
 
     --color-mark:         oklch(66% 0.19 29);
     --color-mark-hover:   oklch(71% 0.185 29);
     --color-mark-text:    oklch(72% 0.16 29);
-    --color-mark-ink:     oklch(15% 0.018 225);
+    --color-mark-ink:     oklch(15% 0.018 256);
     --color-health:       oklch(72% 0.14 152);
-    --color-focus:        oklch(74% 0.125 198);
+    --color-focus:        oklch(74% 0.115 252);
     --color-warn:         oklch(80% 0.12 78);
 
-    --color-overlay:       oklch(8% 0.014 225 / 0.72);
-    --color-overlay-clear: oklch(8% 0.014 225 / 0);
+    --color-overlay:       oklch(8% 0.014 256 / 0.72);
+    --color-overlay-clear: oklch(8% 0.014 256 / 0);
     --color-scroll-shadow: oklch(0% 0 0 / 0.36);
-    --color-glass:         oklch(15% 0.018 225 / 0.86);
+    --color-glass:         oklch(15% 0.018 256 / 0.86);
     --color-highlight:     oklch(66% 0.19 29 / 0.28);
     --color-grid-line:     oklch(66% 0.19 29 / 0.26);
     --color-grid-fill:     oklch(66% 0.19 29 / 0.055);
 
     --accent-vermilion-tint: oklch(66% 0.19 29 / 0.14);
-    --accent-teal-tint:      oklch(72% 0.125 198 / 0.15);
+    --accent-teal-tint:      oklch(72% 0.115 252 / 0.15);
 
     --shadow-sm:    0 1px 2px oklch(0% 0 0 / 0.28);
     --shadow:       0 6px 18px oklch(0% 0 0 / 0.36);

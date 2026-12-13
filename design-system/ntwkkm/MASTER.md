@@ -22,22 +22,22 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 
 | Role | OKLCH (`shared.css`) | Fallback Hex | CSS Variable |
 |------|----------------------|--------------|--------------|
-| Paper (Canvas) | `oklch(98.6% 0.005 205)` | `#F8FCFC` | `--color-paper` |
-| Paper 2 (Mist) | `oklch(95.8% 0.009 205)` | `#EFF6F7` | `--color-paper-2` |
+| Paper (Canvas) | `oklch(98.6% 0.004 252)` | `#F8FAFC` | `--color-paper` |
+| Paper 2 (Mist) | `oklch(95.8% 0.008 252)` | `#EFF3F8` | `--color-paper-2` |
 | Card Surface | `oklch(100% 0 0)` | `#FFFFFF` | `--color-card` |
-| Ink (Primary Text) | `oklch(20.5% 0.028 228)` | `#0F172A` | `--color-ink` |
-| Ink 2 (Secondary) | `oklch(35% 0.024 226)` | `#334155` | `--color-ink-2` |
-| Muted (Meta Text) | `oklch(48% 0.02 222)` | `#475569` | `--color-muted` |
-| Rule (Border) | `oklch(89% 0.014 208)` | `#D4E5E8` | `--color-rule` |
-| Accent (Clinical Teal) | `oklch(54% 0.125 204)` | `#0891B2` | `--color-accent` |
-| On Accent | `oklch(99% 0.004 205)` | `#F8FCFC` | `--color-accent-ink` |
-| Accent Soft | `oklch(94.5% 0.028 202)` | `#E0F4F7` | `--color-accent-soft` |
-| Field (Deep Teal Band) | `oklch(27% 0.056 208)` | `#0F3D45` | `--color-field` |
-| Field Ink | `oklch(98% 0.005 205)` | `#F5FAFA` | `--color-field-ink` |
-| Mark (Signal Vermilion) | `oklch(57% 0.215 29)` | `#E04A2B` | `--color-mark` |
+| Ink (Primary Text) | `oklch(20.5% 0.028 255)` | `#0F172A` | `--color-ink` |
+| Ink 2 (Secondary) | `oklch(35% 0.024 252)` | `#334155` | `--color-ink-2` |
+| Muted (Meta Text) | `oklch(48% 0.02 250)` | `#475569` | `--color-muted` |
+| Rule (Border) | `oklch(89% 0.012 252)` | `#D8E0EC` | `--color-rule` |
+| Accent (Clinical Navy) | `oklch(41% 0.115 256)` | `#1E3A8A` | `--color-accent` |
+| On Accent | `oklch(99% 0.003 252)` | `#F8FAFC` | `--color-accent-ink` |
+| Accent Soft | `oklch(94.5% 0.024 254)` | `#E8EEF8` | `--color-accent-soft` |
+| Field (Deep Navy Band) | `oklch(25% 0.068 256)` | `#0F2347` | `--color-field` |
+| Field Ink | `oklch(98% 0.004 252)` | `#F8FAFC` | `--color-field-ink` |
+| Mark (Signal Vermilion) | `oklch(57% 0.215 29)` | `#D9241B` | `--color-mark` |
 | Mark Text (Small Text) | `oklch(51% 0.2 29)` | `#C83B1E` | `--color-mark-text` |
 | Health (Status) | `oklch(55% 0.145 152)` | `#16A34A` | `--color-health` |
-| Focus Ring | `oklch(54% 0.125 204)` | `#0891B2` | `--color-focus` |
+| Focus Ring | `oklch(45% 0.125 256)` | `#1E40AF` | `--color-focus` |
 
 **Color Notes:** Authoritative values live in `shared.css` (`:root` and `[data-theme="dark"]`). Root page stylesheets (`index.css`, `blog.css`) must reference tokens only (`lint-css.js` enforces zero literal colours outside `shared.css`).
 

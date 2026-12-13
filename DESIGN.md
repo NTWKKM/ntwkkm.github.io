@@ -1,6 +1,6 @@
 # NTWKKM Design System & Guidelines (DESIGN.md)
 
-Last updated: *2026-12-13* (Clinical Editorial Teal & Slate Redesign via UI/UX Pro Max — Master spec in `design-system/ntwkkm/MASTER.md`)
+Last updated: *2026-12-13* (Clinical Editorial Navy & Slate + Signal Vermilion Redesign via UI/UX Pro Max — Master spec in `design-system/ntwkkm/MASTER.md`)
 
 This document is the **core design guideline** for any AI agent or developer changing or creating interfaces in this repository (`index`, `blog`). Every UI change MUST follow it. The separately maintained `/pl/` sub-app follows its own guidelines in the private `NTWKKM/pl` repository.
 
@@ -8,7 +8,7 @@ This document is the **core design guideline** for any AI agent or developer cha
 
 ## 1. Core Philosophy
 
-- **Clinical Editorial (Teal & Slate)**: crisp alabaster-teal paper (`--color-paper`), pure white elevated cards (`--color-card`), deep slate ink (`--color-ink`), accessible clinical teal accent (`--color-accent`), and a calm deep clinical teal band (`--color-field`) for the tools showcase. Master design system and tokens are persisted in `design-system/ntwkkm/MASTER.md` (`tokens.json`, `tokens.css`).
+- **Clinical Editorial (Navy & Slate + Signal Vermilion)**: crisp alabaster-slate paper (`--color-paper`), pure white elevated cards (`--color-card`), deep navy-slate ink (`--color-ink`), authoritative clinical navy accent (`--color-accent`), deep editorial navy showcase band (`--color-field`), and signal vermilion/orange (`--color-mark`) for brand marks and primary CTAs. Master design system and tokens are persisted in `design-system/ntwkkm/MASTER.md` (`tokens.json`, `tokens.css`).
 - **Balanced 12-column structure & tactile surfaces**: repeating content (papers, tool groups, reader sheets) uses clean 1px `--color-rule` borders, soft clinical radii (`--radius-sm: 6px`, `--radius: 10px`, `--radius-lg: 14px`, `--radius-pill: 999px`), and subtle elevation shadows (`--shadow-sm`, `--shadow-hover`). Sticky frosted glass navigation bars (`--color-glass`, `backdrop-filter: blur(12px)`) keep primary navigation and `⌘K` search within reach.
 - **Proportion & zero-overlap discipline**: filter strips (`.papers-toolbar`, `.works-tabs`) span full grid width (`grid-column: 1 / -1`) with `white-space: nowrap` pill tabs so labels never stack into narrow columns; desktop `.section-rail` labels float out of flow (`position: absolute`) and only render at `>= 94rem` so rail markers align cleanly and never collide with content.
 - **Accessible motion**: GPU-only transitions (`transform`, `opacity`, colour, shadow — never `transition: all` or layout properties); content is visible with scripting off; under `prefers-reduced-motion: reduce` every motion settles immediately.
@@ -37,20 +37,20 @@ All colours MUST be tokens declared in `shared.css` (`:root` and `[data-theme="d
 
 | Token | Value | Role |
 | --- | --- | --- |
-| `--color-paper` | `oklch(98.6% 0.005 205)` | clinical alabaster-teal canvas (`#F8FCFC`) |
+| `--color-paper` | `oklch(98.6% 0.004 252)` | clinical alabaster-slate canvas (`#F8FAFC`) |
 | `--color-paper-2` / `-3` | `oklch(95.8% …)` / `oklch(92.4% …)` | sidebar, wells, active subtle fills |
 | `--color-card` | `oklch(100% 0 0)` | elevated white cards & reader sheet |
-| `--color-ink` | `oklch(20.5% 0.028 228)` | deep clinical slate headings & body |
-| `--color-ink-2` | `oklch(35% 0.024 226)` | secondary clinical slate copy |
-| `--color-muted` | `oklch(48% 0.02 222)` | meta, captions (`> 6:1` contrast) |
-| `--color-rule` | `oklch(89% 0.014 208)` | crisp slate-teal card & row hairlines |
-| `--color-edge` | `oklch(68% 0.024 212)` | interactive control borders |
-| `--color-accent` | `oklch(54% 0.125 204)` | clinical teal primary actions & highlights |
-| `--color-accent-soft` | `oklch(94.5% 0.028 202)` | soft teal hover & pill tints |
-| `--color-field` / `-card` | `oklch(27% 0.056 208)` / `oklch(31% …)` | deep clinical teal showcase band & tool panels |
-| `--color-field-ink` | `oklch(98% 0.005 205)` | crisp light ink on deep teal band |
-| `--color-mark` / `-text` | `oklch(57% 0.215 29)` / `oklch(51% 0.2 29)` | signal vermilion/orange brand mark, active pager & reading progress |
-| `--color-focus` | `oklch(54% 0.125 204)` | 2px keyboard focus ring |
+| `--color-ink` | `oklch(20.5% 0.028 255)` | deep clinical navy-slate headings & body |
+| `--color-ink-2` | `oklch(35% 0.024 252)` | secondary clinical slate copy |
+| `--color-muted` | `oklch(48% 0.02 250)` | meta, captions (`> 6:1` contrast) |
+| `--color-rule` | `oklch(89% 0.012 252)` | crisp slate-navy card & row hairlines |
+| `--color-edge` | `oklch(68% 0.02 252)` | interactive control borders |
+| `--color-accent` | `oklch(41% 0.115 256)` | clinical navy accent & filter states |
+| `--color-accent-soft` | `oklch(94.5% 0.024 254)` | soft ice-navy hover & pill tints |
+| `--color-field` / `-card` | `oklch(25% 0.068 256)` / `oklch(29% …)` | deep editorial navy showcase band & tool panels |
+| `--color-field-ink` | `oklch(98% 0.004 252)` | crisp light ink on deep navy band |
+| `--color-mark` / `-text` | `oklch(57% 0.215 29)` / `oklch(51% 0.2 29)` | signal vermilion/orange brand mark, primary CTA, active pager & reading progress |
+| `--color-focus` | `oklch(45% 0.125 256)` | 2px keyboard focus ring |
 | `--color-grid-line` / `-fill` | `oklch(57% 0.215 29 / 0.22)` / `0.045` | 12-column architectural grid blueprint (`G`) |
 
 ### 3.2. Dark
@@ -76,9 +76,9 @@ Re-derived in `[data-theme="dark"]` from the same hues; see `shared.css` for val
 - **Homepage nav**: sticky frosted clinical header (`72px`, `--color-glass`, `backdrop-filter: blur(12px)`, 1px `--color-rule` bottom border): left wordmark with rounded signal vermilion/orange mark (`.wordmark--line`), right controls (`Search ⌘K` pill trigger, `Research Blog`, `#theme-toggle`, GitHub).
 - **Sections & scroll margin**: `#papers-section` and `#works-section` set `scroll-margin-top: 72px` so anchor navigation clears the sticky header cleanly.
 - **Papers**: six to a page in a 3-column grid of elevated white editorial cards (`.paper-card`, 2 columns from `40rem`, 1 column on phones) below a full-width `.papers-toolbar` strip.
-- **Tools**: `#works-section` uses the deep clinical teal band (`--color-field`). `.works-tabs` spans `grid-column: 1 / -1` directly under `.section-heading` with `white-space: nowrap` pill tabs so filters always stay on a crisp horizontal row; each `.project-group` sits in an elevated `--color-field-card` panel.
+- **Tools**: `#works-section` uses the deep editorial navy band (`--color-field`). `.works-tabs` spans `grid-column: 1 / -1` directly under `.section-heading` with `white-space: nowrap` pill tabs so filters always stay on a crisp horizontal row; each `.project-group` sits in an elevated `--color-field-card` panel.
 - **Reader** (`blog.html`): frosted `.reader-toolbar`, soft mist sidebar (`--color-paper-2`), and elevated white `.article-view` reading sheet (`--color-card`) with `68ch` focus mode.
-- **Favicons / PWA icons**: clinical teal SVG favicon (`#0891B2` rounded square, `#F8FCFC` letter); `manifest.json` background and theme colours match `--color-paper` (`#F8FCFC`).
+- **Favicons / PWA icons**: signal vermilion SVG favicon (`#D9241B`, matching `oklch(57% 0.215 29)` rounded square, `#F8FAFC` letter); `manifest.json` background and theme colours match `--color-paper` (`#F8FAFC`).
 
 ### 4.3. Badges and Chips
 
