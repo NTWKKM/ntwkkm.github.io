@@ -319,8 +319,8 @@ html {
     min-height: 50px;
     padding-inline: var(--space-lg);
     font-weight: 600;
-    color: var(--color-accent-ink);
-    background: var(--color-accent);
+    color: var(--color-mark-ink);
+    background: var(--color-mark);
     border-radius: var(--radius);
     box-shadow: var(--shadow-sm);
     text-decoration: none;
@@ -329,7 +329,7 @@ html {
 
 @media (hover: hover) and (pointer: fine) {
     .hero-primary:hover {
-        background: var(--color-accent-hover);
+        background: var(--color-mark-hover);
         box-shadow: var(--shadow);
         translate: 0 -1px;
     }

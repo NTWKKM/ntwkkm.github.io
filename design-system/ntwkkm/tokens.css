@@ -20,8 +20,8 @@
   --color-field-ink: oklch(98% 0.005 205);
   --color-field-rule: oklch(41% 0.052 208);
   --color-field-dim: oklch(84% 0.024 202);
-  --color-mark: oklch(54% 0.125 204);
-  --color-mark-text: oklch(44% 0.115 204);
+  --color-mark: oklch(57% 0.215 29);
+  --color-mark-text: oklch(51% 0.2 29);
   --color-health: oklch(55% 0.145 152);
   --color-focus: oklch(54% 0.125 204);
 

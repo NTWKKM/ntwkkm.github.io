@@ -101,8 +101,9 @@
     --color-field-dim:    oklch(84% 0.024 202);
     --color-field-hover:  oklch(35% 0.064 206);
 
-    --color-mark:         oklch(54% 0.125 204);
-    --color-mark-text:    oklch(44% 0.115 204); /* accessible small text >= 5:1 */
+    --color-mark:         oklch(57% 0.215 29);
+    --color-mark-hover:   oklch(51% 0.215 29);
+    --color-mark-text:    oklch(51% 0.2 29);    /* vermilion small text >= 5:1 */
     --color-mark-ink:     oklch(99% 0.004 205);
     --color-health:       oklch(55% 0.145 152);
     --color-focus:        oklch(54% 0.125 204);
@@ -112,9 +113,9 @@
     --color-overlay-clear: oklch(16% 0.028 225 / 0);
     --color-scroll-shadow: oklch(18% 0.028 225 / 0.1);
     --color-glass:         oklch(98.6% 0.005 205 / 0.86);
-    --color-highlight:     oklch(62% 0.13 200 / 0.22);
-    --color-grid-line:     oklch(54% 0.125 204 / 0.2);
-    --color-grid-fill:     oklch(54% 0.125 204 / 0.04);
+    --color-highlight:     oklch(57% 0.215 29 / 0.2);
+    --color-grid-line:     oklch(57% 0.215 29 / 0.22);
+    --color-grid-fill:     oklch(57% 0.215 29 / 0.045);
 
     /* Type */
     --font-display: "Radio Canada Big", "Sarabun", ui-sans-serif, system-ui, sans-serif;
@@ -168,7 +169,7 @@
 
     --accent-vermilion:      var(--color-mark-text);
     --accent-vermilion-mark: var(--color-mark);
-    --accent-vermilion-tint: oklch(54% 0.125 204 / 0.1);
+    --accent-vermilion-tint: oklch(57% 0.215 29 / 0.09);
     --accent-teal:           var(--color-accent);
     --accent-teal-mark:      var(--color-accent);
     --accent-teal-tint:      oklch(54% 0.125 204 / 0.1);
@@ -243,9 +244,10 @@
     --color-field-dim:    oklch(82% 0.022 204);
     --color-field-hover:  oklch(28.5% 0.048 208);
 
-    --color-mark:         oklch(72% 0.125 198);
-    --color-mark-text:    oklch(76% 0.115 198);
-    --color-mark-ink:     oklch(14% 0.02 222);
+    --color-mark:         oklch(66% 0.19 29);
+    --color-mark-hover:   oklch(71% 0.185 29);
+    --color-mark-text:    oklch(72% 0.16 29);
+    --color-mark-ink:     oklch(15% 0.018 225);
     --color-health:       oklch(72% 0.14 152);
     --color-focus:        oklch(74% 0.125 198);
     --color-warn:         oklch(80% 0.12 78);
@@ -254,11 +256,11 @@
     --color-overlay-clear: oklch(8% 0.014 225 / 0);
     --color-scroll-shadow: oklch(0% 0 0 / 0.36);
     --color-glass:         oklch(15% 0.018 225 / 0.86);
-    --color-highlight:     oklch(72% 0.125 198 / 0.26);
-    --color-grid-line:     oklch(72% 0.125 198 / 0.22);
-    --color-grid-fill:     oklch(72% 0.125 198 / 0.05);
+    --color-highlight:     oklch(66% 0.19 29 / 0.28);
+    --color-grid-line:     oklch(66% 0.19 29 / 0.26);
+    --color-grid-fill:     oklch(66% 0.19 29 / 0.055);
 
-    --accent-vermilion-tint: oklch(72% 0.125 198 / 0.15);
+    --accent-vermilion-tint: oklch(66% 0.19 29 / 0.14);
     --accent-teal-tint:      oklch(72% 0.125 198 / 0.15);
 
     --shadow-sm:    0 1px 2px oklch(0% 0 0 / 0.28);
@@ -436,15 +438,15 @@ time {
 }
 
 .btn-primary {
-    color: var(--color-accent-ink);
-    background: var(--color-accent);
-    border-color: var(--color-accent);
+    color: var(--color-mark-ink);
+    background: var(--color-mark);
+    border-color: var(--color-mark);
 }
 
 .btn-primary:hover:not(:disabled) {
-    color: var(--color-accent-ink);
-    background: var(--color-accent-hover);
-    border-color: var(--color-accent-hover);
+    color: var(--color-mark-ink);
+    background: var(--color-mark-hover);
+    border-color: var(--color-mark-hover);
 }
 
 .icon-btn {
@@ -830,7 +832,7 @@ dialog.cmd-dialog[open] {
     height: 10px;
     flex-shrink: 0;
     border-radius: 3px;
-    background: var(--color-accent);
+    background: var(--color-mark);
 }
 
 .cmd-input {

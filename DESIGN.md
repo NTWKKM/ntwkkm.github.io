@@ -49,9 +49,9 @@ All colours MUST be tokens declared in `shared.css` (`:root` and `[data-theme="d
 | `--color-accent-soft` | `oklch(94.5% 0.028 202)` | soft teal hover & pill tints |
 | `--color-field` / `-card` | `oklch(27% 0.056 208)` / `oklch(31% …)` | deep clinical teal showcase band & tool panels |
 | `--color-field-ink` | `oklch(98% 0.005 205)` | crisp light ink on deep teal band |
-| `--color-mark` / `-text` | `oklch(54% 0.125 204)` / `oklch(44% 0.115 204)` | brand mark, active indicators & accessible hover text |
+| `--color-mark` / `-text` | `oklch(57% 0.215 29)` / `oklch(51% 0.2 29)` | signal vermilion/orange brand mark, active pager & reading progress |
 | `--color-focus` | `oklch(54% 0.125 204)` | 2px keyboard focus ring |
-| `--color-grid-line` / `-fill` | `oklch(54% 0.125 204 / 0.2)` / `0.04` | 12-column architectural grid blueprint (`G`) |
+| `--color-grid-line` / `-fill` | `oklch(57% 0.215 29 / 0.22)` / `0.045` | 12-column architectural grid blueprint (`G`) |
 
 ### 3.2. Dark
 
@@ -73,7 +73,7 @@ Re-derived in `[data-theme="dark"]` from the same hues; see `shared.css` for val
 
 ### 4.2. Navigation & Masthead
 
-- **Homepage nav**: sticky frosted clinical header (`72px`, `--color-glass`, `backdrop-filter: blur(12px)`, 1px `--color-rule` bottom border): left wordmark with rounded clinical teal mark (`.wordmark--line`), right controls (`Search ⌘K` pill trigger, `Research Blog`, `#theme-toggle`, GitHub).
+- **Homepage nav**: sticky frosted clinical header (`72px`, `--color-glass`, `backdrop-filter: blur(12px)`, 1px `--color-rule` bottom border): left wordmark with rounded signal vermilion/orange mark (`.wordmark--line`), right controls (`Search ⌘K` pill trigger, `Research Blog`, `#theme-toggle`, GitHub).
 - **Sections & scroll margin**: `#papers-section` and `#works-section` set `scroll-margin-top: 72px` so anchor navigation clears the sticky header cleanly.
 - **Papers**: six to a page in a 3-column grid of elevated white editorial cards (`.paper-card`, 2 columns from `40rem`, 1 column on phones) below a full-width `.papers-toolbar` strip.
 - **Tools**: `#works-section` uses the deep clinical teal band (`--color-field`). `.works-tabs` spans `grid-column: 1 / -1` directly under `.section-heading` with `white-space: nowrap` pill tabs so filters always stay on a crisp horizontal row; each `.project-group` sits in an elevated `--color-field-card` panel.
@@ -92,8 +92,8 @@ Re-derived in `[data-theme="dark"]` from the same hues; see `shared.css` for val
 
 ### 4.5. Buttons & Controls
 
-- **Hero primary** (`.hero-primary`): clinical teal rounded button (`--color-accent` fill, `--color-accent-ink` text, `50px` tall, `--radius`), paired with a bordered white `.hero-secondary` button.
-- **Standard Button** (`.btn`): `--color-card` surface, 1px `--color-rule` border, `--radius`, 40px (44px on touch). **Primary** (`.btn.btn-primary`): `--color-accent` fill, `--color-accent-ink` text.
+- **Hero primary** (`.hero-primary`): signal vermilion/orange rounded button (`--color-mark` fill, `--color-mark-ink` text, `50px` tall, `--radius`), paired with a bordered white `.hero-secondary` button.
+- **Standard Button** (`.btn`): `--color-card` surface, 1px `--color-rule` border, `--radius`, 40px (44px on touch). **Primary** (`.btn.btn-primary`): `--color-mark` fill, `--color-mark-ink` text.
 - **Icon Button** (`.icon-btn`): 36px square with `--radius-sm` (44px in the masthead and on coarse pointers), borderless, always with an `aria-label`.
 - **Pager**: rounded clinical marks, the current one `--color-mark` and scaled 1.5; at `<= 40rem` a count (`1 / 12`) between two 44px buttons replaces them.
 - Every clickable thing is a `<button>` or `<a>`; `:focus-visible` shows a 2px `--color-focus` ring (field-ink on the deep teal band); `:disabled` is 45% opacity.
@@ -105,8 +105,8 @@ Every interactive component obeys the Clinical Editorial invariants (tokens from
 - **Universal Command Palette (`⌘K` / `Ctrl+K`)**: Native `<dialog closedby="any">` (`dialog.cmd-dialog`) with `overscroll-behavior: contain` and Safari click-outside fallback (`shared.js`). Lazily indexes `projects.json`, `papers.json`, and page-registered commands (`window.NTWKKM.registerCommands`). Triggered via keyboard or `.cmd-trigger`.
 - **12-Column Architectural Grid Blueprint (`G`)**: Non-interactive (`pointer-events: none`) overlay (`.swiss-grid-overlay`) showing 12 numbered columns (`01`–`12`, 4 on mobile) plus a live viewport/column telemetry HUD (`.swiss-grid-hud`).
 - **Pointer-Reactive Hero**: On fine-pointer desktops without reduced motion, `.hero` smoothly interpolates `--field-pointer` (`±26px`) inside `.hero-field`'s `--foot` calculation without conflicting with scroll (`--field-shift`) or entrance (`--field-enter`). `#hero-count` and `#hero-blog-count` roll up on load with `tabular-nums`.
-- **Homepage Navigation & Discovery**: Top 2px teal `.page-progress-bar` (scroll-driven with JS fallback), desktop `.section-rail` (`01`–`04`, floating out-of-flow `.rail-label`, shown at `>= 94rem`), `#papers-section` inline keyword + `"Thai summary"` filter + `"Random"` button + `#paper-spotlight` `<dialog closedby="any">` preview with PMID copy, and `#works-section` full-width pill category tabs with subtle magnetic `.project-icon` micro-offset (`--mag-x`, `--mag-y`).
-- **Research Reader Power Controls**: Local-first `localStorage` bookmarks (`ntwkkm_saved_papers`, `B` shortcut, `#saved-filter-btn` + teal marker in sidebar), Focus / Zen Reading Mode (`F` shortcut, `.focus-mode` hides sidebar and centers `68ch` prose), and Random Paper Discovery (`R` shortcut).
+- **Homepage Navigation & Discovery**: Top 2px vermilion/orange `.page-progress-bar` (scroll-driven with JS fallback), desktop `.section-rail` (`01`–`04`, floating out-of-flow `.rail-label`, shown at `>= 94rem`), `#papers-section` inline keyword + `"Thai summary"` filter + `"Random"` button + `#paper-spotlight` `<dialog closedby="any">` preview with PMID copy, and `#works-section` full-width pill category tabs with subtle magnetic `.project-icon` micro-offset (`--mag-x`, `--mag-y`).
+- **Research Reader Power Controls**: Local-first `localStorage` bookmarks (`ntwkkm_saved_papers`, `B` shortcut, `#saved-filter-btn` + vermilion marker in sidebar), Focus / Zen Reading Mode (`F` shortcut, `.focus-mode` hides sidebar and centers `68ch` prose), and Random Paper Discovery (`R` shortcut).
 
 ---
 

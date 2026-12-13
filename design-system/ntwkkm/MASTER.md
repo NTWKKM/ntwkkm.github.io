@@ -34,6 +34,8 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 | Accent Soft | `oklch(94.5% 0.028 202)` | `#E0F4F7` | `--color-accent-soft` |
 | Field (Deep Teal Band) | `oklch(27% 0.056 208)` | `#0F3D45` | `--color-field` |
 | Field Ink | `oklch(98% 0.005 205)` | `#F5FAFA` | `--color-field-ink` |
+| Mark (Signal Vermilion) | `oklch(57% 0.215 29)` | `#E04A2B` | `--color-mark` |
+| Mark Text (Small Text) | `oklch(51% 0.2 29)` | `#C83B1E` | `--color-mark-text` |
 | Health (Status) | `oklch(55% 0.145 152)` | `#16A34A` | `--color-health` |
 | Focus Ring | `oklch(54% 0.125 204)` | `#0891B2` | `--color-focus` |
 
