@@ -193,15 +193,15 @@
     --border-strong: var(--color-edge);
     --border-light:  var(--color-paper-3);
 
-    /* Subtle clinical elevation */
-    --shadow-sm:     0 1px 2px oklch(20% 0.024 225 / 0.05), 0 1px 3px oklch(20% 0.024 225 / 0.04);
-    --shadow:        0 4px 12px oklch(20% 0.024 225 / 0.07), 0 1px 3px oklch(20% 0.024 225 / 0.05);
-    --shadow-hover:  0 10px 24px oklch(20% 0.024 225 / 0.09), 0 2px 6px oklch(20% 0.024 225 / 0.05);
-    --shadow-lg:     0 20px 44px oklch(16% 0.03 225 / 0.14), 0 4px 12px oklch(16% 0.03 225 / 0.07);
+    /* Minimal flat elevation: hairlines for surfaces, restrained shadow for modals only */
+    --shadow-sm:     none;
+    --shadow:        none;
+    --shadow-hover:  none;
+    --shadow-lg:     0 12px 32px oklch(16% 0.03 225 / 0.12), 0 2px 8px oklch(16% 0.03 225 / 0.06);
 
-    --radius-sm:   6px;
-    --radius:      10px;
-    --radius-lg:   14px;
+    --radius-sm:   2px;
+    --radius:      4px;
+    --radius-lg:   4px;
     --radius-pill: 999px;
 
     --card-hover-bg:      var(--color-card);
@@ -263,10 +263,10 @@
     --accent-vermilion-tint: oklch(66% 0.19 29 / 0.14);
     --accent-teal-tint:      oklch(75% 0.118 258 / 0.16);
 
-    --shadow-sm:    0 1px 2px oklch(0% 0 0 / 0.28);
-    --shadow:       0 6px 18px oklch(0% 0 0 / 0.36);
-    --shadow-hover: 0 12px 28px oklch(0% 0 0 / 0.44);
-    --shadow-lg:    0 24px 48px oklch(0% 0 0 / 0.56);
+    --shadow-sm:    none;
+    --shadow:       none;
+    --shadow-hover: none;
+    --shadow-lg:    0 16px 36px oklch(0% 0 0 / 0.45);
 }
 
 /* ===================================================================
@@ -416,10 +416,10 @@ time {
     white-space: nowrap;
     text-decoration: none;
     color: var(--color-ink);
-    background: var(--color-card);
+    background: transparent;
     border: 1px solid var(--color-rule);
     border-radius: var(--radius);
-    transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
 }
 
 /* .btn sets display, which would otherwise override the hidden attribute */
@@ -429,12 +429,12 @@ time {
 
 .btn:hover:not(:disabled) {
     background: var(--color-paper-2);
-    border-color: var(--color-accent);
+    border-color: var(--color-edge);
     color: var(--color-ink);
 }
 
 .btn:active:not(:disabled) {
-    transform: translateY(1px) scale(0.985);
+    background: var(--color-paper-3);
 }
 
 .btn-primary {
@@ -458,7 +458,7 @@ time {
     color: var(--color-ink-2);
     border: 1px solid transparent;
     border-radius: var(--radius-sm);
-    transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
 }
 
 .icon-btn:hover:not(:disabled) {
@@ -468,7 +468,6 @@ time {
 
 .icon-btn:active:not(:disabled) {
     background: var(--color-paper-3);
-    transform: scale(0.94);
 }
 
 .theme-btn svg {

@@ -540,8 +540,7 @@ async function fetchProjects() {
         groups.get(key).push(project);
     });
 
-    const worksMeta = document.getElementById('works-meta');
-    if (worksMeta) worksMeta.textContent = `${projects.length} systems, ${groups.size} groups`;
+    container.dataset.filtered = 'false';
 
     container.innerHTML = Array.from(groups, ([category, items]) => {
         const tone = CATEGORY_TONES[category];
@@ -573,21 +572,46 @@ async function fetchProjects() {
             ...Array.from(groups, ([cat, items]) => ({ key: cat, label: cat, count: items.length }))
         ];
         tabsEl.innerHTML = tabs.map((t, i) => `
-            <button type="button" class="works-tab" role="tab" data-cat="${escapeHTML(t.key)}" aria-selected="${i === 0 ? 'true' : 'false'}">
+            <button type="button" class="works-tab" role="tab" data-cat="${escapeHTML(t.key)}" aria-selected="${i === 0 ? 'true' : 'false'}" tabindex="${i === 0 ? '0' : '-1'}">
                 <span>${escapeHTML(t.label)}</span>
                 <span class="works-tab-count">${t.count}</span>
             </button>
         `).join('');
 
-        tabsEl.addEventListener('click', (e) => {
-            const btn = e.target.closest('.works-tab');
-            if (!btn) return;
+        const activateTab = (btn, shouldFocus = false) => {
             const cat = btn.dataset.cat;
-            tabsEl.querySelectorAll('.works-tab').forEach((b) => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+            tabsEl.querySelectorAll('.works-tab').forEach((b) => {
+                const selected = b === btn;
+                b.setAttribute('aria-selected', selected ? 'true' : 'false');
+                b.tabIndex = selected ? 0 : -1;
+            });
+            container.dataset.filtered = cat !== 'all' ? 'true' : 'false';
             container.querySelectorAll('.project-group').forEach((group) => {
                 group.hidden = cat !== 'all' && group.dataset.category !== cat;
             });
+            btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            if (shouldFocus) btn.focus();
             triggerHaptic('light');
+        };
+
+        tabsEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('.works-tab');
+            if (!btn) return;
+            activateTab(btn);
+        });
+
+        tabsEl.addEventListener('keydown', (e) => {
+            const tabButtons = Array.from(tabsEl.querySelectorAll('.works-tab'));
+            const currentIndex = tabButtons.indexOf(e.target.closest('.works-tab'));
+            if (currentIndex === -1) return;
+            let nextIndex = null;
+            if (e.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabButtons.length;
+            else if (e.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabButtons.length) % tabButtons.length;
+            else if (e.key === 'Home') nextIndex = 0;
+            else if (e.key === 'End') nextIndex = tabButtons.length - 1;
+            if (nextIndex === null) return;
+            e.preventDefault();
+            activateTab(tabButtons[nextIndex], true);
         });
     }
 
