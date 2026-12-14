@@ -1,24 +1,80 @@
 [
   {
     "date": "14 Dec",
-    "title": "Pharmacist-led identification of unintended medication discrepancies Among cancer patients admitted through the emergency department: A prospective observational study.",
-    "comment": "ช่วยลดความคลาดเคลื่อนทางยาในผู้ป่วยมะเร็งที่ Admit ผ่าน ER ส่งผลดีต่อความปลอดภัยผู้ป่วยโดยตรง",
-    "pmid": "43181053",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43181053/"
+    "title": "Discordance Between Point-of-Care and Laboratory-Based Assays for Hepatitis C Virus and HIV Screening in an Emergency Department: A Real-World Study.",
+    "comment": "พบความคลาดเคลื่อนสูงระหว่างชุดตรวจเร็วและห้องปฏิบัติการ กระทบต่อความน่าเชื่อถือในการทำ Screening ใน ER",
+    "pmid": "43181399",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43181399/"
+  },
+  {
+    "date": "14 Dec",
+    "title": "Elevated Shock Index Pediatric-Adjusted and Blood Product Transfusion for Pediatric Trauma Patients: A Retrospective Multicenter Study.",
+    "comment": "สนับสนุนการใช้ Shock Index ที่ปรับตามอายุในเด็ก ช่วยคัดกรองผู้ป่วยที่ต้องการการให้เลือดเร่งด่วนในภาวะบาดเจ็บ",
+    "pmid": "43181225",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43181225/"
+  },
+  {
+    "date": "14 Dec",
+    "title": "Prospective real-world evaluation of large language model-assisted triage compared with nurse assessment and expert adjudication.",
+    "comment": "ประเมินการใช้ AI ช่วยคัดกรองผู้ป่วยใน ER เทียบกับพยาบาล ข้อมูลสำคัญสำหรับการปรับใช้ระบบ Digital triage",
+    "pmid": "43179822",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43179822/"
+  },
+  {
+    "date": "14 Dec",
+    "title": "Clinical Performance of a Portable Ultrasound System with Needle-Tracking Technology for Peripheral Vascular Access: A Prospective Single-Arm Observational Study.",
+    "comment": "อัลตราซาวด์แบบพกพาที่มีระบบ Needle-tracking ช่วยเพิ่มประสิทธิภาพในการทำหัตถการแทงเส้นเลือดส่วนปลายในผู้ป่วยวิกฤต",
+    "pmid": "43180832",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43180832/"
+  },
+  {
+    "date": "14 Dec",
+    "title": "Infections After Recent Immunization In 42 to 90-Day-Old Infants: A Systematic Review and Meta-Analysis.",
+    "comment": "ช่วยให้แพทย์ ER ตัดสินใจได้ดีขึ้นเมื่อพบทารกไข้สูงหลังได้รับวัคซีน ช่วยลดการตรวจแล็บเกินความจำเป็น",
+    "pmid": "43181383",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43181383/"
+  },
+  {
+    "date": "14 Dec",
+    "title": "Impact of Recent Vaccination on the Evaluation of Young Febrile Infants.",
+    "comment": "ให้หลักฐานเชิงประจักษ์ในการประเมินทารกไข้สูงหลังฉีดวัคซีน เปลี่ยนวิธีคิดในการส่งตรวจหาการติดเชื้อแบคทีเรีย",
+    "pmid": "43181377",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43181377/"
+  },
+  {
+    "date": "14 Dec",
+    "title": "Comparative effectiveness of therapeutic interventions for heatstroke: A systematic review and network meta-analysis.",
+    "comment": "การสรุปเปรียบเทียบประสิทธิภาพวิธีรักษา Heatstroke ช่วยเลือกมาตรฐานการลดอุณหภูมิที่ได้ผลที่สุดใน ER",
+    "pmid": "43181030",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43181030/"
   },
   {
     "date": "14 Dec",
     "title": "Admission Complete Blood Count-Derived Indices for Identification of Clinically Significant and Hematotoxic Snake Envenomation in Patients Presenting within 6&#x2005;h: A Prospective Observational Diagnostic Accuracy Study.",
-    "comment": "ใช้ CBC พื้นฐานช่วยคัดกรองความรุนแรงและภาวะโลหิตเป็นพิษจากงูกัดได้ทันทีในห้องฉุกเฉิน",
+    "comment": "ดัชนีจาก CBC ช่วยระบุภาวะพิษงูกัดที่มีความรุนแรงทางโลหิตวิทยาได้รวดเร็ว ช่วยการ triage ผู้ป่วยงูกัด",
     "pmid": "43181032",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43181032/"
   },
   {
     "date": "14 Dec",
-    "title": "Comparative effectiveness of therapeutic interventions for heatstroke: A systematic review and network meta-analysis.",
-    "comment": "สรุปประสิทธิภาพวิธีลดอุณหภูมิใน Heatstroke ช่วยไกด์การเลือกใช้มาตรฐานการรักษาที่เหมาะสมที่สุด",
-    "pmid": "43181030",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43181030/"
+    "title": "Inclusion of CO2 Monitoring to Baseline Emergency Anesthesia Protocols.",
+    "comment": "สนับสนุนการใส่ CO2 monitoring ในขั้นตอนการระงับความรู้สึกฉุกเฉิน ช่วยเพิ่มความปลอดภัยสูงสุดในหัตถการ airway",
+    "pmid": "43180189",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43180189/"
+  },
+  {
+    "date": "14 Dec",
+    "title": "The impact of early gastrointestinal decontamination on prognosis and length of hospital stay in emergency toxicology patients.",
+    "comment": "ทบทวนความคุ้มค่าของการทำ GI decontamination ในผู้ป่วยพิษวิทยา ช่วยปรับเปลี่ยนแนวทางปฏิบัติเดิม",
+    "pmid": "43179082",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43179082/"
+  },
+  {
+    "date": "14 Dec",
+    "title": "Pharmacist-led identification of unintended medication discrepancies Among cancer patients admitted through the emergency department: A prospective observational study.",
+    "comment": "ช่วยลดความคลาดเคลื่อนทางยาในผู้ป่วยมะเร็งที่ Admit ผ่าน ER ส่งผลดีต่อความปลอดภัยผู้ป่วยโดยตรง",
+    "pmid": "43181053",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43181053/"
   },
   {
     "date": "14 Dec",
@@ -29,13 +85,6 @@
   },
   {
     "date": "14 Dec",
-    "title": "Clinical Performance of a Portable Ultrasound System with Needle-Tracking Technology for Peripheral Vascular Access: A Prospective Single-Arm Observational Study.",
-    "comment": "เทคโนโลยี Needle-tracking ใน Ultrasound ช่วยเพิ่มความแม่นยำในการทำหัตถการ Vascular access ในผู้ป่วยวิกฤต",
-    "pmid": "43180832",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43180832/"
-  },
-  {
-    "date": "14 Dec",
     "title": "Pharyngeal Pulse Oximetry Using the Oropharyngeal Airway: A Technique for Oxygen Saturation Monitoring in Low-Perfusion States.",
     "comment": "เครื่องมือช่วยเฝ้าระวัง O2 sat ในผู้ป่วยที่วัดผ่านนิ้วมือไม่ได้ (Low-perfusion) เพิ่มความแม่นยำในการดูแลทางเดินหายใจ",
     "pmid": "43179796",
@@ -43,24 +92,10 @@
   },
   {
     "date": "14 Dec",
-    "title": "The impact of early gastrointestinal decontamination on prognosis and length of hospital stay in emergency toxicology patients.",
-    "comment": "ทบทวนความคุ้มค่าของการทำ GI decontamination ในผู้ป่วยสารพิษ ช่วยปรับแนวทางปฏิบัติใน ER",
-    "pmid": "43179082",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43179082/"
-  },
-  {
-    "date": "14 Dec",
     "title": "Association of Admission Serum Chemerin and NIHSS With 30-Day All-Cause Mortality in Acute Ischemic Stroke: An Exploratory Emergency Department Pilot Study.",
     "comment": "Chemerin เป็นตัวบ่งชี้ใหม่ช่วยพยากรณ์โรคผู้ป่วย Stroke ร่วมกับ NIHSS ในเวชปฏิบัติฉุกเฉิน",
     "pmid": "43178697",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43178697/"
-  },
-  {
-    "date": "14 Dec",
-    "title": "Prospective real-world evaluation of large language model-assisted triage compared with nurse assessment and expert adjudication.",
-    "comment": "การนำ AI มาใช้ช่วยคัดแยกผู้ป่วยเปรียบเทียบกับพยาบาล เป็นเทรนด์ใหม่ที่ต้องจับตาในระบบ triage",
-    "pmid": "43179822",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43179822/"
   },
   {
     "date": "14 Dec",
@@ -453,40 +488,5 @@
     "comment": "หลักฐานสนับสนุนการใช้รถจักรยานยนต์กู้ชีพเพื่อลดเวลาเข้าถึงผู้ป่วยฉุกเฉินในเขตเมืองที่มีการจราจรหนาจด",
     "pmid": "43128641",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43128641/"
-  },
-  {
-    "date": "4 Dec",
-    "title": "The Nurse Intuition Patient Deterioration Scale Combined with the National Early Warning Score for Predicting Intensive Care Unit Admission Within 24 hours in Patients with Acute Poisoning: A Multicenter Prospective Cohort Study.",
-    "comment": "เครื่องมือช่วยทำนายการแย่ลงของผู้ป่วยพิษเฉียบพลันโดยใช้สัญชาตญาณพยาบาลร่วมกับ NEWS",
-    "pmid": "43129254",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43129254/"
-  },
-  {
-    "date": "4 Dec",
-    "title": "Beyond blood pressure: bedside recognition and assessment of hypoperfusion in heart failure.",
-    "comment": "เน้นการประเมินภาวะ hypoperfusion ที่หน้างานมากกว่าเพียงแค่ดูความดันโลหิตในผู้ป่วยหัวใจล้มเหลวเฉียบพลัน",
-    "pmid": "43128963",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43128963/"
-  },
-  {
-    "date": "4 Dec",
-    "title": "The implementation of prehospital whole blood transfusion programs at affiliate Level II and Level III trauma centers serving urban and rural populations: a community case study.",
-    "comment": "ข้อมูลการใช้เลือดครบส่วน (whole blood) ในหน่วยกู้ชีพ ช่วยเพิ่มโอกาสรอดชีวิตใน trauma",
-    "pmid": "43129103",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43129103/"
-  },
-  {
-    "date": "4 Dec",
-    "title": "Prehospital Assessment of Anaphylaxis and Epinephrine Indication by Emergency Life-Saving Technicians: Concordance with Physician Assessment in Japan.",
-    "comment": "การประเมินความแม่นยำของเจ้าหน้าที่กู้ชีพในการวินิจฉัยและตัดสินใจฉีดอะดรีนาลีนในผู้ป่วยแพ้รุนแรง",
-    "pmid": "43129890",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43129890/"
-  },
-  {
-    "date": "4 Dec",
-    "title": "Do Ultrasound Scans Change the Management of Adult Men Presenting With Acute Atraumatic Testicular Pain?",
-    "comment": "ประเมินความคุ้มค่าและผลต่อการรักษาจริงจากการทำอัลตราซาวด์ในผู้ป่วยปวดอัณฑะเฉียบพลัน",
-    "pmid": "43129487",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43129487/"
   }
 ]
