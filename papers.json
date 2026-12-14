@@ -1,5 +1,75 @@
 [
   {
+    "date": "14 Dec",
+    "title": "Pharmacist-led identification of unintended medication discrepancies Among cancer patients admitted through the emergency department: A prospective observational study.",
+    "comment": "ช่วยลดความคลาดเคลื่อนทางยาในผู้ป่วยมะเร็งที่ Admit ผ่าน ER ส่งผลดีต่อความปลอดภัยผู้ป่วยโดยตรง",
+    "pmid": "43181053",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43181053/"
+  },
+  {
+    "date": "14 Dec",
+    "title": "Admission Complete Blood Count-Derived Indices for Identification of Clinically Significant and Hematotoxic Snake Envenomation in Patients Presenting within 6&#x2005;h: A Prospective Observational Diagnostic Accuracy Study.",
+    "comment": "ใช้ CBC พื้นฐานช่วยคัดกรองความรุนแรงและภาวะโลหิตเป็นพิษจากงูกัดได้ทันทีในห้องฉุกเฉิน",
+    "pmid": "43181032",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43181032/"
+  },
+  {
+    "date": "14 Dec",
+    "title": "Comparative effectiveness of therapeutic interventions for heatstroke: A systematic review and network meta-analysis.",
+    "comment": "สรุปประสิทธิภาพวิธีลดอุณหภูมิใน Heatstroke ช่วยไกด์การเลือกใช้มาตรฐานการรักษาที่เหมาะสมที่สุด",
+    "pmid": "43181030",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43181030/"
+  },
+  {
+    "date": "14 Dec",
+    "title": "Hypotension Prediction Index-guided haemodynamic management in adult surgical patients: An umbrella review of systematic reviews and meta-analyses.",
+    "comment": "ข้อมูลสำคัญในการดูแลภาวะช็อกและประเมินความดันโลหิตในผู้ป่วยวิกฤตที่ต้องผ่าตัดฉุกเฉิน",
+    "pmid": "43180947",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43180947/"
+  },
+  {
+    "date": "14 Dec",
+    "title": "Clinical Performance of a Portable Ultrasound System with Needle-Tracking Technology for Peripheral Vascular Access: A Prospective Single-Arm Observational Study.",
+    "comment": "เทคโนโลยี Needle-tracking ใน Ultrasound ช่วยเพิ่มความแม่นยำในการทำหัตถการ Vascular access ในผู้ป่วยวิกฤต",
+    "pmid": "43180832",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43180832/"
+  },
+  {
+    "date": "14 Dec",
+    "title": "Pharyngeal Pulse Oximetry Using the Oropharyngeal Airway: A Technique for Oxygen Saturation Monitoring in Low-Perfusion States.",
+    "comment": "เครื่องมือช่วยเฝ้าระวัง O2 sat ในผู้ป่วยที่วัดผ่านนิ้วมือไม่ได้ (Low-perfusion) เพิ่มความแม่นยำในการดูแลทางเดินหายใจ",
+    "pmid": "43179796",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43179796/"
+  },
+  {
+    "date": "14 Dec",
+    "title": "The impact of early gastrointestinal decontamination on prognosis and length of hospital stay in emergency toxicology patients.",
+    "comment": "ทบทวนความคุ้มค่าของการทำ GI decontamination ในผู้ป่วยสารพิษ ช่วยปรับแนวทางปฏิบัติใน ER",
+    "pmid": "43179082",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43179082/"
+  },
+  {
+    "date": "14 Dec",
+    "title": "Association of Admission Serum Chemerin and NIHSS With 30-Day All-Cause Mortality in Acute Ischemic Stroke: An Exploratory Emergency Department Pilot Study.",
+    "comment": "Chemerin เป็นตัวบ่งชี้ใหม่ช่วยพยากรณ์โรคผู้ป่วย Stroke ร่วมกับ NIHSS ในเวชปฏิบัติฉุกเฉิน",
+    "pmid": "43178697",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43178697/"
+  },
+  {
+    "date": "14 Dec",
+    "title": "Prospective real-world evaluation of large language model-assisted triage compared with nurse assessment and expert adjudication.",
+    "comment": "การนำ AI มาใช้ช่วยคัดแยกผู้ป่วยเปรียบเทียบกับพยาบาล เป็นเทรนด์ใหม่ที่ต้องจับตาในระบบ triage",
+    "pmid": "43179822",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43179822/"
+  },
+  {
+    "date": "14 Dec",
+    "title": "Markedly elevated blood pressure in the emergency department: resource utilization and clinical outcomes.",
+    "comment": "วิเคราะห์ผลลัพธ์ผู้ป่วยความดันสูงมากใน ER ช่วยลดการส่งตรวจและรักษาเกินความจำเป็น (Over-utilization)",
+    "pmid": "43180397",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43180397/"
+  },
+  {
     "date": "13 Dec",
     "title": "Peripheral Perfusion-Guided Resuscitation Compared to Standard Care or Lactate-Guided Resuscitation in Sepsis With Vasodilatory Shock.",
     "comment": "การใช้ capillary refill time นำทาง resuscitation ใน sepsis shock ช่วยลด mortality ได้ดีกว่า lactate-guided",
@@ -418,75 +488,5 @@
     "comment": "ประเมินความคุ้มค่าและผลต่อการรักษาจริงจากการทำอัลตราซาวด์ในผู้ป่วยปวดอัณฑะเฉียบพลัน",
     "pmid": "43129487",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43129487/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Association of perfusion index with high-acuity triage in the emergency department: a prospective cross-sectional study.",
-    "comment": "Perfusion index (PI) อาจเป็นเครื่องมือช่วยคัดกรองผู้ป่วยวิกฤตได้แม่นยำขึ้นในแผนกฉุกเฉิน ช่วยประเมินภาวะช็อกได้ไว",
-    "pmid": "43121506",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43121506/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Clinical characteristics of invasive infection in <i>Klebsiella pneumoniae</i> liver abscess and development of a simplified risk classification model: a single-center retrospective study.",
-    "comment": "ช่วยประเมินความเสี่ยงและพยากรณ์โรคในผู้ป่วยตับฝีติดเชื้อ Klebsiella ที่พบบ่อยใน ER",
-    "pmid": "43121384",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43121384/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Clinical Profile of Hypoglycemic Patients Presenting to the Emergency Department: A Prospective Observational Study from a Tertiary Academic Center in Eastern India.",
-    "comment": "ข้อมูลโปรไฟล์ผู้ป่วยน้ำตาลต่ำที่มา ER ช่วยปรับแนวทางดูแลและป้องกันการกลับมาซ้ำ",
-    "pmid": "43121188",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43121188/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Perceived and Observed Side Effects of Noninvasive Mechanical Ventilation in Patients at a Tertiary Care Center: A Prospective Observational Study.",
-    "comment": "ข้อมูลผลข้างเคียงจากการใช้ NIV ที่แพทย์ ER ต้องเฝ้าระวังเพื่อเพิ่มความปลอดภัยให้ผู้ป่วย",
-    "pmid": "43121159",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43121159/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Delirium: recognition, assessment and management in patients attending the emergency department.",
-    "comment": "Review การวินิจฉัยและจัดการ Delirium ใน ER ซึ่งเป็นภาวะที่มักถูกมองข้ามแต่มีความสำคัญสูง",
-    "pmid": "43121066",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43121066/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Diagnostic performance of procalcitonin for differentiating infectious and non-infectious conditions in emergency department patients with reduced kidney function.",
-    "comment": "ช่วยให้การแปลผล Procalcitonin ในผู้ป่วยไตวายมีความแม่นยำและสมเหตุสมผลมากขึ้น",
-    "pmid": "43120395",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43120395/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Outcomes of a modified Valsalva maneuver and randomized comparison of intravenous adenosine versus diltiazem after maneuver failure in patients with stable narrow-complex supraventricular tachycardia.",
-    "comment": "เปรียบเทียบยาใน SVT หลังทำ Valsalva ล้มเหลว ช่วยตัดสินใจเลือกใช้ยาได้ชัดเจนขึ้น",
-    "pmid": "43120373",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43120373/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Development of an Elder Abuse Recognition (EAR) screening tool for use in the emergency department.",
-    "comment": "เครื่องมือคัดกรองการทำร้ายผู้สูงอายุที่ใช้ได้จริงใน ER ช่วยระบุเคสที่อาจถูกละเลย",
-    "pmid": "43119493",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43119493/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Sugammadex in the emergency department: Uncertainty remains.",
-    "comment": "ข้อควรระวังเรื่องการใช้ Sugammadex ใน ER ที่แพทย์ควรทราบเพื่อความปลอดภัยในงานกู้ชีพ",
-    "pmid": "43119839",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43119839/"
-  },
-  {
-    "date": "2 Dec",
-    "title": "Association of Tirzepatide with Unintended Pregnancy, Reproductive System and Breast Disorders: A Real-World Pharmacovigilance Study Based on the FAERS Database.",
-    "comment": "Safety Signal ที่สำคัญของยาลดน้ำหนักกลุ่มใหม่ที่กำลังเป็นที่นิยมและอาจพบในผู้ป่วย ER",
-    "pmid": "43119116",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43119116/"
   }
 ]
