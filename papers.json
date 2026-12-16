@@ -1,5 +1,82 @@
 [
   {
+    "date": "16 Dec",
+    "title": "ELSO/AAST 2026 GRADE Consensus Guideline on Extracorporeal Membrane Oxygenation for Trauma Patients: Developed in collaboration with the European Society for Trauma and Emergency Surgery (ESTES).",
+    "comment": "แนวทางเวชปฏิบัติมาตรฐานใหม่สำหรับ ECMO ในผู้ป่วย Trauma ที่ต้องนำไปใช้ในหน่วยงาน ER ขนาดใหญ่",
+    "pmid": "43191224",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43191224/"
+  },
+  {
+    "date": "16 Dec",
+    "title": "Association of Ambulance Transport With Acute Coronary Syndrome and Exploratory Evaluation of Its Addition to HEART and TIMI Scores: A Retrospective Study.",
+    "comment": "เสนอการเพิ่มตัวแปรการขนส่งด้วยรถพยาบาลเพื่อช่วยคัดกรอง ACS เพิ่มความแม่นยำในการทำนายความเสี่ยง",
+    "pmid": "43191868",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43191868/"
+  },
+  {
+    "date": "16 Dec",
+    "title": "The Paramedic Evaluation for Acute COPD Exacerbation (PEACE) Intervention: A Pilot Clinical Trial.",
+    "comment": "intervention ใหม่สำหรับทีมกู้ชีพในการประเมินและดูแลผู้ป่วย COPD แย่ลงฉับพลันก่อนถึงห้องฉุกเฉิน",
+    "pmid": "43191863",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43191863/"
+  },
+  {
+    "date": "16 Dec",
+    "title": "Prehospital Tourniquets in Civilian Trauma Care: Ten Years of Experience from the Central Denmark Region, a Scandinavian EMS System.",
+    "comment": "ข้อมูลสนับสนุนการใช้สายรัดห้ามเลือดในงาน trauma นอกโรงพยาบาล เพิ่มอัตราการรอดชีวิตในผู้ป่วยบาดเจ็บรุนแรง",
+    "pmid": "43191854",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43191854/"
+  },
+  {
+    "date": "16 Dec",
+    "title": "Development and Initial Validity Evidence for a Novel Checklist for Open Chest Tube Thoracostomy in Emergency Medicine.",
+    "comment": "Checklist มาตรฐานสำหรับหัตถการใส่สายระบายทรวงอกใน ER ลดความผิดพลาดและเพิ่มความปลอดภัยผู้ป่วย",
+    "pmid": "43189397",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43189397/"
+  },
+  {
+    "date": "16 Dec",
+    "title": "An AI Competency Framework for Emergency Medicine: A Multiphase Consensus Process.",
+    "comment": "สร้างมาตรฐานความรู้และทักษะ AI สำหรับแพทย์เวชศาสตร์ฉุกเฉินเพื่อการประยุกต์ใช้ในอนาคต",
+    "pmid": "43189423",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43189423/"
+  },
+  {
+    "date": "16 Dec",
+    "title": "Early Noninvasive Positive Pressure Ventilation in Critical Pediatric Asthma: Single-Center Retrospective Study, 2018-2020.",
+    "comment": "ผลลัพธ์สนับสนุนการเริ่ม NIV เร็วในผู้ป่วยหอบหืดรุนแรงในเด็ก ลดโอกาสการใส่ท่อช่วยหายใจ",
+    "pmid": "43191226",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43191226/"
+  },
+  {
+    "date": "16 Dec",
+    "title": "Suicide Risk Prediction Beyond Current Suicidal Symptoms: A Machine Learning Study of Emergency Department Mental Health Visits.",
+    "comment": "ใช้ AI ช่วยประเมินความเสี่ยงฆ่าตัวตายในผู้ป่วยจิตเวชที่ ER ได้แม่นยำขึ้นมากกว่าแค่ประเมินอาการปัจจุบัน",
+    "pmid": "43190727",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43190727/"
+  },
+  {
+    "date": "16 Dec",
+    "title": "Comparative Performance of Hs-cTnT and Hs-cTnI in the ESC 0/1-Hour Algorithm in Rural Northern Japan: A Multicenter Prospective Study.",
+    "comment": "ยืนยันประสิทธิภาพของ Algorithm 0/1 ชม. ในการคัดกรอง MI ในพื้นที่ห่างไกล ช่วยลดระยะเวลาสังเกตอาการ",
+    "pmid": "43189564",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43189564/"
+  },
+  {
+    "date": "16 Dec",
+    "title": "Safety and quality of five generative AI chatbots answering lay wound-care questions relevant to primary-level surgical nursing: A comparative benchmark study.",
+    "comment": "ข้อควรระวังในการใช้ AI แชทบอทตอบคำถามการดูแลแผลเบื้องต้น ยังมีความเสี่ยงเรื่องความถูกต้องและความปลอดภัย",
+    "pmid": "43191067",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43191067/"
+  },
+  {
+    "date": "16 Dec",
+    "title": "Detection of Buprenorphine in Unintentional Opioid Overdose Deaths Before and After X-Waiver Elimination in Illinois.",
+    "comment": "สัญญาณความปลอดภัย/การเฝ้าระวังผู้ป่วย Overdose สัมพันธ์กับการเปลี่ยนแปลงนโยบายการจ่ายยาแก้ปวด",
+    "pmid": "43191090",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43191090/"
+  },
+  {
     "date": "14 Dec",
     "title": "Discordance Between Point-of-Care and Laboratory-Based Assays for Hepatitis C Virus and HIV Screening in an Emergency Department: A Real-World Study.",
     "comment": "พบความคลาดเคลื่อนสูงระหว่างชุดตรวจเร็วและห้องปฏิบัติการ กระทบต่อความน่าเชื่อถือในการทำ Screening ใน ER",
@@ -411,82 +488,5 @@
     "comment": "การปรับยาขับปัสสาวะตามการตอบสนองของปัสสาวะใน ER ช่วยเพิ่มประสิทธิภาพการดูแลผู้ป่วย Acute Heart Failure",
     "pmid": "43131441",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43131441/"
-  },
-  {
-    "date": "4 Dec",
-    "title": "CALLY index for early risk stratification in acute pulmonary embolism: a retrospective cohort study.",
-    "comment": "CALLY index เป็นเครื่องมือใหม่ที่ช่วยคัดกรองความเสี่ยงผู้ป่วย PE ใน ER ได้รวดเร็วและแม่นยำขึ้น",
-    "pmid": "43131798",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43131798/"
-  },
-  {
-    "date": "4 Dec",
-    "title": "Identifying vital sign thresholds in pediatric emergency triage: derivation and evaluation in a large multicenter registry.",
-    "comment": "กำหนดเกณฑ์ Vital signs ใหม่สำหรับคัดแยกผู้ป่วยเด็กใน ER ให้แม่นยำและปลอดภัยมากขึ้น",
-    "pmid": "43131736",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43131736/"
-  },
-  {
-    "date": "4 Dec",
-    "title": "Ambulatory Management of Severe Hyponatraemia: A Retrospective Audit from a UK Same-Day Emergency Care Unit.",
-    "comment": "แนวทางการจัดการ Hyponatremia แบบผู้ป่วยนอกในหน่วย SDEC ช่วยลดการ Admit ผู้ป่วยโดยไม่จำเป็น",
-    "pmid": "43131437",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43131437/"
-  },
-  {
-    "date": "4 Dec",
-    "title": "Angiotensin II Successfully Utilized in a Case of Dihydropyridine Calcium-Channel Blocker Overdose.",
-    "comment": "การใช้ Angiotensin II เป็นทางเลือกกู้ชีพกรณี Dihydropyridine CCB overdose ที่ดื้อต่อวิธีมาตรฐาน",
-    "pmid": "43130514",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43130514/"
-  },
-  {
-    "date": "4 Dec",
-    "title": "Point-of-care white blood cell testing and antibiotic prescribing in respiratory tract infections: a national registry study in Norwegian general practice.",
-    "comment": "การใช้ POC WBC ช่วยลดการใช้ยาปฏิชีวนะเกินจำเป็นในโรคติดเชื้อระบบทางเดินหายใจอย่างมีนัยสำคัญ",
-    "pmid": "43132431",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43132431/"
-  },
-  {
-    "date": "4 Dec",
-    "title": "Mixed Cardiogenic-Vasodilatory Shock: Recognition, Assessment and Management.",
-    "comment": "สรุปแนวทางดูแล Mixed Shock (Cardiogenic+Vasodilatory) ซึ่งพบบ่อยและจัดการยากในภาวะวิกฤต",
-    "pmid": "43130343",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43130343/"
-  },
-  {
-    "date": "4 Dec",
-    "title": "[Panic Disorder: A Long Underestimated Diagnosis in Emergency Department Care?].",
-    "comment": "เตือนความสำคัญของ Panic Disorder ที่มักถูกมองข้ามและเลียนแบบภาวะวิกฤตทางหัวใจใน ER",
-    "pmid": "43132128",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43132128/"
-  },
-  {
-    "date": "4 Dec",
-    "title": "Retatrutide toxicity from online purchases prior to approval for human use: a case series.",
-    "comment": "เตือนภัยพิษจากยาลดน้ำหนักกลุ่มใหม่ (Retatrutide) ที่หาซื้อออนไลน์เองก่อนผ่านการรับรอง",
-    "pmid": "43130599",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43130599/"
-  },
-  {
-    "date": "4 Dec",
-    "title": "Angiotensin II Successfully Utilized in a Case of Dihydropyridine Calcium-Channel Blocker Overdose.",
-    "comment": "รายงานการใช้ Angiotensin II รักษาภาวะพิษจาก CCB เกินขนาดที่ดื้อต่อการรักษามาตรฐาน เพิ่มทางเลือกในเคสวิกฤต",
-    "pmid": "43128514",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43128514/"
-  },
-  {
-    "date": "4 Dec",
-    "title": "Coil-Only Middle Meningeal Artery Embolization for Chronic Subdural Hematoma at High Risk of Reoperation: A Single-Center Retrospective Comparative Cohort Study.",
-    "comment": "ทางเลือกการรักษาสมัยใหม่สำหรับผู้ป่วย subdural hematoma เรื้อรังที่เสี่ยงต่อการผ่าตัดซ้ำ",
-    "pmid": "43128401",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43128401/"
-  },
-  {
-    "date": "4 Dec",
-    "title": "Motorcycle-based emergency medical response (motorlance) in reducing access time for elderly emergency patients: a comparative study with conventional ambulance services.",
-    "comment": "หลักฐานสนับสนุนการใช้รถจักรยานยนต์กู้ชีพเพื่อลดเวลาเข้าถึงผู้ป่วยฉุกเฉินในเขตเมืองที่มีการจราจรหนาจด",
-    "pmid": "43128641",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43128641/"
   }
 ]
