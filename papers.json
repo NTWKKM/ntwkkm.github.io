@@ -2,16 +2,72 @@
   {
     "date": "16 Dec",
     "title": "ELSO/AAST 2026 GRADE Consensus Guideline on Extracorporeal Membrane Oxygenation for Trauma Patients: Developed in collaboration with the European Society for Trauma and Emergency Surgery (ESTES).",
-    "comment": "แนวทางเวชปฏิบัติมาตรฐานใหม่สำหรับ ECMO ในผู้ป่วย Trauma ที่ต้องนำไปใช้ในหน่วยงาน ER ขนาดใหญ่",
+    "comment": "แนวทางเวชปฏิบัติมาตรฐานการใช้ ECMO ในผู้ป่วยบาดเจ็บล่าสุด ช่วยคัดกรองผู้ป่วยที่เหมาะสมใน ER",
     "pmid": "43191224",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43191224/"
   },
   {
     "date": "16 Dec",
+    "title": "Predictive performance of the STUMBL score clinical prediction model: a systematic review and individual participant data meta-analysis.",
+    "comment": "ประเมินความแม่นยำของ STUMBL score ในการทำนายภาวะกระดูกสันหลังหักในห้องฉุกเฉินอย่างเป็นระบบ",
+    "pmid": "43193256",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43193256/"
+  },
+  {
+    "date": "16 Dec",
+    "title": "Nurse-led point-of-care lactate testing at triage for early sepsis detection in emergency departments: A multicentre cross-sectional diagnostic accuracy study.",
+    "comment": "ชี้ให้เห็นว่าการตรวจ Lactate ที่จุดดูแลผู้ป่วยโดยพยาบาลช่วยคัดกรอง Sepsis ได้เร็วและแม่นยำขึ้น",
+    "pmid": "43192430",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43192430/"
+  },
+  {
+    "date": "16 Dec",
+    "title": "Carotid plaque morphology vs percentage of stenosis for identifying asymptomatic carotid patients at high risk for stroke: a paradigm shift.",
+    "comment": "ปรับมุมมองการประเมินความเสี่ยง Stroke ให้เน้นลักษณะแผ่นคราบไขมัน (Morphology) มากกว่าแค่เปอร์เซ็นต์ตีบ",
+    "pmid": "43192991",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43192991/"
+  },
+  {
+    "date": "16 Dec",
     "title": "Association of Ambulance Transport With Acute Coronary Syndrome and Exploratory Evaluation of Its Addition to HEART and TIMI Scores: A Retrospective Study.",
-    "comment": "เสนอการเพิ่มตัวแปรการขนส่งด้วยรถพยาบาลเพื่อช่วยคัดกรอง ACS เพิ่มความแม่นยำในการทำนายความเสี่ยง",
+    "comment": "เพิ่มข้อมูลเชิงลึกในการประเมิน ACS โดยใช้ข้อมูลการขนส่งด้วยรถพยาบาลมาประกอบ HEART/TIMI Score",
     "pmid": "43191868",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43191868/"
+  },
+  {
+    "date": "16 Dec",
+    "title": "Pre-admission polypharmacy burden and intensive care unit outcomes in patients with ICD-coded sepsis: A retrospective cohort study using the MIMIC-IV-ED linked database.",
+    "comment": "ชี้เป้าความเสี่ยงของผู้ป่วย Sepsis ที่มีประวัติ Polypharmacy ช่วยในการพยากรณ์โรคและตัดสินใจใน ER",
+    "pmid": "43192860",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43192860/"
+  },
+  {
+    "date": "16 Dec",
+    "title": "Start of resuscitation before arrival of the emergency medical services (EMS) system determines survival after out-of-hospital cardiac arrest (OHCA): Cohort analysis of bystander and first responder CPR from the German Resuscitation Registry.",
+    "comment": "ยืนยันความสำคัญสูงสุดของการทำ CPR ทันทีโดยบุคคลทั่วไป ก่อนทีม EMS มาถึง เพื่อผลลัพธ์การรอดชีวิต",
+    "pmid": "43192621",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43192621/"
+  },
+  {
+    "date": "16 Dec",
+    "title": "Withdrawal of life-sustaining therapy as a mediator of illness severity and mortality after cardiac arrest.",
+    "comment": "ข้อมูลสำคัญเกี่ยวกับผลกระทบของการถอนการรักษาต่ออัตราตายในผู้ป่วยหลังภาวะหัวใจหยุดเต้น",
+    "pmid": "43192624",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43192624/"
+  },
+  {
+    "date": "16 Dec",
+    "title": "Streamlining type and screen sampling from the emergency department: a quality improvement initiative to reduce unnecessary laboratory testing.",
+    "comment": "แนวทางการลดค่าใช้จ่ายและขั้นตอนที่ไม่จำเป็นในการขอเลือด (Type and Screen) ใน ER",
+    "pmid": "43193001",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43193001/"
+  },
+  {
+    "date": "16 Dec",
+    "title": "Detection of Buprenorphine in Unintentional Opioid Overdose Deaths Before and After X-Waiver Elimination in Illinois.",
+    "comment": "สะท้อนสถานการณ์การเสียชีวิตจาก Opioid หลังเปลี่ยนนโยบายการจ่ายยา Buprenorphine ซึ่งส่งผลต่อการดูแลผู้ป่วย Overdose",
+    "pmid": "43191090",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43191090/"
   },
   {
     "date": "16 Dec",
@@ -68,13 +124,6 @@
     "comment": "ข้อควรระวังในการใช้ AI แชทบอทตอบคำถามการดูแลแผลเบื้องต้น ยังมีความเสี่ยงเรื่องความถูกต้องและความปลอดภัย",
     "pmid": "43191067",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43191067/"
-  },
-  {
-    "date": "16 Dec",
-    "title": "Detection of Buprenorphine in Unintentional Opioid Overdose Deaths Before and After X-Waiver Elimination in Illinois.",
-    "comment": "สัญญาณความปลอดภัย/การเฝ้าระวังผู้ป่วย Overdose สัมพันธ์กับการเปลี่ยนแปลงนโยบายการจ่ายยาแก้ปวด",
-    "pmid": "43191090",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43191090/"
   },
   {
     "date": "14 Dec",
@@ -439,54 +488,5 @@
     "comment": "อัปเดตกลยุทธ์การรักษา Acute Heart Failure นอกเหนือจากยาขับปัสสาวะเพื่อผลลัพธ์ที่ดีขึ้น",
     "pmid": "43138070",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43138070/"
-  },
-  {
-    "date": "6 Dec",
-    "title": "Global prevalence of workplace violence against emergency nurses: a systematic review and meta-analysis.",
-    "comment": "ข้อมูลสถานการณ์ความรุนแรงใน ER ที่ส่งผลต่อความปลอดภัยและมาตรฐานการทำงานของทีมแพทย์พยาบาล",
-    "pmid": "43140153",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43140153/"
-  },
-  {
-    "date": "6 Dec",
-    "title": "Cycle threshold values from point-of-care PCR as predictor of Influenza A contagiousness: An exploratory accuracy study using viral culture as reference.",
-    "comment": "การใช้ค่า Ct จาก POC-PCR เพื่อประเมินความสามารถในการแพร่กระจายเชื้อไข้หวัดใหญ่ใน ER",
-    "pmid": "43139130",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43139130/"
-  },
-  {
-    "date": "6 Dec",
-    "title": "Micromobility Device-Related Traumatic Dental Injuries in Children: An Emergency Department Study.",
-    "comment": "เพิ่มความตระหนักเกี่ยวกับอุบัติเหตุทางทันตกรรมจากยานพาหนะขนาดเล็กในเด็กที่พบมากขึ้น",
-    "pmid": "43140035",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43140035/"
-  },
-  {
-    "date": "6 Dec",
-    "title": "[Emergency cesarean section due to detection of free fluid in the eFAST examination].",
-    "comment": "ยืนยันความสำคัญของการใช้ eFAST ในการตรวจพบภาวะฉุกเฉินที่ต้องผ่าตัดด่วนในผู้ป่วยอุบัติเหตุ",
-    "pmid": "43139940",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43139940/"
-  },
-  {
-    "date": "6 Dec",
-    "title": "How can online dashboards aid clinicians in reducing inappropriate direct oral anticoagulant dosing to reduce thromboembolic risks?",
-    "comment": "การใช้ Dashboard ช่วยลดความผิดพลาดในการจ่ายยา DOAC ซึ่งเป็นจุดเสี่ยงสำคัญในผู้ป่วย ER",
-    "pmid": "43140378",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43140378/"
-  },
-  {
-    "date": "4 Dec",
-    "title": "Cefmetazole versus meropenem for treatment of bloodstream infections caused by extended-spectrum &#x3b2;-lactamase-producing Escherichia coli (CEFMEC): a multicentre, open-label, randomised, non-inferiority trial.",
-    "comment": "Cefmetazole อาจใช้เป็นทางเลือกแทน Meropenem ใน ESBL-E. coli ช่วยลดการใช้ยา Carbapenem ในอนาคต",
-    "pmid": "43132089",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43132089/"
-  },
-  {
-    "date": "4 Dec",
-    "title": "Early urine response-guided loop diuretic management in adults with acute heart failure in the emergency department: a retrospective cohort study.",
-    "comment": "การปรับยาขับปัสสาวะตามการตอบสนองของปัสสาวะใน ER ช่วยเพิ่มประสิทธิภาพการดูแลผู้ป่วย Acute Heart Failure",
-    "pmid": "43131441",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43131441/"
   }
 ]
