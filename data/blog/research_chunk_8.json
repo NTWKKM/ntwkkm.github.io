@@ -2800,5 +2800,35 @@
     "property_pmid": "43193001",
     "property_name": "Streamlining type and screen sampling from the emergency department: a quality improvement initiative to reduce unnecessary laboratory testing",
     "first_seen": "2026-12-16T08:08:00.000Z"
+  },
+  {
+    "id": "43eba464-60a7-811f-895c-e5360455ab7f",
+    "name": "Perfusion Imaging in Acute Ischemic Stroke: Pathophysiology, Interpretation, and Clinical Utility",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43222545/",
+    "property_date": null,
+    "property_tag_2": "Stroke",
+    "property_comment": "- **วัตถุประสงค์:** เพื่อทบทวนพยาธิสรีรวิทยาของ cerebral perfusion และให้คำแนะนำเชิงปฏิบัติในการตั้งค่า การอ่าน และการแปลผล perfusion imaging เพื่อลด technical artifacts\n- **วิธีการ:** เป็นการทบทวนวรรณกรรมเกี่ยวกับการประยุกต์ใช้ perfusion imaging ในผู้ป่วย acute ischemic stroke รวมถึงการวิเคราะห์บทบาทด้านการตัดสินใจรักษา การวินิจฉัย และการพยากรณ์โรค\n- **ผลลัพธ์และผลวิเคราะห์ทางสถิติ:** perfusion imaging ช่วยคัดเลือกผู้ป่วยสำหรับ late-window intravenous thrombolysis และ thrombectomy, เพิ่มประสิทธิภาพการวินิจฉัย stroke mimics/stroke mechanism/distal-medium vessel occlusions และช่วยประเมิน collateral perfusion เพื่อพยากรณ์โรค\n- **Study Design:** Systematic review\n- **Clinical Relevance:** ช่วยคัดกรองผู้ป่วย stroke ใน late-window และเพิ่มความแม่นยำในการวินิจฉัยหน้างาน",
+    "property_status": "Not started",
+    "property_tag_3": "Radiology",
+    "property_tag_1": "Neurology",
+    "property_last_edited_time": "2026-12-22T03:10:00.000Z",
+    "property_pmid": "43222545",
+    "property_name": "Perfusion Imaging in Acute Ischemic Stroke: Pathophysiology, Interpretation, and Clinical Utility",
+    "first_seen": "2026-12-22T03:10:00.000Z"
+  },
+  {
+    "id": "43eba464-60a7-81df-b81f-ebda61b5cf6a",
+    "name": "Effect of early administration of sacubitril/valsartan in ST-elevation myocardial infarction patients undergoing PCI: Impact on infarct size and ventricular remodeling",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43219975/",
+    "property_date": null,
+    "property_tag_2": "Emergency Medicine",
+    "property_comment": "- **วัตถุประสงค์:** เพื่อประเมินความสัมพันธ์ของการให้ sacubitril/valsartan ในระยะเริ่มต้นต่อตัวบ่งชี้ขนาดของ infarct และผลลัพธ์ของการปรับเปลี่ยนโครงสร้างหัวใจในผู้ป่วย STEMI ที่ผ่านการทำ primary PCI\n- **วิธีการ:** การศึกษาแบบ retrospective observational cohort ในผู้ป่วย STEMI จำนวน 150 ราย โดยเปรียบเทียบกลุ่มที่ได้รับ sacubitril/valsartan ภายใน 7 วันหลังเกิด STEMI กับกลุ่มควบคุมที่ได้รับมาตรฐาน ACEI/ARB และติดตามผลด้วย echocardiography เป็นเวลาอย่างน้อย 6 เดือน\n- **ผลลัพธ์และผลวิเคราะห์ทางสถิติ:** กลุ่มที่ได้รับ sacubitril/valsartan มีระดับ cardiac biomarker สูงสุดต่ำกว่า มีการปรับตัวของ LVEF ที่ดีขึ้น และพบอุบัติการณ์การปรับเปลี่ยนโครงสร้างหัวใจที่ไม่พึงประสงค์น้อยกว่า รวมถึงลดการเข้ารับการรักษาในโรงพยาบาลจากภาวะหัวใจล้มเหลว\n- **Study Design:** Retrospective observational cohort study\n- **Clinical Relevance:** ยา Sacubitril/valsartan อาจช่วยลดการเกิดหัวใจล้มเหลวในผู้ป่วยหลังทำ PCI ใน ER",
+    "property_status": "Not started",
+    "property_tag_3": "Pharmacology",
+    "property_tag_1": "Cardiology",
+    "property_last_edited_time": "2026-12-22T03:09:00.000Z",
+    "property_pmid": "43219975",
+    "property_name": "Effect of early administration of sacubitril/valsartan in ST-elevation myocardial infarction patients undergoing PCI: Impact on infarct size and ventricular remodeling",
+    "first_seen": "2026-12-22T03:09:00.000Z"
   }
 ]
