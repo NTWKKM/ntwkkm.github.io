@@ -1,5 +1,82 @@
 [
   {
+    "date": "22 Dec",
+    "title": "Diagnostic Accuracy of Emergency Physician-Performed Point-of-Care Ultrasound Versus Radiography for Pediatric Forearm Fractures.",
+    "comment": "ยืนยันการใช้ POCUS ใน ER ช่วยลดการฉายรังสีและลดระยะเวลารอคอยในผู้ป่วยเด็กที่มีกระดูกแขนหัก",
+    "pmid": "43218927",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43218927/"
+  },
+  {
+    "date": "22 Dec",
+    "title": "Portable 0.23-T MRI for acute brain injury after extracorporeal cardiopulmonary resuscitation: a prospective cohort study.",
+    "comment": "การใช้ MRI แบบพกพาช่วยประเมินความเสียหายทางสมองได้รวดเร็วขึ้นในกลุ่มที่ทำ ECPR ซึ่งมีประโยชน์ต่อการตัดสินใจรักษา",
+    "pmid": "43218512",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43218512/"
+  },
+  {
+    "date": "22 Dec",
+    "title": "Large Language Model-Based Virtual Patients to Probe Emergency Medicine Trainee Decision-Making About Pulmonary Embolism Testing: Multisite Pilot Study.",
+    "comment": "การใช้ LLM ในการฝึกฝนและประเมินทักษะการตัดสินใจสั่งตรวจ PE ของแพทย์ประจำบ้าน ER ได้อย่างมีประสิทธิภาพ",
+    "pmid": "43212449",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43212449/"
+  },
+  {
+    "date": "22 Dec",
+    "title": "Early piperacillin/tazobactam administration and sepsis-induced cardiomyopathy in emergency department patients: An observational study and exploratory prediction model",
+    "comment": "แสดงความสัมพันธ์ของการใช้ยาปฏิชีวนะเร็วกับผลลัพธ์ของ Sepsis-induced cardiomyopathy ช่วยย้ำเตือนความสำคัญของ Door-to-Antibiotic time",
+    "pmid": "43219946",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43219946/"
+  },
+  {
+    "date": "22 Dec",
+    "title": "Impact of a Clinical Guideline on the Misdiagnosis and Overtreatment of Asymptomatic Bacteriuria in Pregnant Emergency Department Patients: A Retrospective Observational Study.",
+    "comment": "พิสูจน์ว่า Guideline ที่ชัดเจนช่วยลดการใช้ยาปฏิชีวนะเกินความจำเป็นในกลุ่ม Asymptomatic Bacteriuria ในหญิงตั้งครรภ์",
+    "pmid": "43219704",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43219704/"
+  },
+  {
+    "date": "22 Dec",
+    "title": "Association between prehospital epinephrine administration and changes in severity of out-of-hospital anaphylaxis.",
+    "comment": "หลักฐานสนับสนุนการใช้ Adrenaline ตั้งแต่ก่อนถึงโรงพยาบาล ช่วยลดระดับความรุนแรงของภาวะ Anaphylaxis ได้อย่างชัดเจน",
+    "pmid": "43219595",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43219595/"
+  },
+  {
+    "date": "22 Dec",
+    "title": "Perfusion Imaging in Acute Ischemic Stroke: Pathophysiology, Interpretation, and Clinical Utility.",
+    "comment": "อัปเดตความรู้เรื่อง Perfusion imaging สำหรับ Stroke ใน ER เพื่อช่วยคัดกรองผู้ป่วยที่ควรได้รับ Mechanical Thrombectomy",
+    "pmid": "43222545",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43222545/"
+  },
+  {
+    "date": "22 Dec",
+    "title": "Effect of early administration of sacubitril/valsartan in ST-elevation myocardial infarction patients undergoing PCI: Impact on infarct size and ventricular remodeling",
+    "comment": "ให้ข้อมูลใหม่ถึงการใช้ยา Sacubitril/valsartan ในช่วงต้นของ STEMI เพื่อลด Infarct size และปรับปรุงการทำงานของหัวใจ",
+    "pmid": "43219975",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43219975/"
+  },
+  {
+    "date": "22 Dec",
+    "title": "Correction: Comparing three approaches to delirium identification in older patients presenting to the emergency department.",
+    "comment": "อัปเดตเครื่องมือและมาตรฐานการคัดกรอง Delirium ในผู้สูงอายุที่มา ER ให้มีความแม่นยำสูงขึ้น",
+    "pmid": "43222160",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43222160/"
+  },
+  {
+    "date": "22 Dec",
+    "title": "Next-Generation Monitoring Technologies for Precision Bleeding Management.",
+    "comment": "เทคโนโลยีการติดตามสถานะเลือดออกรูปแบบใหม่ ช่วยให้การกู้ชีพผู้ป่วยที่มีภาวะเสียเลือดรุนแรงมีความแม่นยำและเฉพาะเจาะจงมากขึ้น",
+    "pmid": "4321951",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/4321951/"
+  },
+  {
+    "date": "22 Dec",
+    "title": "Validation of the GastroIntestinal Dysfunction Score (GIDS): prospective observational multicentre study (GUTPHOS Study).",
+    "comment": "แนะนำเครื่องมือ GIDS เพื่อช่วยคัดกรองความผิดปกติของ GI ในผู้ป่วยวิกฤต ช่วยให้แพทย์วางแผนดูแลได้รวดเร็วขึ้น",
+    "pmid": "43218510",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43218510/"
+  },
+  {
     "date": "16 Dec",
     "title": "ELSO/AAST 2026 GRADE Consensus Guideline on Extracorporeal Membrane Oxygenation for Trauma Patients: Developed in collaboration with the European Society for Trauma and Emergency Surgery (ESTES).",
     "comment": "แนวทางเวชปฏิบัติมาตรฐานการใช้ ECMO ในผู้ป่วยบาดเจ็บล่าสุด ช่วยคัดกรองผู้ป่วยที่เหมาะสมใน ER",
@@ -411,82 +488,5 @@
     "comment": "แบบจำลอง AI ช่วยทำนาย AKI ในผู้ป่วย ARDS ได้แม่นยำและช่วยปรับแผนการรักษาให้เหมาะสม",
     "pmid": "43142128",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43142128/"
-  },
-  {
-    "date": "6 Dec",
-    "title": "Isotonitazene cardiorespiratory toxicity and antagonism by naloxone and nalmefene.",
-    "comment": "ข้อมูลสำคัญเรื่องฤทธิ์พิษของยา Isotonitazene และประสิทธิผลของ Naloxone/Nalmefene ในการแก้พิษ",
-    "pmid": "43143037",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43143037/"
-  },
-  {
-    "date": "6 Dec",
-    "title": "A Diagnostic-Focused Mobile Stroke Unit Model Integrated With Emergency Medical Services for Scalable Prehospital Stroke Care.",
-    "comment": "โมเดลรถ Mobile Stroke Unit ร่วมกับ EMS ช่วยย่นระยะเวลาการรักษาในภาวะ Stroke ฉุกเฉิน",
-    "pmid": "43142252",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43142252/"
-  },
-  {
-    "date": "6 Dec",
-    "title": "Increased Discordant Dual Target Mpox Virus PCR Results Reflect Emerging Clade 1b cases in the United States: Observations from the Clinical Laboratory.",
-    "comment": "การรายงานผล PCR ที่ไม่สอดคล้องกันอาจเป็นสัญญาณของ Mpox สายพันธุ์ Clade 1b ที่ระบาดใหม่",
-    "pmid": "43142733",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43142733/"
-  },
-  {
-    "date": "6 Dec",
-    "title": "Time to Definitive Care Predicts Mortality in Trauma Patients Requiring Blood Transfusion: A Subgroup Analysis of Interfacility Transfers to Rural Level I Trauma Centers.",
-    "comment": "ตอกย้ำว่าเวลาในการส่งตัวผู้ป่วย Trauma ที่เสียเลือดมากสัมพันธ์โดยตรงกับอัตราการเสียชีวิต",
-    "pmid": "43142240",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43142240/"
-  },
-  {
-    "date": "6 Dec",
-    "title": "Impact of deploying a dedicated emergency department MRI scanner on emergency imaging utilization: an interrupted time-series analysis.",
-    "comment": "การใช้ MRI ใน ER โดยเฉพาะช่วยลดระยะเวลาและเพิ่มประสิทธิภาพการวินิจฉัยภาวะฉุกเฉินได้ดีขึ้น",
-    "pmid": "43140006",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43140006/"
-  },
-  {
-    "date": "6 Dec",
-    "title": "Facial Tissues as an Alternative to Nasopharyngeal Swabs for Remote Diagnosis of Viral Respiratory Infections: An Open-Label, Emergency Room Study.",
-    "comment": "นวัตกรรมใหม่ในการเก็บตัวอย่างตรวจทางเดินหายใจที่สะดวกและลดภาระงานบุคลากรใน ER",
-    "pmid": "43139768",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43139768/"
-  },
-  {
-    "date": "6 Dec",
-    "title": "Triple innovations in acute critical illness management: integrating AI early warning, precision biomarkers, and telemedicine.",
-    "comment": "การใช้ AI และ Precision medicine ในการดูแลผู้ป่วยวิกฤตฉุกเฉินเป็นเทรนด์หลักที่แพทย์ต้องปรับตัว",
-    "pmid": "43140161",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43140161/"
-  },
-  {
-    "date": "6 Dec",
-    "title": "Derivation and validation of a simple rapid four-parameter bedside score to identify patients with National Early Warning Score ≥ 5 and who, therefore, may need immediate attention.",
-    "comment": "เครื่องมือคัดกรองความเสี่ยงที่ง่าย รวดเร็ว สำหรับผู้ป่วยที่ต้องการการดูแลเร่งด่วนใน ER",
-    "pmid": "43138417",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43138417/"
-  },
-  {
-    "date": "6 Dec",
-    "title": "Implementation and evaluation of an ambulatory acute urinary retention pathway for discharged emergency department patients.",
-    "comment": "แนวทางใหม่ในการจัดการผู้ป่วยปัสสาวะไม่ออกเฉียบพลัน เพื่อลดการ admit โดยไม่จำเป็น",
-    "pmid": "43139527",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43139527/"
-  },
-  {
-    "date": "6 Dec",
-    "title": "Trends in Atrial Fibrillation Emergency Care in a Large Electronic Health Record Network, 2016-2025.",
-    "comment": "ภาพรวมแนวโน้มการรักษา AF ใน ER ช่วยให้เข้าใจการปรับเปลี่ยน Standard of care ในช่วงปีล่าสุด",
-    "pmid": "43138741",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43138741/"
-  },
-  {
-    "date": "6 Dec",
-    "title": "Beyond Loop Diuretics: Modern Concepts and Emerging Strategies for Effective Decongestion in Acute Heart Failure.",
-    "comment": "อัปเดตกลยุทธ์การรักษา Acute Heart Failure นอกเหนือจากยาขับปัสสาวะเพื่อผลลัพธ์ที่ดีขึ้น",
-    "pmid": "43138070",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43138070/"
   }
 ]
