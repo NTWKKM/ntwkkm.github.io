@@ -1,5 +1,75 @@
 [
   {
+    "date": "24 Dec",
+    "title": "The LEFt rule and D-dimer to exclude deep vein thrombosis in pregnancy.",
+    "comment": "ช่วยคัดกรอง DVT ในหญิงตั้งครรภ์แม่นยำขึ้น ลดการทำอัลตราซาวด์โดยไม่จำเป็น เปลี่ยนแนวทางปฏิบัติชัดเจน",
+    "pmid": "43231675",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43231675/"
+  },
+  {
+    "date": "24 Dec",
+    "title": "Epinephrine Versus Advanced Airway Management as the First Post-Defibrillation Intervention in Shockable Out-of-Hospital Cardiac Arrest.",
+    "comment": "เปรียบเทียบยา vs ใส่ท่อช่วยหายใจในการกู้ชีพ cardiac arrest ประเด็นสำคัญเรื่องมาตรฐานการดูแลผู้ป่วยวิกฤต",
+    "pmid": "43233390",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43233390/"
+  },
+  {
+    "date": "24 Dec",
+    "title": "GLP-1 RAs vs Medications for Alcohol Use Disorder and Alcohol-Related ED Visits and Hospitalizations.",
+    "comment": "ข้อมูลสำคัญ: ยา GLP-1 อาจลดอัตราการกลับมา ER ของผู้ป่วยติดสุรา เป็นประโยชน์ต่อการบริหารจัดการผู้ป่วยเสพติด",
+    "pmid": "43231482",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43231482/"
+  },
+  {
+    "date": "24 Dec",
+    "title": "Semi-Automated, AI-Enabled Ultrasound Workflow for Central Vascular Access in Humans.",
+    "comment": "นวัตกรรม AI ช่วยใส่สายสวนหลอดเลือดดำส่วนกลาง (CV line) เพิ่มความปลอดภัยและลดเวลาใน ER",
+    "pmid": "43231776",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43231776/"
+  },
+  {
+    "date": "24 Dec",
+    "title": "Prehospital Real-Time AI for Trauma Mortality Prediction.",
+    "comment": "AI ประเมินความรุนแรงผู้ป่วยบาดเจ็บหน้างาน ช่วยลำดับความสำคัญและคัดแยกผู้ป่วย (triage) ได้มีประสิทธิภาพสูงขึ้น",
+    "pmid": "43233025",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43233025/"
+  },
+  {
+    "date": "24 Dec",
+    "title": "Impact of the RSI randomized controlled trial on clinician sedation preferences for rapid sequence intubation.",
+    "comment": "สะท้อนแนวโน้มการเปลี่ยนมาตรฐานการเลือกยากล่อมประสาทในการทำ RSI ที่แพทย์ ER ควรทราบ",
+    "pmid": "43233417",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43233417/"
+  },
+  {
+    "date": "24 Dec",
+    "title": "Association of early versus delayed surgical stabilization of rib fractures with clinical outcomes: A systematic review and meta-analysis.",
+    "comment": "ยืนยันประโยชน์ของการผ่าตัดตรึงกระดูกซี่หักเร็วขึ้น ช่วยลดภาวะแทรกซ้อนทางปอดในผู้ป่วย trauma",
+    "pmid": "43233621",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43233621/"
+  },
+  {
+    "date": "24 Dec",
+    "title": "False-Negative Results with a Rapid Detection Test Due to Plasmodium falciparum Histidine-Rich Protein 2 Deletion Mutation in Samples Recovered from Patients at the Isiolo Regional Hospital, Kenya.",
+    "comment": "สัญญาณเตือนเรื่องผลลวง (false negative) ของชุดตรวจไข้จับสั่นที่สำคัญต่อการวินิจฉัยโรคติดเชื้อใน ER",
+    "pmid": "43231307",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43231307/"
+  },
+  {
+    "date": "24 Dec",
+    "title": "Injury severity and hospitalization in older trauma patients presenting to a french emergency department: A retrospective study of triage patterns.",
+    "comment": "ข้อมูลเชิงประจักษ์ในการประเมินความรุนแรงผู้สูงอายุบาดเจ็บ เพื่อการวางแผนจำหน่ายหรือรับไว้ใน ER",
+    "pmid": "43233624",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43233624/"
+  },
+  {
+    "date": "24 Dec",
+    "title": "Patient characteristics of documented 72-hour emergency department return visits: a national descriptive analysis.",
+    "comment": "ช่วยระบุกลุ่มเสี่ยงที่อาจกลับมา ER ซ้ำภายใน 72 ชม. เพื่อเพิ่มความระมัดระวังในการวางแผนจำหน่ายผู้ป่วย",
+    "pmid": "43231387",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43231387/"
+  },
+  {
     "date": "22 Dec",
     "title": "Diagnostic Accuracy of Emergency Physician-Performed Point-of-Care Ultrasound Versus Radiography for Pediatric Forearm Fractures.",
     "comment": "ยืนยันการใช้ POCUS ใน ER ช่วยลดการฉายรังสีและลดระยะเวลารอคอยในผู้ป่วยเด็กที่มีกระดูกแขนหัก",
@@ -418,75 +488,5 @@
     "comment": "MDW เป็นตัวบ่งชี้ที่มีศักยภาพสูงในการคาดการณ์ภาวะติดเชื้อในกระแสเลือดตั้งแต่ใน ER",
     "pmid": "43164154",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43164154/"
-  },
-  {
-    "date": "11 Dec",
-    "title": "Clinical Characteristics and Outcomes of Carbon Monoxide Poisoning: A multicentre retrospective study in Oman",
-    "comment": "ข้อมูลระบาดวิทยาและการจัดการภาวะคาร์บอนมอนอกไซด์เป็นพิษ ช่วยอัปเดตแนวทางดูแลใน ER",
-    "pmid": "43163526",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43163526/"
-  },
-  {
-    "date": "11 Dec",
-    "title": "Early Antibiotic Exposure in Necrotizing Pancreatitis Is Associated With Higher Mortality and Complication Rates.",
-    "comment": "หลักฐานใหม่ชี้การให้ยาปฏิชีวนะเร็วเกินไปในตับอ่อนอักเสบรุนแรงอาจเพิ่มอัตราตาย ควรระวัง",
-    "pmid": "43163999",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43163999/"
-  },
-  {
-    "date": "11 Dec",
-    "title": "Ovarian Torsion: A Clinical Review of Diagnosis and Management.",
-    "comment": "สรุปการวินิจฉัยและจัดการภาวะบิดขั้วของรังไข่ที่กระชับและนำไปใช้ได้ทันที",
-    "pmid": "43165818",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43165818/"
-  },
-  {
-    "date": "11 Dec",
-    "title": "Pyogenic Liver Abscess: An Update on Epidemiology, Diagnosis, and Treatment.",
-    "comment": "อัปเดตการจัดการฝีในตับแบบเฉียบพลัน เน้นความแม่นยำในการเลือก antibiotic และการระบายหนอง",
-    "pmid": "43164821",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43164821/"
-  },
-  {
-    "date": "6 Dec",
-    "title": "Catecholamine-Sparing Effect and Survival Benefit of Anisodamine Hydrobromide in Septic Shock Patients.",
-    "comment": "ลดการใช้ Catecholamine และเพิ่มโอกาสรอดชีวิตใน Septic shock เป็นทางเลือกเสริมการรักษาที่น่าสนใจ",
-    "pmid": "43143611",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43143611/"
-  },
-  {
-    "date": "6 Dec",
-    "title": "Sodium-Glucose Cotransporter-2 Inhibitor-Associated Ketoacidosis in the Real World: Not a Rare Complication.",
-    "comment": "เตือนภัยภาวะ Ketoacidosis ในผู้ป่วยที่ใช้ยา SGLT2i แม้น้ำตาลไม่สูงมาก แพทย์ ER ต้องระวัง",
-    "pmid": "43144225",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43144225/"
-  },
-  {
-    "date": "6 Dec",
-    "title": "Rapidly Progressive Massive Subcutaneous Emphysema After Blunt Chest Trauma: Limitations of E-FAST and Emergency Blowhole Decompression.",
-    "comment": "ย้ำข้อจำกัด E-FAST ในภาวะ Subcutaneous emphysema รุนแรง และเทคนิคการจัดการภาวะฉุกเฉิน",
-    "pmid": "43143608",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43143608/"
-  },
-  {
-    "date": "6 Dec",
-    "title": "MRI reporting turnaround time in acute ischaemic stroke and its impact on thrombolysis decision-making and functional outcome: A retrospective cohort study from Qatar.",
-    "comment": "ชี้ให้เห็นว่าระยะเวลาการอ่าน MRI มีผลโดยตรงต่อการตัดสินใจให้ยาละลายลิ่มเลือดใน Stroke",
-    "pmid": "43143605",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43143605/"
-  },
-  {
-    "date": "6 Dec",
-    "title": "Surgical pulmonary embolectomy in high-risk pulmonary embolism: reconsidering its role in individualized reperfusion.",
-    "comment": "การพิจารณาบทบาทการผ่าตัด embolectomy ในรายที่เป็น High-risk PE เพื่อเป็นทางเลือกเพิ่มจากการใช้ยา",
-    "pmid": "43142148",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43142148/"
-  },
-  {
-    "date": "6 Dec",
-    "title": "Parsimonious and interpretable machine learning model for early prediction of acute kidney injury in acute respiratory distress syndrome: a multicenter development and validation study.",
-    "comment": "แบบจำลอง AI ช่วยทำนาย AKI ในผู้ป่วย ARDS ได้แม่นยำและช่วยปรับแผนการรักษาให้เหมาะสม",
-    "pmid": "43142128",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43142128/"
   }
 ]
