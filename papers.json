@@ -1,5 +1,75 @@
 [
   {
+    "date": "25 Dec",
+    "title": "Mechanical Versus Manual Chest Compression for Adult Cardiac Arrest: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+    "comment": "Meta-analysis ยืนยันว่าเครื่องปั๊มหัวใจไม่เหนือกว่า manual compression ในแง่ survival เพิ่มความชัดเจนในการตัดสินใจหน้างาน",
+    "pmid": "43238403",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43238403/"
+  },
+  {
+    "date": "25 Dec",
+    "title": "Varespladib for Copperhead Envenomation: A Subgroup Analysis of a Randomized Controlled Trial.",
+    "comment": "ข้อมูลสำคัญเกี่ยวกับการใช้ยาต้านพิษชนิดใหม่ในผู้ป่วยที่ถูกงูพิษกัด ช่วยไกด์การรักษาทางเลือกใหม่",
+    "pmid": "43238908",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43238908/"
+  },
+  {
+    "date": "25 Dec",
+    "title": "Intramuscular Site of Injection on Therapeutic Effectiveness of Sedation: IM-SITES-A Retrospective Cohort Study.",
+    "comment": "เปลี่ยนการปฏิบัติการฉีดยา sedation ใน ER โดยชี้เป้าตำแหน่งที่ให้ผลลัพธ์การออกฤทธิ์เร็วและแม่นยำกว่า",
+    "pmid": "43238905",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43238905/"
+  },
+  {
+    "date": "25 Dec",
+    "title": "Stridor in Children: Assessment, Initial Management, and Referral in Emergency and Outpatient Care.",
+    "comment": "สรุปแนวทางการประเมินและส่งต่อเด็กที่มีภาวะ Stridor ที่ชัดเจน ใช้เป็นแนวทางตัดสินใจที่ปลอดภัยใน ER",
+    "pmid": "43239196",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43239196/"
+  },
+  {
+    "date": "25 Dec",
+    "title": "Subtle Dysphagia as a Bedside Red Flag in Acute Vestibular Syndrome: Insights into Bedside Swallowing Assessment.",
+    "comment": "เน้นย้ำความสำคัญของการตรวจกลืนเพื่อคัดกรอง Stroke ในผู้ป่วย Vestibular Syndrome ช่วยลดการวินิจฉัยพลาด",
+    "pmid": "43238097",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43238097/"
+  },
+  {
+    "date": "25 Dec",
+    "title": "Implementation of an Acute Behavioral Health Crisis Stabilization Program in a Pediatric Emergency Department.",
+    "comment": "โมเดลการจัดการผู้ป่วยจิตเวชเด็กใน ER แบบใหม่ เพิ่มประสิทธิภาพในการดูแลและลดภาระแผนกฉุกเฉิน",
+    "pmid": "43239673",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43239673/"
+  },
+  {
+    "date": "25 Dec",
+    "title": "Simulation-supported Failure Mode and Effects Analysis to Evaluate Cardiac Arrest Preparedness in Ambulatory Settings.",
+    "comment": "แนวทางใหม่ในการตรวจสอบจุดบกพร่องของทีมช่วยชีวิตก่อนเกิดเหตุจริง ช่วยลด Human Error ใน ER",
+    "pmid": "43239487",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43239487/"
+  },
+  {
+    "date": "25 Dec",
+    "title": "Bedside PEEP Selection by Electrical Impedance Tomography in Mechanically Ventilated Infants and Toddlers Study.",
+    "comment": "การใช้ EIT ในการปรับ PEEP ช่วยให้การระบายอากาศในเด็กปลอดภัยและจำเพาะเจาะจงมากขึ้น",
+    "pmid": "43239832",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43239832/"
+  },
+  {
+    "date": "25 Dec",
+    "title": "Clinical Spectrum and Management of Hypertensive Crisis in the Emergency Department: Evaluation of Routine Clinical Practice and Guideline Adherence.",
+    "comment": "เผยช่องว่างระหว่างเวชปฏิบัติกับ Guideline ในการจัดการ Hypertensive Crisis ช่วยให้ปรับปรุงคุณภาพการดูแล",
+    "pmid": "43238869",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43238869/"
+  },
+  {
+    "date": "25 Dec",
+    "title": "Interventions During Chest Compression Pauses and Interruption Duration in Cardiac Arrest: A Video Review Study.",
+    "comment": "วิเคราะห์ความปลอดภัยและประสิทธิภาพระหว่างการทำ CPR เน้นลดเวลาหยุดปั๊มเพื่อเพิ่มโอกาสรอดชีวิต",
+    "pmid": "43238910",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43238910/"
+  },
+  {
     "date": "24 Dec",
     "title": "The LEFt rule and D-dimer to exclude deep vein thrombosis in pregnancy.",
     "comment": "ช่วยคัดกรอง DVT ในหญิงตั้งครรภ์แม่นยำขึ้น ลดการทำอัลตราซาวด์โดยไม่จำเป็น เปลี่ยนแนวทางปฏิบัติชัดเจน",
@@ -418,75 +488,5 @@
     "comment": "การใช้ PNI ช่วยพยากรณ์อัตราเสียชีวิตในผู้ป่วย PE ได้แม่นยำขึ้นเมื่อใช้ร่วมกับ score เดิม",
     "pmid": "43175261",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43175261/"
-  },
-  {
-    "date": "13 Dec",
-    "title": "Rhabdomyolysis in the Emergency Department: Diagnostic Labeling, Presentation Context, and Renal Associations in a Retrospective Cohort Study.",
-    "comment": "วิเคราะห์ปัจจัยเสี่ยงและแนวทางการวินิจฉัยภาวะกล้ามเนื้อสลายใน ER เพื่อป้องกันภาวะไตวายเฉียบพลัน",
-    "pmid": "43175556",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43175556/"
-  },
-  {
-    "date": "13 Dec",
-    "title": "Final Documented Airway Use and Device Transitions in Adult Out-of-Hospital Cardiac Arrest: A Retrospective Descriptive Emergency Medical Services Study.",
-    "comment": "ภาพรวมความสำเร็จและโอกาสพลาดในการจัดการทางเดินหายใจนอกโรงพยาบาลในผู้ป่วยหัวใจหยุดเต้น",
-    "pmid": "43175551",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43175551/"
-  },
-  {
-    "date": "13 Dec",
-    "title": "Determining a Practical Right Posterior Oblique-Equivalent Chest Radiographic Projection for Central Venous Catheter Tip Confirmation and Detection of Malposition into the Right Internal Thoracic Vein: A CT-Based Anatomical Study.",
-    "comment": "เทคนิคการวางท่า X-ray เพื่อยืนยันตำแหน่ง CVC ที่แม่นยำขึ้น ป้องกันการวางสายผิดเส้น",
-    "pmid": "43175122",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43175122/"
-  },
-  {
-    "date": "13 Dec",
-    "title": "Clinically Significant Unplanned Revisits Within 72 Hours After Emergency Department Discharge: A Retrospective Cohort Study.",
-    "comment": "ระบุปัจจัยทำนายการกลับมา ER ซ้ำภายใน 72 ชม. ช่วยลดความเสี่ยงจากการปล่อยผู้ป่วยกลับบ้านเร็วเกินไป",
-    "pmid": "43175091",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43175091/"
-  },
-  {
-    "date": "11 Dec",
-    "title": "Vision-enabled ChatGPT for emergency thoracic trauma triage: Diagnostic accuracy compared to thoracic surgery consensus using representative computed tomography slices.",
-    "comment": "AI ช่วยคัดกรองบาดเจ็บทรวงอกผ่าน CT มีความแม่นยำสูง ช่วยลดภาระและเวลาใน ER",
-    "pmid": "43164294",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43164294/"
-  },
-  {
-    "date": "11 Dec",
-    "title": "Heat Stroke Management in the Emergency Department: A Protocolized Approach to Rapid Cooling.",
-    "comment": "สรุปโปรโตคอลการทำ Rapid Cooling ในผู้ป่วย Heat Stroke เพื่อประสิทธิภาพสูงสุดในการดูแล",
-    "pmid": "43164119",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43164119/"
-  },
-  {
-    "date": "11 Dec",
-    "title": "Construction and application of an RFID-based smart blood management system in the emergency department: a single-center quasi-experimental before-and-after study with historical controls.",
-    "comment": "ใช้ RFID ติดตามเลือดใน ER ช่วยลดความผิดพลาดและเพิ่มความรวดเร็วในการให้เลือดฉุกเฉิน",
-    "pmid": "43163739",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43163739/"
-  },
-  {
-    "date": "11 Dec",
-    "title": "Feasibility and operational performance of out-of-hospital ECPR delivered by a two-physician team: an 18-month observational cohort study.",
-    "comment": "พิสูจน์ความเป็นไปได้ของการทำ ECPR นอกโรงพยาบาลโดยทีมแพทย์ 2 คน เพื่อผลลัพธ์ที่ดีขึ้น",
-    "pmid": "43163856",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43163856/"
-  },
-  {
-    "date": "11 Dec",
-    "title": "Promising, but Is the Evidence Yet Sufficient for Clinical Adoption? Appraising an Artificial Intelligence-Electrocardiogram Model for Occlusion Myocardial Infarction in Swedish Emergency Departments.",
-    "comment": "เตือนสติการใช้ AI-ECG วินิจฉัย OMI ต้องรอบคอบ ข้อมูลยังไม่เพียงพอสำหรับการปรับเปลี่ยนมาตรฐานการรักษา",
-    "pmid": "43163482",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43163482/"
-  },
-  {
-    "date": "11 Dec",
-    "title": "[Prognostic power of Monocyte Distribution Width (MDW) for Predicting Bacteremia in patients seen in Emergency Departments due to infections].",
-    "comment": "MDW เป็นตัวบ่งชี้ที่มีศักยภาพสูงในการคาดการณ์ภาวะติดเชื้อในกระแสเลือดตั้งแต่ใน ER",
-    "pmid": "43164154",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43164154/"
   }
 ]
