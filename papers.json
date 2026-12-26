@@ -1,24 +1,73 @@
 [
   {
-    "date": "25 Dec",
+    "date": "26 Dec",
     "title": "Conservative management vs. exercise testing in patients with acute CHEST pain and non-elevated troponin: a randomized clinical trial.",
-    "comment": "ท้าทายแนวทางการทำ Stress test ในผู้ป่วย Chest pain ที่ Troponin ลบ ช่วยลดระยะเวลาและค่าใช้จ่ายใน ER",
+    "comment": "ท้าทายแนวทางการตรวจ exercise test ในกลุ่ม chest pain ที่ troponin ลบ เพิ่มความเร็วและลดภาระใน ER",
     "pmid": "43240649",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43240649/"
   },
   {
-    "date": "25 Dec",
+    "date": "26 Dec",
     "title": "Differences in second-attempt intubation success with laryngoscope and intubator changes in the emergency department: A multicenter cohort study.",
-    "comment": "ข้อมูลสำคัญในการเลือกอุปกรณ์และเปลี่ยนผู้ใส่ท่อช่วยหายใจเมื่อล้มเหลวครั้งแรก เพื่อเพิ่มโอกาสสำเร็จในวิกฤต",
+    "comment": "ให้ข้อมูลสำคัญเกี่ยวกับการเปลี่ยนอุปกรณ์/ผู้ใส่ท่อช่วยหายใจเมื่อครั้งแรกล้มเหลว เพื่อเพิ่มความสำเร็จในการกู้ชีพ",
     "pmid": "43240289",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43240289/"
   },
   {
-    "date": "25 Dec",
+    "date": "26 Dec",
+    "title": "Chest computed tomography in clinically stable pediatric blunt trauma: Limited impact on acute management at Level III and IV trauma centers.",
+    "comment": "ลดการใช้ CT ที่ไม่จำเป็นในเด็กที่ stable ช่วยลดรังสีสะสมและประหยัดทรัพยากรใน ER",
+    "pmid": "43240288",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43240288/"
+  },
+  {
+    "date": "26 Dec",
+    "title": "Adjunctive Clindamycin With Ceftriaxone in Older Adults With Community-Acquired Pneumonia and Sepsis: A Nationwide Cohort Study.",
+    "comment": "ข้อมูลการใช้ยาปฏิชีวนะร่วมกันในผู้สูงอายุติดเชื้อรุนแรง ช่วยไกด์การเลือกใช้ยา empirical therapy",
+    "pmid": "43240825",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43240825/"
+  },
+  {
+    "date": "26 Dec",
+    "title": "Systemic thrombolysis for high-risk pulmonary embolism after recent surgery: a life-saving strategy in a resource-limited setting.",
+    "comment": "ทางเลือกวิกฤตสำหรับ PE ในคนไข้หลังผ่าตัด ซึ่งปกติเป็นข้อห้ามสำคัญ ช่วยเปลี่ยนการตัดสินใจในภาวะวิกฤต",
+    "pmid": "43240961",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43240961/"
+  },
+  {
+    "date": "26 Dec",
+    "title": "Cerebral arterial air embolism after electromagnetic navigational bronchoscopy with large vessel occlusion treated by mechanical thrombectomy.",
+    "comment": "เตือนภัยภาวะแทรกซ้อนรุนแรงจากการทำหัตถการและแนวทางการรักษาด้วย thrombectomy ใน ER",
+    "pmid": "43240950",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43240950/"
+  },
+  {
+    "date": "26 Dec",
     "title": "The First Vital Signs Are Not the Last Word: Early Development of Hypotension in Abdominal Gunshot Wounds Patients Undergoing Emergency Laparotomy.",
-    "comment": "เน้นความสำคัญของการเฝ้าระวัง Hypotension แม้ V/S แรกรับปกติในผู้ป่วยถูกยิงหน้าท้อง เพื่อการผ่าตัดที่ทันท่วงที",
+    "comment": "ย้ำความสำคัญของการประเมินสัญญาณชีพซ้ำในแผลถูกยิงช่องท้อง เพื่อป้องกันการพลาดภาวะช็อกที่เพิ่งเกิดขึ้น",
     "pmid": "43240552",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43240552/"
+  },
+  {
+    "date": "26 Dec",
+    "title": "Gas-related artifacts in abdominal ultrasound: physical principles and acute abdominal emergencies.",
+    "comment": "เทคนิคการอ่าน Ultrasound ในช่องท้องที่ช่วยลดจุดบอดจากแก๊ส เพิ่มความแม่นยำในการวินิจฉัยภาวะฉุกเฉิน",
+    "pmid": "43241464",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43241464/"
+  },
+  {
+    "date": "26 Dec",
+    "title": "Implementation of an Acute Behavioral Health Crisis Stabilization Program in a Pediatric Emergency Department.",
+    "comment": "รูปแบบการจัดการคนไข้จิตเวชเด็กใน ER ที่ช่วยลดระยะเวลารอคอยและเพิ่มประสิทธิภาพการดูแล",
+    "pmid": "43239673",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43239673/"
+  },
+  {
+    "date": "26 Dec",
+    "title": "Safe Discharge From the Emergency Department.",
+    "comment": "Review มาตรฐานความปลอดภัยก่อนจำหน่ายคนไข้ เพื่อลดอัตราการกลับมาซ้ำ (readmission) ที่ป้องกันได้",
+    "pmid": "43241039",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43241039/"
   },
   {
     "date": "25 Dec",
@@ -33,34 +82,6 @@
     "comment": "ปรับเปลี่ยนเทคนิคการบริหารยาฉีดเข้ากล้ามเนื้อเพื่อการระงับประสาทในผู้ป่วยจิตเวช/ก้าวร้าว ให้ได้ผลรวดเร็วและแม่นยำขึ้น",
     "pmid": "43238905",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43238905/"
-  },
-  {
-    "date": "25 Dec",
-    "title": "Chest computed tomography in clinically stable pediatric blunt trauma: Limited impact on acute management at Level III and IV trauma centers.",
-    "comment": "ลดการใช้ CT สิ้นเปลืองในผู้ป่วยเด็กที่ Stable ป้องกัน Radiation โดยไม่จำเป็นใน ER ระดับรอง",
-    "pmid": "43240288",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43240288/"
-  },
-  {
-    "date": "25 Dec",
-    "title": "Adjunctive Clindamycin With Ceftriaxone in Older Adults With Community-Acquired Pneumonia and Sepsis: A Nationwide Cohort Study.",
-    "comment": "Evidence ใหม่ในการพิจารณาเพิ่มยา Clindamycin ในผู้ป่วย Sepsis สูงอายุที่สงสัย CAP",
-    "pmid": "43240825",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43240825/"
-  },
-  {
-    "date": "25 Dec",
-    "title": "Systemic thrombolysis for high-risk pulmonary embolism after recent surgery: a life-saving strategy in a resource-limited setting.",
-    "comment": "แสดงทางเลือกช่วยชีวิตในผู้ป่วย PE ความเสี่ยงสูงหลังผ่าตัด ในสถานการณ์ที่ข้อจำกัดด้านเครื่องมือสูง",
-    "pmid": "43240961",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43240961/"
-  },
-  {
-    "date": "25 Dec",
-    "title": "Implementation of an Acute Behavioral Health Crisis Stabilization Program in a Pediatric Emergency Department.",
-    "comment": "โมเดลการจัดการผู้ป่วยเด็กที่มีภาวะวิกฤตทางสุขภาพจิตใน ER ที่ช่วยลดภาระการรับผู้ป่วยใน (Inpatient)",
-    "pmid": "43239673",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43239673/"
   },
   {
     "date": "25 Dec",
@@ -467,26 +488,5 @@
     "comment": "ข้อมูลสำคัญในการดูแลภาวะช็อกและประเมินความดันโลหิตในผู้ป่วยวิกฤตที่ต้องผ่าตัดฉุกเฉิน",
     "pmid": "43180947",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43180947/"
-  },
-  {
-    "date": "14 Dec",
-    "title": "Pharyngeal Pulse Oximetry Using the Oropharyngeal Airway: A Technique for Oxygen Saturation Monitoring in Low-Perfusion States.",
-    "comment": "เครื่องมือช่วยเฝ้าระวัง O2 sat ในผู้ป่วยที่วัดผ่านนิ้วมือไม่ได้ (Low-perfusion) เพิ่มความแม่นยำในการดูแลทางเดินหายใจ",
-    "pmid": "43179796",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43179796/"
-  },
-  {
-    "date": "14 Dec",
-    "title": "Association of Admission Serum Chemerin and NIHSS With 30-Day All-Cause Mortality in Acute Ischemic Stroke: An Exploratory Emergency Department Pilot Study.",
-    "comment": "Chemerin เป็นตัวบ่งชี้ใหม่ช่วยพยากรณ์โรคผู้ป่วย Stroke ร่วมกับ NIHSS ในเวชปฏิบัติฉุกเฉิน",
-    "pmid": "43178697",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43178697/"
-  },
-  {
-    "date": "14 Dec",
-    "title": "Markedly elevated blood pressure in the emergency department: resource utilization and clinical outcomes.",
-    "comment": "วิเคราะห์ผลลัพธ์ผู้ป่วยความดันสูงมากใน ER ช่วยลดการส่งตรวจและรักษาเกินความจำเป็น (Over-utilization)",
-    "pmid": "43180397",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43180397/"
   }
 ]
