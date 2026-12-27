@@ -1,6 +1,76 @@
 [
   {
     "date": "27 Dec",
+    "title": "Uncovering a solvent-induced analytical artifact in LC-MS/MS: Methanol-mediated transesterification of acyl-glucuronides using etomidate as a model.",
+    "comment": "พบ artifact ในการตรวจ lab ที่อาจทำให้แปลผลยาผิดพลาด ส่งผลต่อความถูกต้องในการวินิจฉัยพิษวิทยา",
+    "pmid": "43243348",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43243348/"
+  },
+  {
+    "date": "27 Dec",
+    "title": "Evaluating the efficacy, safety and long-term functional outcomes of percutaneous mechanical aspiration thrombectomy for treatment of intermediate-high risk pulmonary embolism using the AlphaVac Multipurpose Mechanical Aspiration (MMA) F1885 System (RECOVER-AV): study protocol for a prospective, multicentre, multinational, single-arm trial.",
+    "comment": "ข้อมูลใหม่เกี่ยวกับเทคนิค Mechanical thrombectomy ใน PE ความเสี่ยงสูง ซึ่งเป็นทางเลือกใหม่ใน ER",
+    "pmid": "43243291",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43243291/"
+  },
+  {
+    "date": "27 Dec",
+    "title": "PALETTE - adaptive platform trial for personalisation of sepsis treatment in children and adults: study protocol for a multinational, treatable traits-guided, adaptive, exploratory, Bayesian basket trial.",
+    "comment": "การรักษา Sepsis แบบจำเพาะเจาะจง (Personalized) ตามลักษณะเฉพาะของผู้ป่วย แทนการรักษาแบบเหมาเข่ง",
+    "pmid": "43243280",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43243280/"
+  },
+  {
+    "date": "27 Dec",
+    "title": "AI-assisted fracture detection by radiology residents in emergency radiography: a prospective before-after study.",
+    "comment": "ยืนยันประสิทธิภาพ AI ในการช่วย residents คัดกรองกระดูกหัก ลดความผิดพลาดในการอ่านฟิล์มใน ER",
+    "pmid": "43243054",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43243054/"
+  },
+  {
+    "date": "27 Dec",
+    "title": "Association of craniotomy with outcomes in patients with acute epidural hematoma: A nationwide trauma registry study in Japan.",
+    "comment": "ข้อมูลขนาดใหญ่ที่ช่วยสนับสนุนการตัดสินใจผ่าตัด EDH เพื่อผลลัพธ์ที่ดีที่สุดของผู้ป่วย trauma",
+    "pmid": "43243065",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43243065/"
+  },
+  {
+    "date": "27 Dec",
+    "title": "Point-of-care ultrasound-guided transcervical drainage of a parapharyngeal abscess causing impending airway obstruction in the emergency department.",
+    "comment": "เทคนิค POCUS ช่วยทำหัตถการระบายหนีฝีในคอที่เสี่ยงต่อการอุดกั้นทางเดินหายใจอย่างปลอดภัย",
+    "pmid": "43241936",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43241936/"
+  },
+  {
+    "date": "27 Dec",
+    "title": "Cerebral arterial air embolism after electromagnetic navigational bronchoscopy with large vessel occlusion treated by mechanical thrombectomy.",
+    "comment": "เคสภาวะแทรกซ้อนรุนแรงที่แพทย์ ER ต้องระวังและรู้วิธีจัดการเมื่อพบ air embolism หลังหัตถการ",
+    "pmid": "43240950",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43240950/"
+  },
+  {
+    "date": "27 Dec",
+    "title": "Adjunctive Clindamycin With Ceftriaxone in Older Adults With Community-Acquired Pneumonia and Sepsis: A Nationwide Cohort Study.",
+    "comment": "การใช้ยา Clindamycin ร่วมในผู้สูงอายุที่มี sepsis จากปอดอักเสบอาจช่วยลดอัตราตายได้",
+    "pmid": "43240825",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43240825/"
+  },
+  {
+    "date": "27 Dec",
+    "title": "Systemic thrombolysis for high-risk pulmonary embolism after recent surgery: a life-saving strategy in a resource-limited setting.",
+    "comment": "กลยุทธ์การให้ยาละลายลิ่มเลือดในผู้ป่วย high-risk PE ที่เพิ่งผ่าตัดมา ซึ่งปกติเป็นข้อห้ามหลัก",
+    "pmid": "43240961",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43240961/"
+  },
+  {
+    "date": "27 Dec",
+    "title": "Emergency laparoscopic splenectomy for blunt splenic injury with accessory splenule preservation.",
+    "comment": "ทางเลือกในการผ่าตัดม้ามแตกแบบรุกรานน้อย (MIS) ช่วยรักษาฟังก์ชันม้ามในผู้ป่วยบาดเจ็บ",
+    "pmid": "43240956",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43240956/"
+  },
+  {
+    "date": "27 Dec",
     "title": "Conservative management vs. exercise testing in patients with acute CHEST pain and non-elevated troponin: a randomized clinical trial.",
     "comment": "เปรียบเทียบการรักษาแบบอนุรักษ์นิยมกับ exercise testing ในผู้ป่วย Chest pain ที่ Troponin ลบ ช่วยลดการตรวจเกินความจำเป็น",
     "pmid": "43240649",
@@ -19,13 +89,6 @@
     "comment": "ยืนยันว่า CT Chest ในเด็กที่อาการคงที่จาก Trauma มีผลต่อการรักษาต่ำ ช่วยลดการได้รับรังสีโดยไม่จำเป็น",
     "pmid": "43240288",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43240288/"
-  },
-  {
-    "date": "27 Dec",
-    "title": "Point-of-care ultrasound-guided transcervical drainage of a parapharyngeal abscess causing impending airway obstruction in the emergency department.",
-    "comment": "นำเสนอเทคนิค POCUS-guided drainage สำหรับฝีที่คอที่มีภาวะทางเดินหายใจอุดกั้น เหมาะสำหรับการทำหัตถการฉุกเฉิน",
-    "pmid": "43241936",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43241936/"
   },
   {
     "date": "27 Dec",
@@ -106,31 +169,10 @@
   },
   {
     "date": "26 Dec",
-    "title": "Adjunctive Clindamycin With Ceftriaxone in Older Adults With Community-Acquired Pneumonia and Sepsis: A Nationwide Cohort Study.",
-    "comment": "ข้อมูลการใช้ Clindamycin ร่วมกับ Ceftriaxone ในผู้สูงอายุที่เป็นปอดอักเสบและ Sepsis ช่วยไกด์การเลือกยาฆ่าเชื้อ",
-    "pmid": "43240825",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43240825/"
-  },
-  {
-    "date": "26 Dec",
     "title": "Non-invasive ventilation in post-tuberculosis lung disease with acute hypercapnic respiratory failure: Outcomes and predictors - A prospective observational study.",
     "comment": "แนวทางการใช้ NIV ในผู้ป่วยปอดอักเสบจากวัณโรคเก่าที่มีภาวะหายใจล้มเหลวเฉียบพลัน",
     "pmid": "43239948",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43239948/"
-  },
-  {
-    "date": "26 Dec",
-    "title": "Systemic thrombolysis for high-risk pulmonary embolism after recent surgery: a life-saving strategy in a resource-limited setting.",
-    "comment": "ทางเลือกวิกฤตสำหรับ PE ในคนไข้หลังผ่าตัด ซึ่งปกติเป็นข้อห้ามสำคัญ ช่วยเปลี่ยนการตัดสินใจในภาวะวิกฤต",
-    "pmid": "43240961",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43240961/"
-  },
-  {
-    "date": "26 Dec",
-    "title": "Cerebral arterial air embolism after electromagnetic navigational bronchoscopy with large vessel occlusion treated by mechanical thrombectomy.",
-    "comment": "เตือนภัยภาวะแทรกซ้อนรุนแรงจากการทำหัตถการและแนวทางการรักษาด้วย thrombectomy ใน ER",
-    "pmid": "43240950",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43240950/"
   },
   {
     "date": "26 Dec",
@@ -446,47 +488,5 @@
     "comment": "สร้างมาตรฐานความรู้และทักษะ AI สำหรับแพทย์เวชศาสตร์ฉุกเฉินเพื่อการประยุกต์ใช้ในอนาคต",
     "pmid": "43189423",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43189423/"
-  },
-  {
-    "date": "16 Dec",
-    "title": "Early Noninvasive Positive Pressure Ventilation in Critical Pediatric Asthma: Single-Center Retrospective Study, 2018-2020.",
-    "comment": "ผลลัพธ์สนับสนุนการเริ่ม NIV เร็วในผู้ป่วยหอบหืดรุนแรงในเด็ก ลดโอกาสการใส่ท่อช่วยหายใจ",
-    "pmid": "43191226",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43191226/"
-  },
-  {
-    "date": "16 Dec",
-    "title": "Suicide Risk Prediction Beyond Current Suicidal Symptoms: A Machine Learning Study of Emergency Department Mental Health Visits.",
-    "comment": "ใช้ AI ช่วยประเมินความเสี่ยงฆ่าตัวตายในผู้ป่วยจิตเวชที่ ER ได้แม่นยำขึ้นมากกว่าแค่ประเมินอาการปัจจุบัน",
-    "pmid": "43190727",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43190727/"
-  },
-  {
-    "date": "16 Dec",
-    "title": "Comparative Performance of Hs-cTnT and Hs-cTnI in the ESC 0/1-Hour Algorithm in Rural Northern Japan: A Multicenter Prospective Study.",
-    "comment": "ยืนยันประสิทธิภาพของ Algorithm 0/1 ชม. ในการคัดกรอง MI ในพื้นที่ห่างไกล ช่วยลดระยะเวลาสังเกตอาการ",
-    "pmid": "43189564",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43189564/"
-  },
-  {
-    "date": "16 Dec",
-    "title": "Safety and quality of five generative AI chatbots answering lay wound-care questions relevant to primary-level surgical nursing: A comparative benchmark study.",
-    "comment": "ข้อควรระวังในการใช้ AI แชทบอทตอบคำถามการดูแลแผลเบื้องต้น ยังมีความเสี่ยงเรื่องความถูกต้องและความปลอดภัย",
-    "pmid": "43191067",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43191067/"
-  },
-  {
-    "date": "14 Dec",
-    "title": "Discordance Between Point-of-Care and Laboratory-Based Assays for Hepatitis C Virus and HIV Screening in an Emergency Department: A Real-World Study.",
-    "comment": "พบความคลาดเคลื่อนสูงระหว่างชุดตรวจเร็วและห้องปฏิบัติการ กระทบต่อความน่าเชื่อถือในการทำ Screening ใน ER",
-    "pmid": "43181399",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43181399/"
-  },
-  {
-    "date": "14 Dec",
-    "title": "Elevated Shock Index Pediatric-Adjusted and Blood Product Transfusion for Pediatric Trauma Patients: A Retrospective Multicenter Study.",
-    "comment": "สนับสนุนการใช้ Shock Index ที่ปรับตามอายุในเด็ก ช่วยคัดกรองผู้ป่วยที่ต้องการการให้เลือดเร่งด่วนในภาวะบาดเจ็บ",
-    "pmid": "43181225",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43181225/"
   }
 ]
