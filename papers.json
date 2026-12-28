@@ -1,31 +1,73 @@
 [
   {
-    "date": "27 Dec",
-    "title": "Uncovering a solvent-induced analytical artifact in LC-MS/MS: Methanol-mediated transesterification of acyl-glucuronides using etomidate as a model.",
-    "comment": "พบ artifact ในการตรวจ lab ที่อาจทำให้แปลผลยาผิดพลาด ส่งผลต่อความถูกต้องในการวินิจฉัยพิษวิทยา",
-    "pmid": "43243348",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43243348/"
+    "date": "28 Dec",
+    "title": "Point-of-care high-sensitivity troponin testing in the emergency department in chest pain patients to assess myocardial infarction for timely discharge (CERMIT): protocol paper for a randomised effectiveness trial.",
+    "comment": "ศึกษาการใช้ POC hs-troponin เพื่อตัดสินใจจำหน่ายผู้ป่วย chest pain ช่วยลดระยะเวลาค้างใน ER ได้อย่างมีนัยสำคัญ",
+    "pmid": "43243293",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43243293/"
   },
   {
-    "date": "27 Dec",
+    "date": "28 Dec",
     "title": "Evaluating the efficacy, safety and long-term functional outcomes of percutaneous mechanical aspiration thrombectomy for treatment of intermediate-high risk pulmonary embolism using the AlphaVac Multipurpose Mechanical Aspiration (MMA) F1885 System (RECOVER-AV): study protocol for a prospective, multicentre, multinational, single-arm trial.",
-    "comment": "ข้อมูลใหม่เกี่ยวกับเทคนิค Mechanical thrombectomy ใน PE ความเสี่ยงสูง ซึ่งเป็นทางเลือกใหม่ใน ER",
+    "comment": "การใช้เครื่องมือ aspiration thrombectomy ใน PE ความเสี่ยงสูง-กลาง เป็นทางเลือกใหม่ที่น่าจับตามองใน ER",
     "pmid": "43243291",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43243291/"
   },
   {
-    "date": "27 Dec",
+    "date": "28 Dec",
     "title": "PALETTE - adaptive platform trial for personalisation of sepsis treatment in children and adults: study protocol for a multinational, treatable traits-guided, adaptive, exploratory, Bayesian basket trial.",
-    "comment": "การรักษา Sepsis แบบจำเพาะเจาะจง (Personalized) ตามลักษณะเฉพาะของผู้ป่วย แทนการรักษาแบบเหมาเข่ง",
+    "comment": "แนวทางใหม่ในการรักษา Sepsis แบบ Precision Medicine โดยเน้นที่ 'treatable traits' แทนแนวทางเดิมที่เป็นสูตรสำเร็จ",
     "pmid": "43243280",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43243280/"
   },
   {
-    "date": "27 Dec",
+    "date": "28 Dec",
+    "title": "Uncovering a solvent-induced analytical artifact in LC-MS/MS: Methanol-mediated transesterification of acyl-glucuronides using etomidate as a model.",
+    "comment": "การเตือนเรื่องผลบวกลวงหรือการแปลผลทาง Lab คลาดเคลื่อนจากสารทำละลาย เป็นประโยชน์ต่อการตีความผลเลือดในห้องฉุกเฉิน",
+    "pmid": "43243348",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43243348/"
+  },
+  {
+    "date": "28 Dec",
     "title": "AI-assisted fracture detection by radiology residents in emergency radiography: a prospective before-after study.",
-    "comment": "ยืนยันประสิทธิภาพ AI ในการช่วย residents คัดกรองกระดูกหัก ลดความผิดพลาดในการอ่านฟิล์มใน ER",
+    "comment": "ยืนยันประสิทธิภาพของ AI ในการช่วยลดความผิดพลาดของการอ่านฟิล์ม X-ray กระดูกหักโดยแพทย์ประจำบ้าน ER",
     "pmid": "43243054",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43243054/"
+  },
+  {
+    "date": "28 Dec",
+    "title": "A Pilot Trial of A Decision Aid to Facilitate Shared Decision-Making for CT Scan in Suspected Renal Colic.",
+    "comment": "เครื่องมือช่วยตัดสินใจส่งตรวจ CT ใน Renal Colic ช่วยลดการส่งตรวจเกินความจำเป็น (over-investigation) ได้จริง",
+    "pmid": "43242112",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43242112/"
+  },
+  {
+    "date": "28 Dec",
+    "title": "When no one is watching, could AI recognise cardiac arrest?",
+    "comment": "ศักยภาพของ AI ในการตรวจจับ cardiac arrest ผ่านกล้องวงจรปิดหรือ monitor อาจช่วยลดเวลา 'time to intervention' ได้มาก",
+    "pmid": "43241788",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43241788/"
+  },
+  {
+    "date": "28 Dec",
+    "title": "Point-of-care ultrasound-guided transcervical drainage of a parapharyngeal abscess causing impending airway obstruction in the emergency department.",
+    "comment": "เทคนิค POCUS-guided drainage ช่วยรักษาภาวะทางเดินหายใจอุดกั้นจากฝีคอได้ทันทีโดยไม่ต้องรอผ่าตัดใหญ่",
+    "pmid": "43241936",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43241936/"
+  },
+  {
+    "date": "28 Dec",
+    "title": "Distinguishing Secondary Myocardial Infarction From Nonischemic Myocardial Injury in the High-Sensitivity Troponin Era: A Narrative Review.",
+    "comment": "บทสรุปทางคลินิกที่สำคัญในการแยก MI ออกจาก myocardial injury ในยุคที่ค่า troponin ไวสูงขึ้นมาก",
+    "pmid": "43242659",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43242659/"
+  },
+  {
+    "date": "28 Dec",
+    "title": "Systemic thrombolysis for high-risk pulmonary embolism after recent surgery: a life-saving strategy in a resource-limited setting.",
+    "comment": "ข้อมูลทางเลือกการใช้ thrombolysis ใน PE ความเสี่ยงสูงแม้จะมีข้อห้ามเรื่องการผ่าตัด เพื่อช่วยชีวิตในสถานการณ์วิกฤต",
+    "pmid": "43240961",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43240961/"
   },
   {
     "date": "27 Dec",
@@ -33,13 +75,6 @@
     "comment": "ข้อมูลขนาดใหญ่ที่ช่วยสนับสนุนการตัดสินใจผ่าตัด EDH เพื่อผลลัพธ์ที่ดีที่สุดของผู้ป่วย trauma",
     "pmid": "43243065",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43243065/"
-  },
-  {
-    "date": "27 Dec",
-    "title": "Point-of-care ultrasound-guided transcervical drainage of a parapharyngeal abscess causing impending airway obstruction in the emergency department.",
-    "comment": "เทคนิค POCUS ช่วยทำหัตถการระบายหนีฝีในคอที่เสี่ยงต่อการอุดกั้นทางเดินหายใจอย่างปลอดภัย",
-    "pmid": "43241936",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43241936/"
   },
   {
     "date": "27 Dec",
@@ -54,13 +89,6 @@
     "comment": "การใช้ยา Clindamycin ร่วมในผู้สูงอายุที่มี sepsis จากปอดอักเสบอาจช่วยลดอัตราตายได้",
     "pmid": "43240825",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43240825/"
-  },
-  {
-    "date": "27 Dec",
-    "title": "Systemic thrombolysis for high-risk pulmonary embolism after recent surgery: a life-saving strategy in a resource-limited setting.",
-    "comment": "กลยุทธ์การให้ยาละลายลิ่มเลือดในผู้ป่วย high-risk PE ที่เพิ่งผ่าตัดมา ซึ่งปกติเป็นข้อห้ามหลัก",
-    "pmid": "43240961",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43240961/"
   },
   {
     "date": "27 Dec",
@@ -89,13 +117,6 @@
     "comment": "ยืนยันว่า CT Chest ในเด็กที่อาการคงที่จาก Trauma มีผลต่อการรักษาต่ำ ช่วยลดการได้รับรังสีโดยไม่จำเป็น",
     "pmid": "43240288",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43240288/"
-  },
-  {
-    "date": "27 Dec",
-    "title": "A Pilot Trial of A Decision Aid to Facilitate Shared Decision-Making for CT Scan in Suspected Renal Colic.",
-    "comment": "เครื่องมือช่วยตัดสินใจ (Decision Aid) ในการทำ CT Scan เพื่อลดการใช้รังสีเกินจำเป็นในผู้ป่วยนิ่วไต",
-    "pmid": "43242112",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43242112/"
   },
   {
     "date": "27 Dec",
@@ -131,13 +152,6 @@
     "comment": "ใช้ค่า WBC ใน ER เพื่อประเมินความเสี่ยง Appendicitis ที่ซับซ้อน ช่วยในการวางแผนการส่งตัวหรือผ่าตัดด่วน",
     "pmid": "43240310",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43240310/"
-  },
-  {
-    "date": "26 Dec",
-    "title": "When no one is watching, could AI recognise cardiac arrest?",
-    "comment": "การใช้ AI ตรวจจับภาวะหัวใจหยุดเต้นแบบเรียลไทม์ เพิ่มประสิทธิภาพการกู้ชีพในสถานการณ์ที่ไม่มีคนเฝ้า",
-    "pmid": "43241788",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43241788/"
   },
   {
     "date": "26 Dec",
@@ -474,19 +488,5 @@
     "comment": "ข้อมูลสนับสนุนการใช้สายรัดห้ามเลือดในงาน trauma นอกโรงพยาบาล เพิ่มอัตราการรอดชีวิตในผู้ป่วยบาดเจ็บรุนแรง",
     "pmid": "43191854",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43191854/"
-  },
-  {
-    "date": "16 Dec",
-    "title": "Development and Initial Validity Evidence for a Novel Checklist for Open Chest Tube Thoracostomy in Emergency Medicine.",
-    "comment": "Checklist มาตรฐานสำหรับหัตถการใส่สายระบายทรวงอกใน ER ลดความผิดพลาดและเพิ่มความปลอดภัยผู้ป่วย",
-    "pmid": "43189397",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43189397/"
-  },
-  {
-    "date": "16 Dec",
-    "title": "An AI Competency Framework for Emergency Medicine: A Multiphase Consensus Process.",
-    "comment": "สร้างมาตรฐานความรู้และทักษะ AI สำหรับแพทย์เวชศาสตร์ฉุกเฉินเพื่อการประยุกต์ใช้ในอนาคต",
-    "pmid": "43189423",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43189423/"
   }
 ]
