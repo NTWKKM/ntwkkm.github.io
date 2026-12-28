@@ -1065,11 +1065,11 @@ html {
         grid-auto-rows: 1fr;
     }
 
-    .portfolio-grid:not([data-filtered="true"]) .project-group:nth-child(4) {
+    .portfolio-grid:not([data-filtered="true"]) .project-group:nth-child(n+4) {
         grid-column: 1 / -1;
     }
 
-    .portfolio-grid:not([data-filtered="true"]) .project-group:nth-child(4) .project-list {
+    .portfolio-grid:not([data-filtered="true"]) .project-group:nth-child(n+4) .project-list {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         column-gap: var(--space-xl);

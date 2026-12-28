@@ -14,6 +14,13 @@
     "url": "https://ntwkkm.github.io/er-ped/"
   },
   {
+    "title": "ER Ortho Atlas",
+    "desc": "Offline-first ER orthopedic trauma atlas with SVG schematics & X-ray films.",
+    "category": "Clinical tools",
+    "icon": "layers",
+    "url": "https://ntwkkm.github.io/erortho/"
+  },
+  {
     "title": "Acetaminophen Tox",
     "desc": "Interactive nomogram & protocol.",
     "category": "Clinical tools",
@@ -89,7 +96,7 @@
     "desc": "Cross-device clipboard & file handoff workspace with QR pickup.",
     "category": "Knowledge & notes",
     "icon": "relay",
-    "url": "https://ntwkkm.github.io/ntw-relay/"
+    "url": "https://ntwkkm.github.io/relay/"
   },
   {
     "title": "Plumb_Line",
@@ -104,5 +111,26 @@
     "category": "Knowledge & notes",
     "icon": "gamepad",
     "url": "https://ntwkkm.github.io/hello_world/"
+  },
+  {
+    "title": "Thai Hospital CPG",
+    "desc": "Antigravity agent skill for Thai hospital CPG & bedside quick-guide generation.",
+    "category": "Agent skills",
+    "icon": "clipboard",
+    "url": "https://github.com/NTWKKM/thai-hospital-cpg"
+  },
+  {
+    "title": "ShinyStat Skills",
+    "desc": "Antigravity agent skill & headless Python engine for clinical biostatistics.",
+    "category": "Agent skills",
+    "icon": "chart",
+    "url": "https://github.com/NTWKKM/shinystat-skills"
+  },
+  {
+    "title": "Fitbit Analysis",
+    "desc": "Antigravity agent skill & local-first Python pipeline for Fitbit health analytics.",
+    "category": "Agent skills",
+    "icon": "pulse",
+    "url": "https://github.com/NTWKKM/fitbit-analysis"
   }
 ]
