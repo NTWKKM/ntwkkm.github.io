@@ -1,5 +1,75 @@
 [
   {
+    "date": "29 Dec",
+    "title": "Lightning Injury Severity Predictor Model.",
+    "comment": "โมเดลพยากรณ์ความรุนแรงจากฟ้าผ่า ช่วยคัดกรองและประเมินระดับความเร่งด่วนใน ER ได้แม่นยำขึ้น",
+    "pmid": "43249921",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43249921/"
+  },
+  {
+    "date": "29 Dec",
+    "title": "Agreement and Hypoglycemia Detection by Continuous Glucose Monitoring in Critically Ill Emergency Patients: A Prospective Observational Study.",
+    "comment": "CGM ในผู้ป่วยวิกฤต ER ตรวจจับภาวะน้ำตาลต่ำได้แม่นยำกว่าการเจาะเลือดปลายนิ้วแบบเดิม ช่วยลดความเสี่ยง",
+    "pmid": "43248684",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43248684/"
+  },
+  {
+    "date": "29 Dec",
+    "title": "First-24-h time-weighted average lactate and outcomes in sepsis among patients surviving the first ICU day: a two-database cohort study.",
+    "comment": "การใช้ค่าเฉลี่ย Lactate ตลอด 24 ชม. แรก พยากรณ์ผลลัพธ์ผู้ป่วย Sepsis ได้ดีกว่าการวัดจุดเดียว",
+    "pmid": "43248189",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43248189/"
+  },
+  {
+    "date": "29 Dec",
+    "title": "Perioperative Management of Glucagon-Like Peptide-1 Receptor Agonists and Dual Incretin Agonists: Medication Withholding, Pulmonary Aspiration Risk, and the Emerging Challenge of Unregulated Formulations.",
+    "comment": "เตือนความเสี่ยงการสำลักในผู้ป่วย ER ที่ใช้ยา GLP-1 ซึ่งมีโอกาสตกค้างในกระเพาะอาหารสูงแม้ NPO แล้ว",
+    "pmid": "43249277",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43249277/"
+  },
+  {
+    "date": "29 Dec",
+    "title": "Metagenomic next-generation sequencing-guided antimicrobial optimization is associated with improved treatment success in critically ill patients: insights from pathogen, antimicrobial resistance, and polymicrobial co-occurrence analyses.",
+    "comment": "mNGS ช่วยปรับยาปฏิชีวนะให้ตรงจุดในผู้ป่วยวิกฤต เพิ่มโอกาสรอดชีวิตมากกว่าการเพาะเชื้อแบบมาตรฐาน",
+    "pmid": "43249456",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43249456/"
+  },
+  {
+    "date": "29 Dec",
+    "title": "Urinary Tract Infection Antibiotic Susceptibility Mismatch in Children Discharged From the Pediatric Emergency Department.",
+    "comment": "ข้อมูลสำคัญเกี่ยวกับเชื้อดื้อยาในเด็กที่กลับบ้านจาก ER ช่วยปรับแนวทางการเลือกยาปฏิชีวนะให้เหมาะสม",
+    "pmid": "43249320",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43249320/"
+  },
+  {
+    "date": "29 Dec",
+    "title": "When and for Whom Can 72-Hour Emergency Department Return Visits Be Predicted? Development and Temporal Validation of Triage-Time Machine Learning Models.",
+    "comment": "AI ช่วยทำนายโอกาสกลับมา ER ซ้ำภายใน 72 ชม. ตั้งแต่ตอน Triage ช่วยระวังผู้ป่วยความเสี่ยงสูง",
+    "pmid": "43249203",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43249203/"
+  },
+  {
+    "date": "29 Dec",
+    "title": "Prognostic associations of commonly used selection factors in adults receiving extracorporeal cardiopulmonary resuscitation: a multicenter registry study.",
+    "comment": "วิเคราะห์ปัจจัยพยากรณ์ในผู้ป่วยที่ทำ E-CPR ช่วยในการคัดเลือกผู้ป่วยเข้าสู่ระบบการรักษาขั้นสูง",
+    "pmid": "43248159",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43248159/"
+  },
+  {
+    "date": "29 Dec",
+    "title": "Plasma fibrinogen and mortality in adult sepsis: a systematic review and meta-analysis with threshold synthesis.",
+    "comment": "ระดับ Fibrinogen ต่ำเป็นตัวบ่งชี้ความตายในผู้ป่วย Sepsis ควรนำมาใช้เป็นตัวช่วยประเมินความรุนแรง",
+    "pmid": "43249721",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43249721/"
+  },
+  {
+    "date": "29 Dec",
+    "title": "Hemiarthroplasty in Geriatric Femoral Neck Fracture Patients With Type II Diabetes: Lower Complication Rates Associated With Preoperative Glucagon Like Peptide-1 Receptor Agonist Utilization.",
+    "comment": "การใช้ยา GLP-1 ในผู้ป่วยเบาหวานที่รอผ่าตัดกระดูกสะโพกหักสัมพันธ์กับภาวะแทรกซ้อนที่ลดลง",
+    "pmid": "43249144",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43249144/"
+  },
+  {
     "date": "28 Dec",
     "title": "Outcomes After Antipsychotic Versus Benzodiazepine Treatment for Acute Agitation in the Emergency Department",
     "comment": "เปรียบเทียบประสิทธิภาพยากล่อมประสาทในภาวะ Agitation ช่วยตัดสินใจเลือกใช้ยาที่ปลอดภัยและเหมาะสมใน ER",
@@ -418,75 +488,5 @@
     "comment": "อัปเดตเครื่องมือและมาตรฐานการคัดกรอง Delirium ในผู้สูงอายุที่มา ER ให้มีความแม่นยำสูงขึ้น",
     "pmid": "43222160",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43222160/"
-  },
-  {
-    "date": "22 Dec",
-    "title": "Next-Generation Monitoring Technologies for Precision Bleeding Management.",
-    "comment": "เทคโนโลยีการติดตามสถานะเลือดออกรูปแบบใหม่ ช่วยให้การกู้ชีพผู้ป่วยที่มีภาวะเสียเลือดรุนแรงมีความแม่นยำและเฉพาะเจาะจงมากขึ้น",
-    "pmid": "4321951",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/4321951/"
-  },
-  {
-    "date": "22 Dec",
-    "title": "Validation of the GastroIntestinal Dysfunction Score (GIDS): prospective observational multicentre study (GUTPHOS Study).",
-    "comment": "แนะนำเครื่องมือ GIDS เพื่อช่วยคัดกรองความผิดปกติของ GI ในผู้ป่วยวิกฤต ช่วยให้แพทย์วางแผนดูแลได้รวดเร็วขึ้น",
-    "pmid": "43218510",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43218510/"
-  },
-  {
-    "date": "16 Dec",
-    "title": "ELSO/AAST 2026 GRADE Consensus Guideline on Extracorporeal Membrane Oxygenation for Trauma Patients: Developed in collaboration with the European Society for Trauma and Emergency Surgery (ESTES).",
-    "comment": "แนวทางเวชปฏิบัติมาตรฐานการใช้ ECMO ในผู้ป่วยบาดเจ็บล่าสุด ช่วยคัดกรองผู้ป่วยที่เหมาะสมใน ER",
-    "pmid": "43191224",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43191224/"
-  },
-  {
-    "date": "16 Dec",
-    "title": "Predictive performance of the STUMBL score clinical prediction model: a systematic review and individual participant data meta-analysis.",
-    "comment": "ประเมินความแม่นยำของ STUMBL score ในการทำนายภาวะกระดูกสันหลังหักในห้องฉุกเฉินอย่างเป็นระบบ",
-    "pmid": "43193256",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43193256/"
-  },
-  {
-    "date": "16 Dec",
-    "title": "Nurse-led point-of-care lactate testing at triage for early sepsis detection in emergency departments: A multicentre cross-sectional diagnostic accuracy study.",
-    "comment": "ชี้ให้เห็นว่าการตรวจ Lactate ที่จุดดูแลผู้ป่วยโดยพยาบาลช่วยคัดกรอง Sepsis ได้เร็วและแม่นยำขึ้น",
-    "pmid": "43192430",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43192430/"
-  },
-  {
-    "date": "16 Dec",
-    "title": "Carotid plaque morphology vs percentage of stenosis for identifying asymptomatic carotid patients at high risk for stroke: a paradigm shift.",
-    "comment": "ปรับมุมมองการประเมินความเสี่ยง Stroke ให้เน้นลักษณะแผ่นคราบไขมัน (Morphology) มากกว่าแค่เปอร์เซ็นต์ตีบ",
-    "pmid": "43192991",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43192991/"
-  },
-  {
-    "date": "16 Dec",
-    "title": "Association of Ambulance Transport With Acute Coronary Syndrome and Exploratory Evaluation of Its Addition to HEART and TIMI Scores: A Retrospective Study.",
-    "comment": "เพิ่มข้อมูลเชิงลึกในการประเมิน ACS โดยใช้ข้อมูลการขนส่งด้วยรถพยาบาลมาประกอบ HEART/TIMI Score",
-    "pmid": "43191868",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43191868/"
-  },
-  {
-    "date": "16 Dec",
-    "title": "Pre-admission polypharmacy burden and intensive care unit outcomes in patients with ICD-coded sepsis: A retrospective cohort study using the MIMIC-IV-ED linked database.",
-    "comment": "ชี้เป้าความเสี่ยงของผู้ป่วย Sepsis ที่มีประวัติ Polypharmacy ช่วยในการพยากรณ์โรคและตัดสินใจใน ER",
-    "pmid": "43192860",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43192860/"
-  },
-  {
-    "date": "16 Dec",
-    "title": "Start of resuscitation before arrival of the emergency medical services (EMS) system determines survival after out-of-hospital cardiac arrest (OHCA): Cohort analysis of bystander and first responder CPR from the German Resuscitation Registry.",
-    "comment": "ยืนยันความสำคัญสูงสุดของการทำ CPR ทันทีโดยบุคคลทั่วไป ก่อนทีม EMS มาถึง เพื่อผลลัพธ์การรอดชีวิต",
-    "pmid": "43192621",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43192621/"
-  },
-  {
-    "date": "16 Dec",
-    "title": "Withdrawal of life-sustaining therapy as a mediator of illness severity and mortality after cardiac arrest.",
-    "comment": "ข้อมูลสำคัญเกี่ยวกับผลกระทบของการถอนการรักษาต่ออัตราตายในผู้ป่วยหลังภาวะหัวใจหยุดเต้น",
-    "pmid": "43192624",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43192624/"
   }
 ]
