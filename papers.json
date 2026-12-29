@@ -2,44 +2,79 @@
   {
     "date": "29 Dec",
     "title": "Lightning Injury Severity Predictor Model.",
-    "comment": "โมเดลพยากรณ์ความรุนแรงจากฟ้าผ่า ช่วยคัดกรองและประเมินระดับความเร่งด่วนใน ER ได้แม่นยำขึ้น",
-    "pmid": "43249921",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43249921/"
+    "comment": "โมเดลพยากรณ์ความรุนแรงจากการถูกฟ้าผ่า ช่วยคัดกรองและประเมินความเสี่ยงผู้ป่วยใน ER ได้รวดเร็วขึ้น",
+    "pmid": "43250021",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43250021/"
   },
   {
     "date": "29 Dec",
     "title": "Agreement and Hypoglycemia Detection by Continuous Glucose Monitoring in Critically Ill Emergency Patients: A Prospective Observational Study.",
-    "comment": "CGM ในผู้ป่วยวิกฤต ER ตรวจจับภาวะน้ำตาลต่ำได้แม่นยำกว่าการเจาะเลือดปลายนิ้วแบบเดิม ช่วยลดความเสี่ยง",
+    "comment": "การใช้ CGM ในผู้ป่วยวิกฤต ER ช่วยตรวจจับภาวะน้ำตาลต่ำที่อาจพลาดจาก Lab ปกติได้ดีขึ้น",
     "pmid": "43248684",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43248684/"
   },
   {
     "date": "29 Dec",
     "title": "First-24-h time-weighted average lactate and outcomes in sepsis among patients surviving the first ICU day: a two-database cohort study.",
-    "comment": "การใช้ค่าเฉลี่ย Lactate ตลอด 24 ชม. แรก พยากรณ์ผลลัพธ์ผู้ป่วย Sepsis ได้ดีกว่าการวัดจุดเดียว",
+    "comment": "Lactate เฉลี่ย 24 ชม. เป็นตัวพยากรณ์ผลลัพธ์ใน Sepsis ที่แม่นยำกว่าค่าเดี่ยว เพิ่มความชัดเจนในการดูแล",
     "pmid": "43248189",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43248189/"
   },
   {
     "date": "29 Dec",
+    "title": "Prognostic associations of commonly used selection factors in adults receiving extracorporeal cardiopulmonary resuscitation: a multicenter registry study.",
+    "comment": "ข้อมูลปัจจัยพยากรณ์ใน E-CPR ช่วยแพทย์ตัดสินใจเลือกผู้ป่วยที่เหมาะสมในการทำหัตถการช่วยชีวิตขั้นสูง",
+    "pmid": "43248159",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43248159/"
+  },
+  {
+    "date": "29 Dec",
     "title": "Perioperative Management of Glucagon-Like Peptide-1 Receptor Agonists and Dual Incretin Agonists: Medication Withholding, Pulmonary Aspiration Risk, and the Emerging Challenge of Unregulated Formulations.",
-    "comment": "เตือนความเสี่ยงการสำลักในผู้ป่วย ER ที่ใช้ยา GLP-1 ซึ่งมีโอกาสตกค้างในกระเพาะอาหารสูงแม้ NPO แล้ว",
+    "comment": "คำแนะนำสำคัญเรื่องความเสี่ยง Aspiration ในผู้ใช้ยากลุ่ม GLP-1 ก่อนทำหัตถการฉุกเฉินหรือผ่าตัด",
     "pmid": "43249277",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43249277/"
   },
   {
     "date": "29 Dec",
     "title": "Metagenomic next-generation sequencing-guided antimicrobial optimization is associated with improved treatment success in critically ill patients: insights from pathogen, antimicrobial resistance, and polymicrobial co-occurrence analyses.",
-    "comment": "mNGS ช่วยปรับยาปฏิชีวนะให้ตรงจุดในผู้ป่วยวิกฤต เพิ่มโอกาสรอดชีวิตมากกว่าการเพาะเชื้อแบบมาตรฐาน",
+    "comment": "mNGS ช่วยปรับยาปฏิชีวนะให้แม่นยำในผู้ป่วยวิกฤต เพิ่มอัตราสำเร็จในการรักษาเมื่อเทียบกับวิธีปกติ",
     "pmid": "43249456",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43249456/"
   },
   {
     "date": "29 Dec",
     "title": "Urinary Tract Infection Antibiotic Susceptibility Mismatch in Children Discharged From the Pediatric Emergency Department.",
-    "comment": "ข้อมูลสำคัญเกี่ยวกับเชื้อดื้อยาในเด็กที่กลับบ้านจาก ER ช่วยปรับแนวทางการเลือกยาปฏิชีวนะให้เหมาะสม",
+    "comment": "ข้อมูลความเสี่ยงการจ่ายยาผิดกลุ่มในเด็ก ER ช่วยปรับแนวทางการเลือก Empirical antibiotic ให้เหมาะสมขึ้น",
     "pmid": "43249320",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43249320/"
+  },
+  {
+    "date": "29 Dec",
+    "title": "Ketamine-Dexmedetomidine in Pediatric Sedation and Anesthesia: A Systematic Review and Single-Arm Meta-Analysis of Clinical Outcomes and Adverse Events.",
+    "comment": "ยืนยันประสิทธิภาพและความปลอดภัยของสูตร Ketamine-Dexmedetomidine สำหรับการทำ Procedural sedation ในเด็ก ER",
+    "pmid": "43249317",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43249317/"
+  },
+  {
+    "date": "29 Dec",
+    "title": "Plasma fibrinogen and mortality in adult sepsis: a systematic review and meta-analysis with threshold synthesis.",
+    "comment": "ระดับ Fibrinogen ต่ำเป็นตัวบ่งชี้ความตายใน Sepsis ช่วยประเมินความรุนแรงและ Prognosis ตั้งแต่รับเข้า ER",
+    "pmid": "43249721",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43249721/"
+  },
+  {
+    "date": "29 Dec",
+    "title": "Hemiarthroplasty in Geriatric Femoral Neck Fracture Patients With Type II Diabetes: Lower Complication Rates Associated With Preoperative Glucagon Like Peptide-1 Receptor Agonist Utilization.",
+    "comment": "GLP-1 ช่วยลดภาวะแทรกซ้อนในผู้ป่วยสูงอายุที่ต้องผ่าตัดกระดูกสะโพกหักฉุกเฉิน ข้อมูลสำคัญก่อนผ่าตัด",
+    "pmid": "43249144",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43249144/"
+  },
+  {
+    "date": "29 Dec",
+    "title": "Lightning Injury Severity Predictor Model.",
+    "comment": "โมเดลพยากรณ์ความรุนแรงจากฟ้าผ่า ช่วยคัดกรองและประเมินระดับความเร่งด่วนใน ER ได้แม่นยำขึ้น",
+    "pmid": "43249921",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43249921/"
   },
   {
     "date": "29 Dec",
@@ -47,27 +82,6 @@
     "comment": "AI ช่วยทำนายโอกาสกลับมา ER ซ้ำภายใน 72 ชม. ตั้งแต่ตอน Triage ช่วยระวังผู้ป่วยความเสี่ยงสูง",
     "pmid": "43249203",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43249203/"
-  },
-  {
-    "date": "29 Dec",
-    "title": "Prognostic associations of commonly used selection factors in adults receiving extracorporeal cardiopulmonary resuscitation: a multicenter registry study.",
-    "comment": "วิเคราะห์ปัจจัยพยากรณ์ในผู้ป่วยที่ทำ E-CPR ช่วยในการคัดเลือกผู้ป่วยเข้าสู่ระบบการรักษาขั้นสูง",
-    "pmid": "43248159",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43248159/"
-  },
-  {
-    "date": "29 Dec",
-    "title": "Plasma fibrinogen and mortality in adult sepsis: a systematic review and meta-analysis with threshold synthesis.",
-    "comment": "ระดับ Fibrinogen ต่ำเป็นตัวบ่งชี้ความตายในผู้ป่วย Sepsis ควรนำมาใช้เป็นตัวช่วยประเมินความรุนแรง",
-    "pmid": "43249721",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43249721/"
-  },
-  {
-    "date": "29 Dec",
-    "title": "Hemiarthroplasty in Geriatric Femoral Neck Fracture Patients With Type II Diabetes: Lower Complication Rates Associated With Preoperative Glucagon Like Peptide-1 Receptor Agonist Utilization.",
-    "comment": "การใช้ยา GLP-1 ในผู้ป่วยเบาหวานที่รอผ่าตัดกระดูกสะโพกหักสัมพันธ์กับภาวะแทรกซ้อนที่ลดลง",
-    "pmid": "43249144",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43249144/"
   },
   {
     "date": "28 Dec",
@@ -474,19 +488,5 @@
     "comment": "อัปเดตความรู้เรื่อง Perfusion imaging สำหรับ Stroke ใน ER เพื่อช่วยคัดกรองผู้ป่วยที่ควรได้รับ Mechanical Thrombectomy",
     "pmid": "43222545",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43222545/"
-  },
-  {
-    "date": "22 Dec",
-    "title": "Effect of early administration of sacubitril/valsartan in ST-elevation myocardial infarction patients undergoing PCI: Impact on infarct size and ventricular remodeling",
-    "comment": "ให้ข้อมูลใหม่ถึงการใช้ยา Sacubitril/valsartan ในช่วงต้นของ STEMI เพื่อลด Infarct size และปรับปรุงการทำงานของหัวใจ",
-    "pmid": "43219975",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43219975/"
-  },
-  {
-    "date": "22 Dec",
-    "title": "Correction: Comparing three approaches to delirium identification in older patients presenting to the emergency department.",
-    "comment": "อัปเดตเครื่องมือและมาตรฐานการคัดกรอง Delirium ในผู้สูงอายุที่มา ER ให้มีความแม่นยำสูงขึ้น",
-    "pmid": "43222160",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43222160/"
   }
 ]
