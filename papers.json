@@ -1,5 +1,75 @@
 [
   {
+    "date": "30 Dec",
+    "title": "Diagnostic accuracy of cranial point-of-care ultrasound for identifying intracranial haemorrhage in a paediatric emergency department: a systematic review and meta-analysis.",
+    "comment": "Meta-analysis ยืนยันความแม่นยำ POCUS ในเด็ก ช่วยลดการส่ง CT scan ที่ไม่จำเป็นลงได้มาก",
+    "pmid": "43254579",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43254579/"
+  },
+  {
+    "date": "30 Dec",
+    "title": "ToDay: a study to assess the safety and efficiency of a simplified diagnostic approach to deep vein thrombosis.",
+    "comment": "นำเสนอแนวทางวินิจฉัย DVT แบบใหม่ที่ลดขั้นตอนและระยะเวลาในห้องฉุกเฉินอย่างมีนัยสำคัญ",
+    "pmid": "43254577",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43254577/"
+  },
+  {
+    "date": "30 Dec",
+    "title": "Toxidromes don't exist? Re-evaluating traditional assessment of illicit substance use in the emergency department.",
+    "comment": "บทวิเคราะห์สำคัญที่ท้าทายความเชื่อเดิมเรื่อง Toxidromes ในผู้ป่วยยาเสพติด ควรปรับเปลี่ยนแนวทางประเมินใหม่",
+    "pmid": "43254574",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43254574/"
+  },
+  {
+    "date": "30 Dec",
+    "title": "Low- vs Standard-Dose Intravenous Ketorolac for Acute Pain in Children: A Randomized Clinical Trial.",
+    "comment": "ยืนยันประสิทธิภาพ Ketorolac ขนาดต่ำในเด็ก ลดความเสี่ยงผลข้างเคียงโดยยังคุมอาการปวดได้ดีเทียบเท่า",
+    "pmid": "43253169",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43253169/"
+  },
+  {
+    "date": "30 Dec",
+    "title": "Effect of Ultrasound-Guided Hematoma Block Versus Intravenous Opioids for Pain Reduction in Patients With Clavicle Fracture: A Randomized Controlled Trial.",
+    "comment": "สนับสนุนการทำ Ultrasound-guided block เป็นทางเลือกแทน Opioids ในกระดูกไหปลาร้าหัก ลด side effects ของยา",
+    "pmid": "43252786",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43252786/"
+  },
+  {
+    "date": "30 Dec",
+    "title": "Admission QTc Interval as an Independent Predictor of Six-Month Mortality in Emergency Department Patients With High-Risk Coronary ECG Patterns.",
+    "comment": "ชี้ให้เห็นความสำคัญของการดู QTc ในผู้ป่วยกลุ่มเสี่ยง ECG ผิดปกติ ช่วยพยากรณ์ความเสี่ยงระยะยาวได้ดีขึ้น",
+    "pmid": "43252752",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43252752/"
+  },
+  {
+    "date": "30 Dec",
+    "title": "Beyond automation bias: large language model-specific risks to clinical reasoning in emergency medicine.",
+    "comment": "แจ้งเตือนความเสี่ยงของ AI ต่อการตัดสินใจทางคลินิก (Clinical reasoning) ในงานฉุกเฉินที่แพทย์ต้องระวัง",
+    "pmid": "43254568",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43254568/"
+  },
+  {
+    "date": "30 Dec",
+    "title": "Blood biomarkers for early differentiation of intracerebral haemorrhage and acute ischaemic stroke: a systematic review and meta-analysis.",
+    "comment": "สรุปบทบาท Biomarker ช่วยแยก ICH กับ Stroke ใน ER ซึ่งอาจเป็น game changer ในการดูแลผู้ป่วยเร่งด่วน",
+    "pmid": "43253004",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43253004/"
+  },
+  {
+    "date": "30 Dec",
+    "title": "Emergency management of diffuse metabolic cerebral edema in infants: a protocol for rapid recognition and immediate intervention.",
+    "comment": "เสนอโปรโตคอลการจัดการภาวะสมองบวมจาก Metabolic ในทารกที่ช่วยให้แพทย์ ER รับมือได้รวดเร็วขึ้น",
+    "pmid": "43254000",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43254000/"
+  },
+  {
+    "date": "30 Dec",
+    "title": "Systemwide difficult airway response implementation and outcomes in a multihospital network.",
+    "comment": "ผลการศึกษาระบบจัดการทางเดินหายใจยาก ช่วยวางรากฐานการจัดระบบทีมใน ER ให้ปลอดภัยและเป็นมาตรฐานเดียวกัน",
+    "pmid": "43253861",
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43253861/"
+  },
+  {
     "date": "29 Dec",
     "title": "Lightning Injury Severity Predictor Model.",
     "comment": "โมเดลพยากรณ์ความรุนแรงจากการถูกฟ้าผ่า ช่วยคัดกรองและประเมินความเสี่ยงผู้ป่วยใน ER ได้รวดเร็วขึ้น",
@@ -418,75 +488,5 @@
     "comment": "ยืนยันประโยชน์ของการผ่าตัดตรึงกระดูกซี่หักเร็วขึ้น ช่วยลดภาวะแทรกซ้อนทางปอดในผู้ป่วย trauma",
     "pmid": "43233621",
     "link": "https://pubmed.ncbi.nlm.nih.gov/43233621/"
-  },
-  {
-    "date": "24 Dec",
-    "title": "False-Negative Results with a Rapid Detection Test Due to Plasmodium falciparum Histidine-Rich Protein 2 Deletion Mutation in Samples Recovered from Patients at the Isiolo Regional Hospital, Kenya.",
-    "comment": "สัญญาณเตือนเรื่องผลลวง (false negative) ของชุดตรวจไข้จับสั่นที่สำคัญต่อการวินิจฉัยโรคติดเชื้อใน ER",
-    "pmid": "43231307",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43231307/"
-  },
-  {
-    "date": "24 Dec",
-    "title": "Injury severity and hospitalization in older trauma patients presenting to a french emergency department: A retrospective study of triage patterns.",
-    "comment": "ข้อมูลเชิงประจักษ์ในการประเมินความรุนแรงผู้สูงอายุบาดเจ็บ เพื่อการวางแผนจำหน่ายหรือรับไว้ใน ER",
-    "pmid": "43233624",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43233624/"
-  },
-  {
-    "date": "24 Dec",
-    "title": "Patient characteristics of documented 72-hour emergency department return visits: a national descriptive analysis.",
-    "comment": "ช่วยระบุกลุ่มเสี่ยงที่อาจกลับมา ER ซ้ำภายใน 72 ชม. เพื่อเพิ่มความระมัดระวังในการวางแผนจำหน่ายผู้ป่วย",
-    "pmid": "43231387",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43231387/"
-  },
-  {
-    "date": "22 Dec",
-    "title": "Diagnostic Accuracy of Emergency Physician-Performed Point-of-Care Ultrasound Versus Radiography for Pediatric Forearm Fractures.",
-    "comment": "ยืนยันการใช้ POCUS ใน ER ช่วยลดการฉายรังสีและลดระยะเวลารอคอยในผู้ป่วยเด็กที่มีกระดูกแขนหัก",
-    "pmid": "43218927",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43218927/"
-  },
-  {
-    "date": "22 Dec",
-    "title": "Portable 0.23-T MRI for acute brain injury after extracorporeal cardiopulmonary resuscitation: a prospective cohort study.",
-    "comment": "การใช้ MRI แบบพกพาช่วยประเมินความเสียหายทางสมองได้รวดเร็วขึ้นในกลุ่มที่ทำ ECPR ซึ่งมีประโยชน์ต่อการตัดสินใจรักษา",
-    "pmid": "43218512",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43218512/"
-  },
-  {
-    "date": "22 Dec",
-    "title": "Large Language Model-Based Virtual Patients to Probe Emergency Medicine Trainee Decision-Making About Pulmonary Embolism Testing: Multisite Pilot Study.",
-    "comment": "การใช้ LLM ในการฝึกฝนและประเมินทักษะการตัดสินใจสั่งตรวจ PE ของแพทย์ประจำบ้าน ER ได้อย่างมีประสิทธิภาพ",
-    "pmid": "43212449",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43212449/"
-  },
-  {
-    "date": "22 Dec",
-    "title": "Early piperacillin/tazobactam administration and sepsis-induced cardiomyopathy in emergency department patients: An observational study and exploratory prediction model",
-    "comment": "แสดงความสัมพันธ์ของการใช้ยาปฏิชีวนะเร็วกับผลลัพธ์ของ Sepsis-induced cardiomyopathy ช่วยย้ำเตือนความสำคัญของ Door-to-Antibiotic time",
-    "pmid": "43219946",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43219946/"
-  },
-  {
-    "date": "22 Dec",
-    "title": "Impact of a Clinical Guideline on the Misdiagnosis and Overtreatment of Asymptomatic Bacteriuria in Pregnant Emergency Department Patients: A Retrospective Observational Study.",
-    "comment": "พิสูจน์ว่า Guideline ที่ชัดเจนช่วยลดการใช้ยาปฏิชีวนะเกินความจำเป็นในกลุ่ม Asymptomatic Bacteriuria ในหญิงตั้งครรภ์",
-    "pmid": "43219704",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43219704/"
-  },
-  {
-    "date": "22 Dec",
-    "title": "Association between prehospital epinephrine administration and changes in severity of out-of-hospital anaphylaxis.",
-    "comment": "หลักฐานสนับสนุนการใช้ Adrenaline ตั้งแต่ก่อนถึงโรงพยาบาล ช่วยลดระดับความรุนแรงของภาวะ Anaphylaxis ได้อย่างชัดเจน",
-    "pmid": "43219595",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43219595/"
-  },
-  {
-    "date": "22 Dec",
-    "title": "Perfusion Imaging in Acute Ischemic Stroke: Pathophysiology, Interpretation, and Clinical Utility.",
-    "comment": "อัปเดตความรู้เรื่อง Perfusion imaging สำหรับ Stroke ใน ER เพื่อช่วยคัดกรองผู้ป่วยที่ควรได้รับ Mechanical Thrombectomy",
-    "pmid": "43222545",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43222545/"
   }
 ]
