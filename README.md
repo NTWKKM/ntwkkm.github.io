@@ -60,6 +60,7 @@ This content reflects the repository structure (updated by GitHub Actions):
 ```text
 |-- assets /
 |   |-- fonts /
+|   |   |-- newsreader-latin.woff2
 |   |   |-- radio-canada-big-latin.woff2
 |   |   |-- radio-canada-latin.woff2
 |   |   |-- sarabun-latin-400.woff2
