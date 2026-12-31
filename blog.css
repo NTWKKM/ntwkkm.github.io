@@ -1,7 +1,7 @@
-/* Hallmark · shape: kept (app screen) · genre: editorial · theme: Grid (deal 1/3, seed physician-research-archive-emergency-ab06·a1087cb8·2026-11-21·r0) · redesign: full · scope: app
- * hero: none (app screen) · nav: kept (docked list) · footer: none · imagery: none · signature: summary sections that ease in on every paper change
- * axes: light/grotesk-sans/cool · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H3 E4 S4 R4 V4 · weakest: H (no hero on an app screen), answered by setting the paper title in the display cut */
+/* Hallmark · shape: kept (app screen) · genre: editorial · theme: Almanac (customised brand vermilion) · redesign: full · scope: app
+ * hero: none (app screen) · nav: kept (docked list) · footer: none · imagery: none · signature: academic printed sheet on cool slate stock with Newsreader title and vermilion key clinical points
+ * axes: mid-light/grotesk+serif/cool-slate+vermilion · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E5 S5 R4 V5 · weakest: H (no hero on an app screen), answered by framing the paper on a crisp printed sheet with serif display title */
 /* Hallmark · waive 39b · .article-list-item holds a three-line title · list rows are buttons for keyboard reach, not single-line controls */
 /* Hallmark · dismissed F25 · checked 375px and 1440px: aside.sidebar folds into an off-canvas drawer opened by #mob-nav-menu (Papers) in .mobile-bottom-nav */
 
@@ -418,10 +418,6 @@
     color: var(--color-ink);
 }
 
-.article-list-item.active .list-meta time {
-    color: var(--color-mark-text);
-}
-
 .article-list-item:hover .list-title {
     color: var(--color-mark-text);
 }
@@ -572,26 +568,34 @@ html:not(.js) .main-content {
     min-height: 36px;
 }
 
-/* --- Article --- */
+/* --- Article: Academic Printed Sheet on slate stock --- */
 .reader-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 720px) minmax(0, 1fr);
-    padding: var(--s-10) var(--gutter) var(--s-16);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 780px) minmax(0, 1fr);
+    padding: var(--s-8) var(--gutter) var(--s-16);
 }
 
 .article-view,
 .empty-state {
     grid-column: 2;
+    min-width: 0;
 }
 
 .article-view {
-    padding: 0;
-    background: transparent;
+    padding: clamp(var(--s-5), 4vw, var(--s-12));
+    background: var(--color-sheet);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-top: var(--rule-bar) solid var(--color-ink);
+    border-radius: var(--radius-sm);
 }
 
 @media (max-width: 640px) {
+    .reader-grid {
+        padding: var(--s-4) var(--s-3) calc(var(--s-16) + 56px);
+    }
+
     .article-view {
-        padding: 0;
+        padding: var(--s-5) var(--s-4);
     }
 }
 
@@ -659,9 +663,12 @@ html:not(.js) .main-content {
 
 .article-title {
     margin-top: var(--s-4);
-    font-size: clamp(1.875rem, 1.1rem + 1.6vw, 2.75rem);
-    letter-spacing: -0.03em;
-    line-height: 1.08;
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(1.75rem, 1.15rem + 1.6vw, 2.65rem);
+    letter-spacing: -0.02em;
+    line-height: 1.14;
+    color: var(--color-ink);
 }
 
 .tags-container {
@@ -709,7 +716,7 @@ html:not(.js) .main-content {
 
 #formatted-summary-container {
     margin-top: var(--s-4);
-    border-top: 1px solid var(--text-main);
+    border-top: var(--rule-bar) solid var(--color-rule-2);
 }
 
 /* A new paper's sections settle in one after another, each time the
@@ -805,18 +812,20 @@ html:not(.js) .main-content {
     margin-top: var(--s-3);
 }
 
-/* The takeaway a clinician came for: the one section set on a card */
+/* The takeaway a clinician came for: Key Clinical Points box */
 .section-clinical-relevance {
     margin-top: var(--s-6);
-    padding: var(--s-6);
-    color: var(--text-main);
-    background: var(--color-paper-2);
-    border-bottom: 0;
+    padding: var(--s-5) var(--s-6);
+    color: var(--color-ink);
+    background: var(--color-mark-soft);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-top: var(--rule-bar) solid var(--color-mark);
+    border-radius: var(--radius-sm);
 }
 
 .section-clinical-relevance .sec-header {
-    color: var(--accent-vermilion);
-    font-weight: 700;
+    color: var(--color-mark-text);
+    font-weight: 600;
 }
 
 .summary-missing {
@@ -1221,9 +1230,27 @@ html:not(.js) .main-content {
 
 @media (forced-colors: active) {
     .reading-progress-bar,
-    .active-filters-badge {
+    .active-filters-badge,
+    .list-saved-dot {
         background: Highlight;
         color: HighlightText;
+    }
+
+    .article-list-item.active::before {
+        background: Highlight;
+    }
+
+    .toc-link:is(:target-current, .target-current) {
+        color: Highlight;
+        border-color: Highlight;
+    }
+
+    .sidebar-quick-btn[aria-pressed="true"],
+    .bookmark-btn[aria-pressed="true"],
+    .focus-mode-btn[aria-pressed="true"] {
+        border-color: Highlight;
+        color: HighlightText;
+        background: Highlight;
     }
 
     .section-clinical-relevance,
@@ -1346,17 +1373,27 @@ html:not(.js) .main-content {
 }
 
 /* Focus / Zen Reading Mode */
+#app-container.focus-mode {
+    grid-template-columns: minmax(0, 1fr);
+}
+
 .container.focus-mode .sidebar {
     display: none;
 }
 
 .container.focus-mode .main-content {
+    grid-column: 1;
     margin-left: 0;
 }
 
-.container.focus-mode .toolbar-home,
-.container.focus-mode .sidebar-open-btn {
+.container.focus-mode .toolbar-home {
     display: inline-flex;
+}
+
+@media (min-width: 900px) {
+    .container.focus-mode .sidebar-open-btn {
+        display: inline-flex;
+    }
 }
 
 .container.focus-mode .reader-grid {

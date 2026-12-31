@@ -11,10 +11,10 @@
  * served from a stale copy held by this worker.
  */
 
-const VERSION = 'v11';
+const VERSION = 'v12';
 const SHELL_CACHE = `ntwkkm-shell-${VERSION}`;
 const DATA_CACHE = `ntwkkm-data-${VERSION}`;
-const FONTS_CACHE = 'ntwkkm-fonts-v3';
+const FONTS_CACHE = 'ntwkkm-fonts-v4';
 const KEEP = [SHELL_CACHE, DATA_CACHE, FONTS_CACHE];
 
 const NETWORK_TIMEOUT_MS = 4000;
@@ -39,6 +39,7 @@ const FONTS_PREFIX = '/assets/fonts/';
 const FONTS = [
     'radio-canada-big-latin.woff2',
     'radio-canada-latin.woff2',
+    'newsreader-latin.woff2',
     'sarabun-thai-400.woff2',
     'sarabun-latin-400.woff2',
     'sarabun-thai-600.woff2',

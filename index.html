@@ -22,10 +22,11 @@
     <link rel="icon" type="image/svg+xml"
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23D9241B'/%3E%3Cpath d='M9 24V8h3.4l7.2 10.6V8H23v16h-3.4l-7.2-10.6V24H9Z' fill='%23F8FAFC'/%3E%3C/svg%3E">
     <link rel="preload" href="assets/fonts/radio-canada-big-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="shared.css">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-    <meta name="theme-color" content="#F8FAFC">
+    <meta name="theme-color" content="#DEE4EC">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -89,40 +90,70 @@
         <noscript><p class="noscript-note">This page needs JavaScript to load its papers and tools. The projects are listed on <a href="https://github.com/NTWKKM">GitHub</a>.</p></noscript>
 
         <section id="hero-section" class="hero" aria-labelledby="hero-title" data-enter>
-            <div class="hero-field" aria-hidden="true">
-                <div class="container hero-inner">
-                    <div class="hero-head">
-                        <p class="hero-title hero-overprint">
-                            <span class="hero-line"><span>Emergency medicine &amp; clinical informatics</span></span>
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="container hero-inner">
-                <div class="hero-head">
-                    <h1 class="hero-title" id="hero-title">
-                        <span class="hero-line"><span>Emergency medicine &amp; clinical informatics</span></span>
-                    </h1>
-                </div>
-
-                <div class="hero-copy">
-                    <p class="hero-lead">PubMed papers summarised in Thai, alongside clinical systems and tools.</p>
+            <div class="container hero-stage">
+                <div class="hero-intro">
+                    <h1 class="hero-title" id="hero-title">Emergency medicine &amp; clinical informatics</h1>
+                    <p class="hero-lead">PubMed papers summarised in Thai, alongside bedside systems and simulators.</p>
                     <div class="hero-actions">
                         <a href="blog.html" class="hero-primary">Open the research reader</a>
                         <a href="#works-section" class="hero-secondary">Clinical tools</a>
                     </div>
                 </div>
 
-                <div class="hero-figures">
-                    <p class="hero-figure" id="hero-figure" hidden>
-                        <span class="hero-count" id="hero-count"></span>
-                        <span class="hero-count-label" id="hero-count-label"></span>
-                    </p>
-                    <a class="hero-figure hero-figure-link" id="hero-blog-figure" href="blog.html" hidden>
-                        <span class="hero-count" id="hero-blog-count"></span>
-                        <span class="hero-count-label">Thai summaries in the reader</span>
-                    </a>
-                </div>
+                <aside id="hero-workbench" class="workbench-sheet" data-kind="product" aria-label="Clinical almanac workbench">
+                    <div class="workbench-bar">
+                        <span id="workbench-edition" class="workbench-edition mono">Clinical almanac</span>
+                        <div class="workbench-tabs" role="tablist" aria-label="Workbench view">
+                            <button type="button" class="workbench-tab" id="tab-dispatch" role="tab" aria-selected="true" aria-controls="panel-dispatch" tabindex="0">Latest dispatch</button>
+                            <button type="button" class="workbench-tab" id="tab-tools" role="tab" aria-selected="false" aria-controls="panel-tools" tabindex="-1">Quick workbench</button>
+                        </div>
+                    </div>
+
+                    <div id="panel-dispatch" class="workbench-panel" role="tabpanel" aria-labelledby="tab-dispatch">
+                        <div class="dispatch-meta">
+                            <time id="dispatch-date" class="dispatch-date mono">Latest</time>
+                            <span id="dispatch-pmid" class="dispatch-pmid mono"></span>
+                            <span id="dispatch-design" class="dispatch-design" hidden></span>
+                        </div>
+                        <a href="blog.html" id="dispatch-title" class="dispatch-title">Loading latest emergency medicine dispatch</a>
+                        <p id="dispatch-comment" class="dispatch-comment thai-text" lang="th"></p>
+                        <div class="dispatch-footer">
+                            <div class="dispatch-actions">
+                                <a href="blog.html" id="dispatch-summary-link" class="dispatch-link" hidden>Read Thai summary</a>
+                                <button type="button" id="dispatch-preview-btn" class="dispatch-btn" hidden>Quick preview</button>
+                            </div>
+                            <button type="button" id="workbench-next-btn" class="workbench-cycle-btn" aria-label="Show next recent paper">
+                                <span id="workbench-pos" class="mono">1 / 1</span>
+                                <span>Next paper</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="panel-tools" class="workbench-panel" role="tabpanel" aria-labelledby="tab-tools" hidden>
+                        <div id="workbench-tools-grid" class="workbench-tools-grid"></div>
+                        <div class="workbench-tools-foot">
+                            <button type="button" class="workbench-cmd-btn" data-open-palette>
+                                <span>Search all papers &amp; systems</span>
+                                <kbd aria-hidden="true">⌘K</kbd>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="workbench-telemetry" role="group" aria-label="Archive figures">
+                        <p class="hero-figure" id="hero-figure" hidden>
+                            <span class="hero-count mono" id="hero-count"></span>
+                            <span class="hero-count-label" id="hero-count-label"></span>
+                        </p>
+                        <a class="hero-figure hero-figure-link" id="hero-blog-figure" href="blog.html" hidden>
+                            <span class="hero-count mono" id="hero-blog-count"></span>
+                            <span class="hero-count-label">Thai summaries in the reader</span>
+                        </a>
+                        <a class="hero-figure hero-figure-link" id="hero-tools-figure" href="#works-section" hidden>
+                            <span class="hero-count mono" id="hero-tools-count"></span>
+                            <span class="hero-count-label">clinical systems &amp; skills</span>
+                        </a>
+                    </div>
+                </aside>
             </div>
         </section>
 
@@ -144,6 +175,10 @@
                         </button>
                     </nav>
                 </div>
+
+                <nav id="specialty-jump-bar" class="specialty-jump-bar" aria-label="Browse reader by specialty" hidden></nav>
+
+                <article id="lead-paper-sheet" class="lead-paper-sheet" aria-label="Featured latest paper" hidden></article>
 
                 <div class="papers-toolbar" role="region" aria-label="Filter papers">
                     <div class="papers-search-wrap">
@@ -167,12 +202,17 @@
 
         <section id="works-section" class="works-section" aria-labelledby="works-title">
             <div class="container">
-                <h2 class="sr-only" id="works-title">Clinical systems &amp; tools</h2>
+                <div class="section-header works-header">
+                    <div class="section-heading">
+                        <h2 class="section-title" id="works-title">Clinical systems &amp; tools</h2>
+                        <p class="section-meta" id="works-meta"></p>
+                    </div>
+                </div>
                 <div class="works-bar">
                     <div class="works-tabs" id="works-tabs" role="tablist" aria-label="Filter tools by category"></div>
                 </div>
 
-                <div class="portfolio-grid" id="projects-container" aria-busy="true"></div>
+                <div class="portfolio-grid" id="projects-container" role="tabpanel" aria-busy="true"></div>
             </div>
         </section>
 

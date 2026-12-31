@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — NTWKKM Personal Website
 
-**Last Updated:** 2026-11-13
+**Last Updated:** 2026-12-31
 
 ## Overview
 
@@ -305,10 +305,9 @@ All JSON data is escaped (`escapeHTML`) or protocol-checked (`sanitizeURL`) befo
 
 ## Homepage (index.html)
 
-- **Editorial masthead:** Flat header directly on `--bg-body` (no navy gradient topbar) with `NTWKKM` display title and subtitle left, `Research Blog`, `#theme-toggle`, and GitHub right, anchored by a `1px solid var(--text-main)` bottom rule; the footer's large `NTWKKM` (`#back-to-top`) scrolls back to the masthead (`#top`), handled by `setupBackToTop()` in `index.js`.
-- **Horizontal paged paper ledger (`#papers-section`):** Full-width section header (`Latest research papers`, `#papers-meta`, and dot-mark pager `#papers-pager` with previous/next controls; at `<= 640px` the dots give way to a `1 / 12` count between two 44px buttons) above a native CSS `scroll-snap` horizontal track (`#paper-container`). Chunks `papers.json` into pages of 6 papers (3 rows × 2 columns on desktop `≥860px`); no auto-scroll, no `Open the research reader` or `Show all` buttons. Slides other than the one in view are `inert`, so Tab passes through one page of papers, not all 70. A line under the track states that the papers are chosen and annotated by AI.
-- **Monochrome ruled tools directory (`#works-section`):** `projects.json` grouped by `category` (`#works-meta` summary count in header) below the ledger — clean `1px solid var(--text-main)` group headings over open `1px solid var(--border)` ruled rows (`Clinical tools` spans two rows beside `Simulators` and `Research & statistics`, with `Knowledge & notes` spanning three horizontal columns underneath, including `hello_world`).
-- **Interactive homepage enhancements:** Pointer-reactive slanted `.hero-field` (`--field-pointer`), odometer count-up on `#hero-count` / `#hero-blog-count`, top 2px scroll progress bar + desktop `.section-rail` (`01`–`04`), `#papers-section` live keyword + `"Thai summary"` filter, `"Random"` button, and `#paper-spotlight` `<dialog closedby="any">` full-text preview with PMID copy, plus `#works-section` category filter tabs and subtle magnetic `.project-icon` micro-offset.
+- **Interactive Almanac Stage Hero (`#hero-section`):** `5fr 7fr` grid pairing `h1#hero-title` and CTAs with `#hero-workbench` (keyboard-accessible `Latest dispatch` / `Quick workbench` switcher and 3-cell tabular telemetry strip).
+- **Research Almanac (`#papers-section`):** Async `#specialty-jump-bar` from `data/blog/index.json`, `#lead-paper-sheet` (auto-hidden when filtering), `.papers-toolbar` (hidden if `papers.json` fails to load), and native CSS `scroll-snap` horizontal track (`#paper-container`, 6 Printed Sheet cards per page).
+- **Clinical Systems & Tools Workbench (`#works-section`):** Recessed `--color-paper-2` band with `#works-title`, `#works-meta`, 5-category WAI-ARIA `#works-tabs` linked to `#projects-container[role="tabpanel"]`, **Flagship SVG Clinical Schematics Bento** (`#flagship-bento`), and categorized hairline `.almanac-directory`.
 
 ## Research Reader (blog.html)
 
@@ -327,12 +326,12 @@ All JSON data is escaped (`escapeHTML`) or protocol-checked (`sanitizeURL`) befo
 
 ## Caching & Offline Resilience
 
-Service worker `sw.js` (cache version `v9`):
+Service worker `sw.js` (cache version `v12`):
 
 - **Handles only this repo's files:** the shell (`/`, `index.*`, `blog.*`, `shared.*`, `reader-core.js`, `manifest.json`) and the data (`papers.json`, `projects.json`, `data/blog/*`). `/blog` is treated as `/blog.html`, the extensionless address GitHub Pages also serves. Its scope is `/`, which also covers sibling project sites (`/pl/`, `/er-hub/`, ...); those requests pass through untouched.
 - **Network-first with a 4 s timeout, cache fallback** for both groups. Readers get current code and data when the network answers within 4 s. A slower response is still used to refresh the cache, but that load is served from the cached copy, so a reader on a slow connection can see the previous version while online. Offline readers get the last good copy (papers whose chunk was fetched before); `papers.json` and `projects.json` are precached at install.
 - **Cache keys drop the query string**, so no parameter can create duplicate entries.
-- **Fonts:** six self-hosted woff2 files in `assets/fonts/` (about 109 KB), declared by `@font-face` in `shared.css`. Precached at install and served cache-first from `ntwkkm-fonts-v2`. No request leaves this origin for fonts.
+- **Fonts:** seven self-hosted woff2 files in `assets/fonts/` (`radio-canada-big-latin`, `radio-canada-latin`, `newsreader-latin`, and four `sarabun` files), declared by `@font-face` in `shared.css`. Precached at install and served cache-first from `ntwkkm-fonts-v4`. No request leaves this origin for fonts.
 - **Updates:** the worker activates immediately. The first time a tab gains a controller nothing is shown; any later controller change in that tab shows a "A new version is ready / Reload" bar. It never reloads by itself.
 - Bump `VERSION` in `sw.js` when the shell file list changes.
 
@@ -342,4 +341,4 @@ Both pages carry `og:image` (`assets/og.png`, 1200×630) and a large-image Twitt
 
 ## PWA
 
-`manifest.json`: installable, `theme_color` `#ECECEE`, PNG icons in `assets/icons/` (192 and 512, each with a full-bleed maskable variant). Both pages link `assets/icons/apple-touch-icon.png` (180px) for the iOS home screen. Orientation is not locked. The browser-tab favicon stays an inline SVG.
+`manifest.json`: installable, `theme_color` `#DEE4EC`, PNG icons in `assets/icons/` (192 and 512, each with a full-bleed maskable variant). Both pages link `assets/icons/apple-touch-icon.png` (180px) for the iOS home screen. Orientation is not locked. The browser-tab favicon stays an inline SVG.

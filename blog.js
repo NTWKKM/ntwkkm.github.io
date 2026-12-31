@@ -263,7 +263,7 @@ function renderList() {
         const specIdx = post.spec[0];
         const where = post.spec.length ? state.specialties[specIdx].label : '';
         const specAttr = post.spec.length ? ' class="list-spec"' : '';
-        const savedMark = state.saved.has(post.id) ? '<span class="list-saved-dot" aria-label="Saved"></span>' : '';
+        const savedMark = state.saved.has(post.id) ? '<span class="list-saved-dot" aria-hidden="true"></span><span class="sr-only">Saved: </span>' : '';
         return `
             <li><button type="button" class="article-list-item${post.id === state.currentId ? ' active' : ''}" data-id="${escapeHTML(post.id)}"${post.id === state.currentId ? ' aria-current="true"' : ''}>
                 <span class="list-title">${savedMark}${highlightText(post.title, state.query)}</span>

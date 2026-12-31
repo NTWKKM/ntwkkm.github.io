@@ -7,8 +7,8 @@
 ---
 
 **Project:** NTWKKM
-**Generated:** 2026-12-13 10:33:03
-**Category:** Medical Clinic
+**Updated:** 2026-12-31 (Tactile Clinical Almanac & Workbench Redesign — ADR-036)
+**Category:** Medical Research Almanac & Clinical Workbench
 **Token files:** `tokens.json` (W3C Design Tokens Community Group JSON).
 **CSS variables:** `tokens.css` (`:root` custom properties).
 Token files are master-level only; `--page` overrides do not emit tokens.
@@ -22,28 +22,30 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 
 | Role | OKLCH (`shared.css`) | Fallback Hex | CSS Variable |
 |------|----------------------|--------------|--------------|
-| Paper (Canvas) | `oklch(98.6% 0.004 252)` | `#F8FAFC` | `--color-paper` |
-| Paper 2 (Mist) | `oklch(95.8% 0.008 252)` | `#EFF3F8` | `--color-paper-2` |
-| Card Surface | `oklch(100% 0 0)` | `#FFFFFF` | `--color-card` |
-| Ink (Primary Text) | `oklch(20.5% 0.028 255)` | `#0F172A` | `--color-ink` |
-| Ink 2 (Secondary) | `oklch(35% 0.024 252)` | `#334155` | `--color-ink-2` |
-| Muted (Meta Text) | `oklch(48% 0.02 250)` | `#475569` | `--color-muted` |
-| Rule (Border) | `oklch(89% 0.012 252)` | `#D8E0EC` | `--color-rule` |
-| Accent (Clinical Cobalt) | `oklch(49% 0.195 262)` | `#1855CC` | `--color-accent` |
-| On Accent | `oklch(99% 0.003 255)` | `#FAFCFE` | `--color-accent-ink` |
-| Accent Soft | `oklch(95% 0.022 260)` | `#E7F0FD` | `--color-accent-soft` |
-| Field (Vivid Cobalt Band) | `oklch(46% 0.19 262)` | `#114CBF` | `--color-field` |
-| Field Ink | `oklch(99% 0.003 255)` | `#FAFCFE` | `--color-field-ink` |
-| Mark (Signal Vermilion) | `oklch(57% 0.215 29)` | `#D9241B` | `--color-mark` |
-| Mark Text (Small Text) | `oklch(51% 0.2 29)` | `#C83B1E` | `--color-mark-text` |
-| Health (Status) | `oklch(55% 0.145 152)` | `#16A34A` | `--color-health` |
-| Focus Ring | `oklch(52% 0.2 262)` | `#1F5ED9` | `--color-focus` |
+| Paper (Slate Stock) | `oklch(91.5% 0.011 248)` | `#DEE4EC` | `--color-paper` |
+| Paper 2 (Workbench Band) | `oklch(88% 0.013 248)` | `#D4DBE5` | `--color-paper-2` |
+| Sheet (Printed Page) | `oklch(98.8% 0.004 248)` | `#FBFCFD` | `--color-sheet` |
+| Ink (Primary Text) | `oklch(17% 0.024 250)` | `#0D1219` | `--color-ink` |
+| Ink 2 (Secondary) | `oklch(29% 0.022 250)` | `#242E3A` | `--color-ink-2` |
+| Muted (Meta Text) | `oklch(42% 0.018 248)` | `#454F5C` | `--color-muted` |
+| Rule (Hairline) | `oklch(78.5% 0.014 248)` | `#B5BFC9` | `--color-rule` |
+| Rule 2 (Firm Bar) | `oklch(26% 0.022 250)` | `#1D2630` | `--color-rule-2` |
+| Accent (Clinical Cobalt-Slate) | `oklch(42% 0.155 255)` | `#1B4EA6` | `--color-accent` |
+| On Accent | `oklch(99% 0.003 250)` | `#FBFCFE` | `--color-accent-ink` |
+| Accent Soft | `oklch(42% 0.155 255 / 0.09)` | — | `--color-accent-soft` |
+| Field (Dark Colophon Ink) | `oklch(17% 0.024 250)` | `#0D1219` | `--color-field` |
+| Field Ink | `oklch(96% 0.006 248)` | `#F1F3F6` | `--color-field-ink` |
+| Mark (Signal Vermilion) | `oklch(54.5% 0.215 29)` | `#D42318` | `--color-mark` |
+| Mark Text (Small Text) | `oklch(45.5% 0.195 29)` | `#B11F13` | `--color-mark-text` |
+| Health (Status) | `oklch(49% 0.14 152)` | `#15803D` | `--color-health` |
+| Focus Ring | `oklch(45.5% 0.195 29)` | `#B11F13` | `--color-focus` |
 
 **Color Notes:** Authoritative values live in `shared.css` (`:root` and `[data-theme="dark"]`). Root page stylesheets (`index.css`, `blog.css`) must reference tokens only (`lint-css.js` enforces zero literal colours outside `shared.css`).
 
 ### Typography
 
-- **Display / Heading Font:** `var(--font-display)` — `"Radio Canada Big", "Sarabun", ui-sans-serif, system-ui, sans-serif`
+- **Display / Structural Font:** `var(--font-display)` — `"Radio Canada Big", "Sarabun", ui-sans-serif, system-ui, sans-serif`
+- **Editorial Serif Font:** `var(--font-serif)` — `"Newsreader", "Sarabun", Georgia, ui-serif, serif`
 - **Body / UI Font:** `var(--font-body)` — `"Radio Canada", "Sarabun", ui-sans-serif, system-ui, sans-serif`
 - **Thai Prose Font:** `var(--font-thai)` — `"Sarabun", "Radio Canada", system-ui, sans-serif`
 - **Mood:** medical, clean, accessible, editorial, trustworthy
@@ -63,14 +65,14 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 | `--space-2xl` | `48px` / `3rem` | Section margins |
 | `--space-3xl` | `64px` / `4rem` | Hero padding |
 
-### Shadow Depths
+### Elevation & Rules
 
-| Level | Value | Usage |
+| Token | Value | Usage |
 |-------|-------|-------|
-| `--shadow-sm` | `0 1px 2px rgba(0,0,0,0.05)` | Subtle lift |
-| `--shadow-md` | `0 4px 6px rgba(0,0,0,0.1)` | Cards, buttons |
-| `--shadow-lg` | `0 10px 15px rgba(0,0,0,0.1)` | Modals, dropdowns |
-| `--shadow-xl` | `0 20px 25px rgba(0,0,0,0.15)` | Hero images, featured cards |
+| `--rule-hair` | `1px` | Hairline row and sheet divisions |
+| `--rule-bar` | `2px` | Firm header bars, active needles, Key Clinical Points top rule |
+| `--shadow-sm` / `--shadow-hover` | `none` | Flat Almanac surfaces (no drop shadows on cards) |
+| `--shadow-lg` | `0 12px 32px oklch(16% 0.03 225 / 0.12)` | Native `<dialog>` modals only |
 
 ---
 
@@ -79,31 +81,29 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 ### Buttons
 
 ```css
-/* Primary Button */
+/* Primary Button (Signal Vermilion) */
 .btn-primary {
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
-  border: 1px solid var(--color-accent);
+  background: var(--color-mark);
+  color: var(--color-mark-ink);
+  border: 1px solid var(--color-mark);
   padding: var(--space-xs) var(--space-md);
   border-radius: var(--radius);
   font-weight: 600;
   transition: background-color var(--dur-short) var(--ease-out),
-    border-color var(--dur-short) var(--ease-out),
-    transform var(--dur-micro) var(--ease-out);
+    border-color var(--dur-short) var(--ease-out);
   cursor: pointer;
 }
 
 .btn-primary:hover {
-  background: var(--color-accent-hover);
-  border-color: var(--color-accent-hover);
-  transform: translateY(-1px);
+  background: var(--color-mark-hover);
+  border-color: var(--color-mark-hover);
 }
 
 /* Secondary Button */
 .btn-secondary {
-  background: var(--color-card);
+  background: var(--color-sheet);
   color: var(--color-ink);
-  border: 1px solid var(--color-rule);
+  border: 1px solid var(--color-rule-2);
   padding: var(--space-xs) var(--space-md);
   border-radius: var(--radius);
   font-weight: 500;
@@ -114,25 +114,20 @@ Token files are master-level only; `--page` overrides do not emit tokens.
 }
 ```
 
-### Cards
+### Cards (Printed Sheets)
 
 ```css
 .card {
-  background: var(--color-card);
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius-lg);
+  background: var(--color-sheet);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-top: var(--rule-bar) solid var(--color-ink);
+  border-radius: var(--radius-sm);
   padding: var(--space-lg);
-  box-shadow: var(--shadow-sm);
-  transition: border-color var(--dur-short) var(--ease-out),
-    box-shadow var(--dur-short) var(--ease-out),
-    transform var(--dur-short) var(--ease-out);
-  cursor: pointer;
+  transition: border-color var(--dur-short) var(--ease-out);
 }
 
 .card:hover {
-  border-color: var(--color-accent);
-  box-shadow: var(--shadow-hover);
-  transform: translateY(-2px);
+  border-top-color: var(--color-mark);
 }
 ```
 
@@ -198,17 +193,7 @@ dialog.modal {
 
 ## Motion
 
-**Stagger List** (Standard) — Trigger: load or scroll | Duration: 300-450ms | Easing: `back.out(1.4)`
-
-```js
-gsap.from('.grid-item', { opacity: 0, scale: 0.92, y: 16, duration: 0.4, stagger: { each: 0.06, from: 'start', grid: 'auto' }, ease: 'back.out(1.4)' });
-```
-
-**Framework notes:** grid: 'auto' lets GSAP infer rows/columns from a CSS grid layout for a natural wave stagger; Use matchMedia('(prefers-reduced-motion: reduce)') to skip non-essential motion and render the final state immediately
-
-- ✅ Combine with from: 'center' for a bento-grid layout to draw the eye inward first
-- ❌ Don't use back.out on dense data tables; the overshoot reads as sloppy on informational UI
-- ⚡ Group DOM writes; avoid interleaving layout reads (getBoundingClientRect) between staggered tweens
+CSS-only tactile instrument transitions (`--ease-out: cubic-bezier(0.2, 0.9, 0.2, 1)`), animating only `transform`, `opacity`, and colours (never `transition: all` or layout properties). All motion settles immediately under `prefers-reduced-motion: reduce`. No external GSAP dependency is bundled.
 
 ---
 
