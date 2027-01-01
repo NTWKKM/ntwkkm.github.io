@@ -11,7 +11,7 @@
 /* --- App shell --- */
 #app-container {
     display: grid;
-    grid-template-columns: 360px minmax(0, 1fr);
+    grid-template-columns: 320px minmax(0, 1fr);
     min-height: 100dvh;
 }
 
@@ -55,11 +55,21 @@
     position: fixed;
     inset: 0 auto 0 0;
     z-index: 60;
-    width: 360px;
+    width: 320px;
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
     height: 100dvh;
     border-right: 1px solid var(--border);
+}
+
+@media (min-width: 1440px) {
+    #app-container:not(.sidebar-hidden):not(.focus-mode) {
+        grid-template-columns: 350px minmax(0, 1fr);
+    }
+
+    .sidebar {
+        width: 350px;
+    }
 }
 
 .sidebar-header {
@@ -571,14 +581,27 @@ html:not(.js) .main-content {
 /* --- Article: Academic Printed Sheet on slate stock --- */
 .reader-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 780px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 780px);
+    justify-content: center;
+    gap: var(--s-6);
     padding: var(--s-8) var(--gutter) var(--s-16);
 }
 
 .article-view,
-.empty-state {
-    grid-column: 2;
+.empty-state,
+.reader-rail {
+    grid-column: 1;
     min-width: 0;
+}
+
+.reader-rail[hidden],
+.related-footer[hidden] {
+    display: none;
+}
+
+.reader-rail-inner {
+    display: grid;
+    gap: var(--s-5);
 }
 
 .article-view {
@@ -640,10 +663,23 @@ html:not(.js) .main-content {
     text-underline-offset: 3px;
 }
 
+.article-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-4);
+    padding-bottom: var(--s-4);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
 .article-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--s-1) var(--s-5);
+    align-items: center;
+    gap: var(--s-1) var(--s-4);
+    flex: 1 1 240px;
+    min-width: 0;
     font-size: var(--text-sm);
     color: var(--text-muted);
 }
@@ -834,7 +870,11 @@ html:not(.js) .main-content {
 }
 
 .pubmed-link {
-    margin-top: var(--s-8);
+    min-height: 34px;
+    padding: var(--s-1) var(--s-3);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    flex-shrink: 0;
 }
 
 .pubmed-link[hidden] {
@@ -843,7 +883,12 @@ html:not(.js) .main-content {
 
 /* --- Related papers --- */
 .related-papers-section {
-    margin-top: var(--s-12);
+    padding: var(--s-4) var(--s-5);
+    color: var(--color-ink);
+    background: var(--color-sheet);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-top: var(--rule-bar) solid var(--color-ink);
+    border-radius: var(--radius-sm);
     scroll-margin-top: 80px;
 }
 
@@ -853,24 +898,36 @@ html:not(.js) .main-content {
 
 .related-header {
     padding-bottom: var(--s-3);
-    font-size: var(--text-md);
-    border-bottom: 1px solid var(--text-main);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-ink);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
 .related-card {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: baseline;
-    gap: var(--s-4);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-1);
     width: 100%;
-    padding: var(--s-4) 0;
+    padding: var(--s-3) 0;
     text-align: left;
-    border-bottom: 1px solid var(--border);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.related-card:last-child {
+    border-bottom: 0;
+    padding-bottom: var(--s-1);
 }
 
 .related-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: var(--text-sm);
     font-weight: 500;
-    line-height: 1.4;
+    line-height: 1.38;
+    color: var(--color-ink);
 }
 
 .related-card:hover .related-title {
@@ -879,27 +936,117 @@ html:not(.js) .main-content {
     text-underline-offset: 3px;
 }
 
+.related-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s-1) var(--s-3);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+}
+
+.related-kind {
+    color: var(--accent-teal);
+    font-weight: 500;
+}
+
 .related-date {
     font-size: var(--text-xs);
     color: var(--text-muted);
     white-space: nowrap;
 }
 
+.related-footer {
+    margin-top: var(--s-2);
+    padding-top: var(--s-3);
+    border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.related-more-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-2);
+    width: 100%;
+    min-height: 36px;
+    padding: var(--s-1) var(--s-3);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--accent-teal);
+    background: var(--color-paper);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-sm);
+    transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+
+.related-more-btn:hover {
+    background: var(--color-paper-2);
+    border-color: var(--accent-teal-mark);
+}
+
 /* --- On this page --- */
 .toc-container {
     display: none;
+    gap: var(--s-1);
+    padding: 0 var(--s-1);
+}
+
+@media (min-width: 960px) {
+    #app-container.sidebar-hidden:not(.focus-mode) .reader-grid:has(> .reader-rail:not([hidden])) {
+        grid-template-columns: minmax(0, 760px) 292px;
+        align-items: start;
+        gap: var(--s-6);
+    }
+
+    #app-container.sidebar-hidden:not(.focus-mode) .reader-grid:has(> .reader-rail:not([hidden])) .reader-rail:not([hidden]) {
+        grid-column: 2;
+        align-self: stretch;
+    }
+
+    #app-container.sidebar-hidden:not(.focus-mode) .reader-grid:has(> .reader-rail:not([hidden])) .reader-rail-inner {
+        position: sticky;
+        top: 84px;
+        max-height: calc(100dvh - 100px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+    }
+
+    #app-container.sidebar-hidden:not(.focus-mode) .reader-grid:has(> .reader-rail:not([hidden])) .toc-container:not([hidden]) {
+        display: grid;
+    }
+}
+
+@media (min-width: 1200px) {
+    #app-container:not(.focus-mode) .reader-grid:has(> .reader-rail:not([hidden])) {
+        grid-template-columns: minmax(0, 740px) 280px;
+        align-items: start;
+        gap: var(--s-6);
+    }
+
+    #app-container:not(.focus-mode) .reader-grid:has(> .reader-rail:not([hidden])) .reader-rail:not([hidden]) {
+        grid-column: 2;
+        align-self: stretch;
+    }
+
+    #app-container:not(.focus-mode) .reader-grid:has(> .reader-rail:not([hidden])) .reader-rail-inner {
+        position: sticky;
+        top: 84px;
+        max-height: calc(100dvh - 100px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+    }
+
+    #app-container:not(.focus-mode) .reader-grid:has(> .reader-rail:not([hidden])) .toc-container:not([hidden]) {
+        display: grid;
+    }
 }
 
 @media (min-width: 1440px) {
-    .toc-container:not([hidden]) {
-        position: sticky;
-        top: 96px;
-        grid-column: 3;
-        display: grid;
-        align-self: start;
-        gap: var(--s-1);
-        width: 180px;
-        margin-left: var(--s-10);
+    #app-container:not(.focus-mode) .reader-grid:has(> .reader-rail:not([hidden])),
+    #app-container.sidebar-hidden:not(.focus-mode) .reader-grid:has(> .reader-rail:not([hidden])) {
+        grid-template-columns: minmax(0, 760px) 304px;
+        gap: var(--s-8);
     }
 }
 
@@ -1201,6 +1348,11 @@ html:not(.js) .main-content {
     .filter-tag {
         min-height: 36px;
     }
+
+    .pubmed-link,
+    .related-more-btn {
+        min-height: 44px;
+    }
 }
 
 @media (max-width: 640px) {
@@ -1254,7 +1406,8 @@ html:not(.js) .main-content {
     }
 
     .section-clinical-relevance,
-    .route-notice {
+    .route-notice,
+    .related-papers-section {
         border-color: CanvasText;
     }
 }
@@ -1401,6 +1554,7 @@ html:not(.js) .main-content {
     justify-content: center;
 }
 
+.container.focus-mode .reader-rail,
 .container.focus-mode .toc-container {
     display: none;
 }

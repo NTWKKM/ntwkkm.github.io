@@ -12,7 +12,7 @@ const chunkUrl = n => `./data/blog/research_chunk_${n}.json`;
 const MOBILE = window.matchMedia('(max-width: 899px)');
 const $ = id => document.getElementById(id);
 // Pure logic lives in reader-core.js so it can be unit tested.
-const { tokenize, scorePost, highlightText, inline, parseSummary, generateCitation } = readerCore;
+const { tokenize, scorePost, highlightText, inline, parseSummary, generateCitation, selectRelatedPapers } = readerCore;
 // Same text as the #empty-state paragraph in blog.html.
 const EMPTY_HINT = 'Choose from the list on the left to view full details.';
 
@@ -376,6 +376,7 @@ async function loadArticle(post, pushHistory = true, { keepNotice = false, direc
 
         container.innerHTML = createSkeletonUI(3, 'card');
         $('toc-container').hidden = true;
+        syncReaderRail();
         window.scrollTo(0, 0);
     };
 
@@ -437,6 +438,15 @@ function syncToCAriaCurrent() {
     });
 }
 
+function syncReaderRail() {
+    const rail = $('reader-rail');
+    if (!rail) return;
+    const articleHidden = $('article-view').hidden;
+    const tocHidden = $('toc-container').hidden;
+    const relHidden = $('related-papers').hidden;
+    rail.hidden = articleHidden || (tocHidden && relHidden);
+}
+
 function clearArticle() {
     state.currentId = null;
     if (tocObserver) { tocObserver.disconnect(); tocObserver = null; }
@@ -444,6 +454,10 @@ function clearArticle() {
     $('empty-state').hidden = false;
     $('article-view').hidden = true;
     $('toc-container').hidden = true;
+    $('related-papers').hidden = true;
+    const footer = $('related-footer');
+    if (footer) { footer.hidden = true; footer.innerHTML = ''; }
+    syncReaderRail();
     updateNavButtons();
     updateReadingProgress();
 }
@@ -452,11 +466,12 @@ function generateToC() {
     if (tocObserver) { tocObserver.disconnect(); tocObserver = null; }
     const toc = $('toc-container');
     const headers = document.querySelectorAll('#formatted-summary-container .sec-header');
-    if (headers.length < 2) { toc.hidden = true; return; }
+    if (headers.length < 2) { toc.hidden = true; syncReaderRail(); return; }
     headers.forEach((h) => { h.setAttribute('tabindex', '-1'); });
     $('toc-list').innerHTML = Array.from(headers)
         .map(h => `<a class="toc-link" href="#${h.id}">${escapeHTML(h.textContent)}</a>`).join('');
     toc.hidden = false;
+    syncReaderRail();
 
     const links = Array.from(document.querySelectorAll('#toc-list .toc-link'));
     if (supportsScrollTargetGroup) {
@@ -496,24 +511,35 @@ function generateToC() {
 
 /** Papers that share the most tags and specialties with the open one. */
 function renderRelated(current) {
-    const tags = new Set(current.tags.map(t => t.toLowerCase()));
-    const scored = [];
-    for (const post of state.posts) {
-        if (post.id === current.id) continue;
-        let score = 0;
-        post.tags.forEach((t) => { if (tags.has(t.toLowerCase())) score += 2; });
-        post.spec.forEach((i) => { if (current.spec.includes(i)) score += 1; });
-        if (score >= 2) scored.push({ post, score });
-    }
-    scored.sort((a, b) => b.score - a.score);
-    const top = scored.slice(0, 3);
+    const top = selectRelatedPapers(current, state.posts, 5);
 
     $('related-papers').hidden = top.length === 0;
-    $('related-grid').innerHTML = top.map(({ post }) => `
+    $('related-grid').innerHTML = top.map(({ post }) => {
+        const kindLabel = post.design !== -1 && state.designs[post.design]
+            ? state.designs[post.design].label
+            : (post.spec && post.spec.length > 0 && state.specialties[post.spec[0]] ? state.specialties[post.spec[0]].label : '');
+        const kindHTML = kindLabel ? `<span class="related-kind">${escapeHTML(kindLabel)}</span>` : '';
+        return `
         <button type="button" class="related-card" data-id="${escapeHTML(post.id)}">
             <span class="related-title">${escapeHTML(post.title)}</span>
-            <span class="related-date mono">${escapeHTML(post.date)}</span>
-        </button>`).join('');
+            <span class="related-meta">${kindHTML}<span class="related-date mono">${escapeHTML(post.date)}</span></span>
+        </button>`;
+    }).join('');
+
+    const footer = $('related-footer');
+    if (footer) {
+        const primarySpec = current.spec && current.spec.length > 0 ? current.spec[0] : -1;
+        const specEntry = primarySpec !== -1 ? state.specialties[primarySpec] : null;
+        if (top.length > 0 && specEntry) {
+            footer.hidden = false;
+            footer.innerHTML = `<button type="button" class="related-more-btn" data-related-spec="${primarySpec}"><span>More in ${escapeHTML(specEntry.label)}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>`;
+        } else {
+            footer.hidden = true;
+            footer.innerHTML = '';
+        }
+    }
+
+    syncReaderRail();
 }
 
 function navigateArticle(direction) {
@@ -853,6 +879,16 @@ function setupEventListeners() {
         if (item) {
             const post = state.byId.get(item.dataset.id);
             if (post) loadArticle(post);
+            return;
+        }
+        const moreSpec = e.target.closest('[data-related-spec]');
+        if (moreSpec) {
+            state.specs = new Set([Number(moreSpec.dataset.relatedSpec)]);
+            state.design = -1;
+            state.query = '';
+            search.value = '';
+            onFiltersChanged();
+            if (MOBILE.matches || $('app-container').classList.contains('sidebar-hidden')) openSidebar();
             return;
         }
         const spec = e.target.closest('[data-spec]');

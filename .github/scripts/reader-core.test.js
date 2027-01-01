@@ -1,7 +1,7 @@
 // Run with: node --test ".github/scripts/*.test.js"
 const test = require('node:test');
 const assert = require('node:assert');
-const { tokenize, scorePost, highlightText, inline, parseSummary, generateCitation } = require('../../reader-core.js');
+const { tokenize, scorePost, highlightText, inline, parseSummary, generateCitation, selectRelatedPapers } = require('../../reader-core.js');
 
 const paper = (title, extra = '') => ({ titleLc: title.toLowerCase(), hay: `${title} ${extra}`.toLowerCase() });
 
@@ -58,4 +58,76 @@ test('citations carry title and PMID only, in each format', () => {
     assert.match(generateCitation(post, 'bibtex', now), /^@misc\{pmid123,\n {2}title = \{A trial of X\},/);
     assert.match(generateCitation(post, 'apa', now), /^A trial of X\. \(n\.d\.\)\. PubMed\. PMID 123\. Retrieved 13 Nov 2026, from /);
     assert.match(generateCitation({ ...post, pmid: '' }, 'vancouver', now), /blog\.html\?id=abcdef12-3456/);
+});
+
+test('selectRelatedPapers ranks tag matches ahead of specialty-only and caps at limit', () => {
+    const current = { id: 'curr', tags: ['Sepsis', 'ICU'], spec: [1], ts: 100 };
+    const posts = [
+        current,
+        { id: 'spec-only-new', tags: [], spec: [1], ts: 900 },
+        { id: 'two-tags', tags: ['sepsis', 'icu'], spec: [], ts: 200 },
+        { id: 'one-tag-spec', tags: ['sepsis'], spec: [1], ts: 300 },
+        { id: 'one-tag-old', tags: ['icu'], spec: [], ts: 150 },
+        { id: 'one-tag-new', tags: ['ICU'], spec: [], ts: 500 },
+        { id: 'two-tags-new', tags: ['Sepsis', 'icu'], spec: [], ts: 400 },
+        { id: 'two-tags-spec', tags: ['sepsis', 'icu'], spec: [1], ts: 100 },
+    ];
+    const results = selectRelatedPapers(current, posts, 5);
+    assert.strictEqual(results.length, 5);
+    assert.deepStrictEqual(
+        results.map(r => r.post.id),
+        ['two-tags-spec', 'two-tags-new', 'two-tags', 'one-tag-spec', 'one-tag-new']
+    );
+    assert.ok(results.every(r => r.isBackfill === false));
+});
+
+test('selectRelatedPapers backfills with newest same-specialty papers when tag overlap yields fewer than 5', () => {
+    const current = { id: 'curr', tags: ['Sepsis'], spec: [2], ts: 100 };
+    const posts = [
+        current,
+        { id: 'tag-hit', tags: ['sepsis'], spec: [], ts: 50 },
+        { id: 'spec-1', tags: ['other'], spec: [2], ts: 100 },
+        { id: 'spec-2', tags: ['other'], spec: [2], ts: 500 },
+        { id: 'spec-3', tags: [], spec: [2], ts: 300 },
+        { id: 'spec-4', tags: [], spec: [2], ts: 400 },
+        { id: 'spec-5', tags: [], spec: [2], ts: 200 },
+        { id: 'unrelated', tags: ['cardio'], spec: [9], ts: 999 },
+    ];
+    const withTag = selectRelatedPapers(current, posts, 5);
+    assert.deepStrictEqual(
+        withTag.map(r => ({ id: r.post.id, isBackfill: r.isBackfill })),
+        [
+            { id: 'tag-hit', isBackfill: false },
+            { id: 'spec-2', isBackfill: true },
+            { id: 'spec-4', isBackfill: true },
+            { id: 'spec-3', isBackfill: true },
+            { id: 'spec-5', isBackfill: true },
+        ]
+    );
+
+    const zeroTag = selectRelatedPapers({ id: 'curr', tags: [], spec: [2] }, posts, 5);
+    assert.deepStrictEqual(
+        zeroTag.map(r => ({ id: r.post.id, isBackfill: r.isBackfill })),
+        [
+            { id: 'spec-2', isBackfill: true },
+            { id: 'spec-4', isBackfill: true },
+            { id: 'spec-3', isBackfill: true },
+            { id: 'spec-5', isBackfill: true },
+            { id: 'spec-1', isBackfill: true },
+        ]
+    );
+});
+
+test('selectRelatedPapers excludes current.id and returns [] when neither tags nor specialties overlap', () => {
+    const current = { id: 'curr', tags: ['Sepsis'], spec: [1] };
+    assert.deepStrictEqual(selectRelatedPapers(current, [current], 5), []);
+    assert.deepStrictEqual(
+        selectRelatedPapers(current, [
+            current,
+            { id: 'other', tags: ['Stroke'], spec: [3], ts: 500 },
+        ], 5),
+        []
+    );
+    assert.deepStrictEqual(selectRelatedPapers(null, [current], 5), []);
+    assert.deepStrictEqual(selectRelatedPapers(current, [current], 0), []);
 });

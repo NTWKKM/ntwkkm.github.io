@@ -86,13 +86,33 @@ const fs = require('fs');
                 if (count('.article-list-item') === 0) found.push('reader: the paper list is empty');
                 if (count('.research-section') === 0) found.push('reader: the open paper has no summary sections');
                 if (!document.getElementById('post-title').textContent.trim()) found.push('reader: the paper has no title');
+                const postLink = document.getElementById('post-link');
+                if (!postLink || !postLink.closest('.article-meta-bar')) {
+                    found.push('reader: #post-link must be inside .article-meta-bar');
+                }
+                if (window.innerWidth >= 1440) {
+                    const rail = document.getElementById('reader-rail');
+                    const article = document.getElementById('article-view');
+                    if (!rail || rail.hidden) {
+                        found.push('reader: #reader-rail must be visible at >= 1440px');
+                    } else if (article) {
+                        const railBox = rail.getBoundingClientRect();
+                        const articleBox = article.getBoundingClientRect();
+                        if (railBox.width === 0 || railBox.left < articleBox.right - 2) {
+                            found.push('reader: #reader-rail must sit to the right of #article-view at >= 1440px');
+                        }
+                        if (railBox.height + 1 < articleBox.height) {
+                            found.push('reader: #reader-rail must stretch to match #article-view height for sticky scrolling');
+                        }
+                    }
+                }
             } else {
                 if (count('.paper-card') === 0) found.push('home: no papers rendered');
                 if (count('.project-card') === 0) found.push('home: no tools rendered');
             }
             if (count('.error-state') > 0) found.push('an error state is showing');
             const width = document.documentElement.clientWidth;
-            document.querySelectorAll('main, main section, .masthead-inner, .site-footer, .article-view').forEach((el) => {
+            document.querySelectorAll('main, main section, .masthead-inner, .site-footer, .article-view, .reader-rail, .article-meta-bar').forEach((el) => {
                 const box = el.getBoundingClientRect();
                 if (box.width && box.right > width + 1) {
                     found.push(`${el.id || el.className} runs ${Math.round(box.right - width)}px past the viewport`);

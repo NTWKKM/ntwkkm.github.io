@@ -97,7 +97,47 @@ const readerCore = (() => {
         }
     }
 
-    return { tokenize, scorePost, highlightText, inline, parseSummary, generateCitation };
+    /**
+     * Rank related papers for the currently open article.
+     * Tag matches contribute +2 and specialty matches contribute +1.
+     * Primary matches (score >= 2) are ordered by score then recency (ts);
+     * specialty-only matches (score === 1) backfill up to `limit` by recency.
+     * @param {{ id: string, tags?: string[], spec?: number[] }} current
+     * @param {Array<{ id: string, tags?: string[], spec?: number[], ts?: number }>} posts
+     * @param {number} [limit=5]
+     * @returns {Array<{ post: object, score: number, isBackfill: boolean }>}
+     */
+    function selectRelatedPapers(current, posts, limit = 5) {
+        if (!current || !Array.isArray(posts) || limit <= 0) return [];
+        const tags = new Set((current.tags || []).map(t => String(t).toLowerCase()));
+        const specs = new Set(current.spec || []);
+        const primary = [];
+        const backfill = [];
+
+        for (const post of posts) {
+            if (post.id === current.id) continue;
+            let score = 0;
+            for (const t of post.tags || []) {
+                if (tags.has(String(t).toLowerCase())) score += 2;
+            }
+            for (const i of post.spec || []) {
+                if (specs.has(i)) score += 1;
+            }
+            if (score >= 2) primary.push({ post, score });
+            else if (score === 1) backfill.push({ post, score });
+        }
+
+        primary.sort((a, b) => (b.score - a.score) || ((b.post.ts || 0) - (a.post.ts || 0)));
+        const selected = primary.slice(0, limit);
+        if (selected.length < limit && backfill.length) {
+            backfill.sort((a, b) => (b.post.ts || 0) - (a.post.ts || 0));
+            selected.push(...backfill.slice(0, limit - selected.length));
+        }
+
+        return selected.slice(0, limit).map(({ post, score }) => ({ post, score, isBackfill: score < 2 }));
+    }
+
+    return { tokenize, scorePost, highlightText, inline, parseSummary, generateCitation, selectRelatedPapers };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = readerCore;
