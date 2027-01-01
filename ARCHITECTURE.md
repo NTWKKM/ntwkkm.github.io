@@ -307,7 +307,7 @@ All JSON data is escaped (`escapeHTML`) or protocol-checked (`sanitizeURL`) befo
 
 - **Interactive Almanac Stage Hero (`#hero-section`):** `5fr 7fr` grid pairing `h1#hero-title` and CTAs with `#hero-workbench` (keyboard-accessible `Latest dispatch` / `Quick workbench` switcher and 3-cell tabular telemetry strip).
 - **Research Almanac (`#papers-section`):** Streamlined `.papers-head-bar` combining async `#specialty-jump-bar` (`data/blog/index.json`) and `#papers-pager` directly above the native CSS `scroll-snap` horizontal track (`#paper-container`, 6 Printed Sheet cards per page; headings `sr-only`).
-- **Clinical Systems & Tools Workbench (`#works-section`):** Recessed `--color-paper-2` band with `sr-only` heading, 5-category WAI-ARIA `#works-tabs` linked to `#projects-container[role="tabpanel"]`, and a unified balanced 3-column Printed Almanac Sheet (`.almanac-sheet`: `6 : 7 : 6` rows across `Clinical & ER`, `Simulators & stats`, `Agent skills`, `Knowledge & notes`, and `Utilities & lab`).
+- **Clinical Systems & Tools Workbench (`#works-section`):** Recessed `--color-paper-2` band with `sr-only` heading, 5-category WAI-ARIA `#works-tabs` linked to `#projects-container[role="tabpanel"]`, and a unified balanced 3-column Printed Almanac Sheet (`.almanac-sheet`: `6 : 6 : 7` rows across `Clinical & ER`, `Utilities & lab`, `Agent skills`, `Knowledge & notes`, and `Simulators & stats`).
 
 ## Research Reader (blog.html)
 

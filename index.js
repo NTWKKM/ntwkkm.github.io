@@ -713,11 +713,11 @@ async function fetchProjects() {
     allProjects = projects;
     updateWorkbenchTools(projects);
 
-    // Balanced 3-column Printed Almanac Sheet (6 : 7 : 6 rows across 5 categories).
+    // Balanced 3-column Printed Almanac Sheet (6 : 6 : 7 rows across 5 categories).
     const COLUMN_LAYOUT = [
         ['Clinical & ER'],
-        ['Simulators & stats', 'Agent skills'],
-        ['Knowledge & notes', 'Utilities & lab'],
+        ['Utilities & lab', 'Agent skills'],
+        ['Knowledge & notes', 'Simulators & stats'],
     ];
     const groups = new Map();
     projects.forEach((project) => {
