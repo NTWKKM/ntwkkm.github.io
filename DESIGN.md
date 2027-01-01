@@ -10,7 +10,7 @@ This document is the **core design guideline** for any AI agent or developer cha
 
 - **Tactile Clinical Almanac & Workbench (Slate Stock + Printed Sheet + Signal Vermilion)**: cool slate reference stock (`--color-paper`), recessed workbench band (`--color-paper-2`), crisp pale printed sheets (`--color-sheet`), two rule weights (`--rule-hair: 1px`, `--rule-bar: 2px`), sharp 2px instrument corners, deep archival ink (`--color-ink`), clinical cobalt-slate secondary metadata (`--color-accent`), and signal vermilion (`--color-mark`) strictly as the brand mark, primary CTA, active needle, and primary schematic trace.
 - **Stage Hero & Signature Workbench**: above-the-fold `5fr 7fr` Stage Hero pairing the display heading with `#hero-workbench`, an interactive Printed Sheet switching between `Latest dispatch` (live paper + Thai note + cycle control) and `Quick workbench` (1-click ER bedside tools + `⌘K`), grounded by a 3-cell tabular telemetry strip.
-- **Editorial Research & SVG Clinical Schematics**: `#papers-section` pairs a live `#specialty-jump-bar` (`data/blog/index.json`) and `#lead-paper-sheet` with the 6-card paged ledger; `#works-section` sits on `--color-paper-2` with a 5-card pure-code **SVG Clinical Schematics Bento** (`#flagship-bento`) over the complete 5-category Almanac reference directory.
+- **Streamlined Research & Balanced 3-Column Directory**: `#papers-section` opens directly with `.papers-head-bar` (`#specialty-jump-bar` + `#papers-pager`, headings visually hidden) above the 6-card paged ledger; `#works-section` sits on `--color-paper-2` with `#works-tabs` above a single unified 3-column Printed Almanac Sheet (`.almanac-sheet`, `6 : 7 : 6` rows across `Clinical & ER`, `Simulators & stats`, `Agent skills`, `Knowledge & notes`, and `Utilities & lab`).
 - **Academic Printed Sheet Reader**: `blog.html` frames `article.article-view` on `--color-sheet` with a `2px` `--color-ink` top rule, `Newsreader` serif title, and a vermilion-ruled **Key Clinical Points** callout box for `.section-clinical-relevance`.
 - **Accessible motion & dark mode**: GPU-only transitions (`transform`, `opacity`, colour — never `transition: all` or layout properties); full `prefers-reduced-motion: reduce` fallback; re-derived obsidian stock & charcoal sheet dark mode (`[data-theme="dark"]`).
 
@@ -75,8 +75,8 @@ Re-derived in `[data-theme="dark"]` as obsidian stock (`oklch(14.5% 0.016 252)`)
 ### 4.2. Navigation & Masthead
 
 - **Homepage nav**: sticky slate frosted header (`64px`, `--color-glass`, `backdrop-filter: blur(10px)`, `1px` `--color-rule-2` bottom rule): left wordmark with vermilion square mark (`.wordmark--line`), right controls (`Search ⌘K`, `Research Blog`, `#theme-toggle`, GitHub).
-- **Papers**: `#specialty-jump-bar` (async counts from `data/blog/index.json`), `#lead-paper-sheet` (auto-hidden when filtering), `.papers-toolbar`, and 6-card paged track (`.paper-card` on `--color-sheet` with `2px` `--color-rule-2` top bar).
-- **Tools**: `#works-section` sits on `--color-paper-2` with visible `#works-title`/`#works-meta`, 5-category underline `#works-tabs` (`role="tablist"` linked to `#projects-container[role="tabpanel"]`), `#flagship-bento` (5 pure-code SVG clinical schematics), and `.almanac-directory`.
+- **Papers**: `.papers-head-bar` pairs `#specialty-jump-bar` (async counts from `data/blog/index.json`) with `#papers-pager` directly above the 6-card paged track (`.paper-card` on `--color-sheet` with `2px` `--color-rule-2` top bar). Headings remain `sr-only`.
+- **Tools**: `#works-section` sits on `--color-paper-2` with `sr-only` heading, 5-category underline `#works-tabs` (`role="tablist"` linked to `#projects-container[role="tabpanel"]`), and the unified **3-column Printed Almanac Sheet** (`.almanac-sheet`, `6 : 7 : 6` rows).
 - **Reader** (`blog.html`): slate sidebar (`--color-paper-2`) and Academic Printed Sheet (`article.article-view` on `--color-sheet`, `2px` `--color-ink` top rule, `Newsreader` title, vermilion-ruled **Key Clinical Points** box).
 - **Favicons / PWA icons**: signal vermilion SVG favicon (`#D9241B` rounded square, `#F8FAFC` letter); `manifest.json` background and theme colours match `--color-paper` (`#DEE4EC`).
 
@@ -103,7 +103,7 @@ Re-derived in `[data-theme="dark"]` as obsidian stock (`oklch(14.5% 0.016 252)`)
 - **Universal Command Palette (`⌘K` / `Ctrl+K`)**: Native `<dialog closedby="any">` (`shared.js`).
 - **12-Column Architectural Grid Blueprint (`G`)**: Non-interactive overlay (`.swiss-grid-overlay`).
 - **Interactive Stage Hero Workbench (`#hero-workbench`)**: Keyboard-accessible 2-tab switcher (`ArrowLeft`/`ArrowRight`/`Home`/`End`) between `Latest dispatch` (with `1 / 12 Next paper` cycling) and `Quick workbench` (4 bedside ER tools + `⌘K`).
-- **Homepage Navigation & Discovery**: Top `2px` `.page-progress-bar`, desktop `.section-rail` (`01`–`04`, flips `.is-on-field` only on `#close-section`), `#papers-section` filter + `#paper-spotlight`, and `#works-section` category tabs filtering both `#flagship-bento` and `.almanac-directory`.
+- **Homepage Navigation & Discovery**: Top `2px` `.page-progress-bar`, desktop `.section-rail` (`01`–`04`, flips `.is-on-field` only on `#close-section`), `#paper-spotlight` preview dialog, and `#works-section` category tabs filtering `.project-group` / `.almanac-col` rows across the 3-column sheet.
 - **Research Reader Power Controls**: Local-first bookmarks (`ntwkkm_saved_papers`, `B`), Focus Mode (`F`, collapses sidebar grid column cleanly), and Random Paper (`R`).
 
 ---

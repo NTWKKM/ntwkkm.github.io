@@ -2,42 +2,42 @@
   {
     "title": "ER Standing Order Hub",
     "desc": "Emergency standing orders & clinical protocols.",
-    "category": "Clinical tools",
+    "category": "Clinical & ER",
     "icon": "clipboard",
     "url": "https://ntwkkm.github.io/er-hub/"
   },
   {
     "title": "ER-PED Workstation",
     "desc": "Pediatric emergency calculator workstation.",
-    "category": "Clinical tools",
+    "category": "Clinical & ER",
     "icon": "stethoscope",
     "url": "https://ntwkkm.github.io/er-ped/"
   },
   {
     "title": "ER Ortho Atlas",
     "desc": "Offline-first ER orthopedic trauma atlas with SVG schematics & X-ray films.",
-    "category": "Clinical tools",
+    "category": "Clinical & ER",
     "icon": "layers",
     "url": "https://ntwkkm.github.io/erortho/"
   },
   {
     "title": "Acetaminophen Tox",
     "desc": "Interactive nomogram & protocol.",
-    "category": "Clinical tools",
+    "category": "Clinical & ER",
     "icon": "pill",
     "url": "https://acetatox.netlify.app/"
   },
   {
     "title": "MNRH Refer",
     "desc": "Inter-hospital referral system.",
-    "category": "Clinical tools",
+    "category": "Clinical & ER",
     "icon": "ambulance",
     "url": "https://mnrhrefer.vercel.app/"
   },
   {
     "title": "Stroke Protocol V1",
     "desc": "Archive version of rtPA tools.",
-    "category": "Clinical tools",
+    "category": "Clinical & ER",
     "icon": "clock",
     "status": "Archived",
     "url": "https://rtpamnrh.vercel.app/"
@@ -45,28 +45,28 @@
   {
     "title": "VentSim",
     "desc": "Mechanical ventilator simulator.",
-    "category": "Simulators",
+    "category": "Simulators & stats",
     "icon": "lungs",
     "url": "https://ventsim.vercel.app/"
   },
   {
     "title": "Shock Sim",
     "desc": "Hemodynamic changes visualizer.",
-    "category": "Simulators",
+    "category": "Simulators & stats",
     "icon": "pulse",
     "url": "https://shocksimulation.vercel.app/"
   },
   {
     "title": "Medical Stat Tool",
     "desc": "Interactive Shiny application for medical statistics and clinical research.",
-    "category": "Research & statistics",
+    "category": "Simulators & stats",
     "icon": "chart",
     "url": "https://ntwkkm-shinystat.hf.space/"
   },
   {
     "title": "Med Statistics",
     "desc": "Easy online calculator for medical stats.",
-    "category": "Research & statistics",
+    "category": "Simulators & stats",
     "icon": "calculator",
     "url": "https://medstat.app/"
   },
@@ -94,21 +94,21 @@
   {
     "title": "NTW Relay",
     "desc": "Cross-device clipboard & file handoff workspace with QR pickup.",
-    "category": "Knowledge & notes",
+    "category": "Utilities & lab",
     "icon": "relay",
     "url": "https://ntwkkm.github.io/relay/"
   },
   {
     "title": "Plumb_Line",
     "desc": "Automatic horizon leveling, clean cropping & photo framing utility.",
-    "category": "Knowledge & notes",
+    "category": "Utilities & lab",
     "icon": "crop",
     "url": "https://ntwkkm.github.io/plumbline/"
   },
   {
     "title": "hello_world",
     "desc": "Interactive pixel world where your character shifts form across zones.",
-    "category": "Knowledge & notes",
+    "category": "Utilities & lab",
     "icon": "gamepad",
     "url": "https://ntwkkm.github.io/hello_world/"
   },

@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — NTWKKM Personal Website
 
-**Last Updated:** 2026-12-31
+**Last Updated:** 2027-01-01
 
 ## Overview
 
@@ -306,8 +306,8 @@ All JSON data is escaped (`escapeHTML`) or protocol-checked (`sanitizeURL`) befo
 ## Homepage (index.html)
 
 - **Interactive Almanac Stage Hero (`#hero-section`):** `5fr 7fr` grid pairing `h1#hero-title` and CTAs with `#hero-workbench` (keyboard-accessible `Latest dispatch` / `Quick workbench` switcher and 3-cell tabular telemetry strip).
-- **Research Almanac (`#papers-section`):** Async `#specialty-jump-bar` from `data/blog/index.json`, `#lead-paper-sheet` (auto-hidden when filtering), `.papers-toolbar` (hidden if `papers.json` fails to load), and native CSS `scroll-snap` horizontal track (`#paper-container`, 6 Printed Sheet cards per page).
-- **Clinical Systems & Tools Workbench (`#works-section`):** Recessed `--color-paper-2` band with `#works-title`, `#works-meta`, 5-category WAI-ARIA `#works-tabs` linked to `#projects-container[role="tabpanel"]`, **Flagship SVG Clinical Schematics Bento** (`#flagship-bento`), and categorized hairline `.almanac-directory`.
+- **Research Almanac (`#papers-section`):** Streamlined `.papers-head-bar` combining async `#specialty-jump-bar` (`data/blog/index.json`) and `#papers-pager` directly above the native CSS `scroll-snap` horizontal track (`#paper-container`, 6 Printed Sheet cards per page; headings `sr-only`).
+- **Clinical Systems & Tools Workbench (`#works-section`):** Recessed `--color-paper-2` band with `sr-only` heading, 5-category WAI-ARIA `#works-tabs` linked to `#projects-container[role="tabpanel"]`, and a unified balanced 3-column Printed Almanac Sheet (`.almanac-sheet`: `6 : 7 : 6` rows across `Clinical & ER`, `Simulators & stats`, `Agent skills`, `Knowledge & notes`, and `Utilities & lab`).
 
 ## Research Reader (blog.html)
 
