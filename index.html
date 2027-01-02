@@ -112,8 +112,9 @@
                     <div id="panel-dispatch" class="workbench-panel" role="tabpanel" aria-labelledby="tab-dispatch">
                         <div class="dispatch-meta">
                             <time id="dispatch-date" class="dispatch-date mono">Latest</time>
-                            <span id="dispatch-pmid" class="dispatch-pmid mono"></span>
+                            <span id="dispatch-journal" class="dispatch-journal" hidden></span>
                             <span id="dispatch-design" class="dispatch-design" hidden></span>
+                            <span id="dispatch-pmid" class="dispatch-pmid mono"></span>
                         </div>
                         <a href="blog.html" id="dispatch-title" class="dispatch-title">Loading latest emergency medicine dispatch</a>
                         <p id="dispatch-comment" class="dispatch-comment thai-text" lang="th"></p>
@@ -221,6 +222,8 @@
         <div class="spotlight-header">
             <div class="spotlight-meta">
                 <time id="spotlight-date" class="mono"></time>
+                <span id="spotlight-journal" class="spotlight-journal" hidden></span>
+                <span id="spotlight-design" class="spotlight-design" hidden></span>
                 <span id="spotlight-pmid" class="mono"></span>
             </div>
             <button type="button" class="icon-btn" id="spotlight-close-btn" aria-label="Close paper spotlight">

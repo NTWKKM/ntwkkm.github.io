@@ -131,3 +131,47 @@ test('selectRelatedPapers excludes current.id and returns [] when neither tags n
     assert.deepStrictEqual(selectRelatedPapers(null, [current], 5), []);
     assert.deepStrictEqual(selectRelatedPapers(current, [current], 0), []);
 });
+
+test('citations include authors, journal, year and DOI when present, and parseSummary hides embedded Source line', () => {
+    const now = new Date(2026, 10, 13, 12);
+    const enriched = {
+        id: 'id-99',
+        title: 'Early norepinephrine in septic shock.',
+        pmid: '43261000',
+        authors: 'Permpikul C et al.',
+        journal: 'Am J Respir Crit Care Med',
+        year: '2026',
+        doi: '10.1164/rccm.202601-001OC',
+    };
+    assert.strictEqual(
+        generateCitation(enriched, 'vancouver', now),
+        'Permpikul C et al. Early norepinephrine in septic shock. Am J Respir Crit Care Med. 2026. doi:10.1164/rccm.202601-001OC. PubMed PMID: 43261000. Available from: https://pubmed.ncbi.nlm.nih.gov/43261000/ [cited 13 Nov 2026].'
+    );
+    assert.strictEqual(
+        generateCitation(enriched, 'apa', now),
+        'Permpikul C et al. (2026). Early norepinephrine in septic shock. Am J Respir Crit Care Med. PMID 43261000. https://doi.org/10.1164/rccm.202601-001OC'
+    );
+    assert.match(generateCitation(enriched, 'bibtex', now), /^@article\{pmid43261000,[\s\S]*author = \{Permpikul C and others\},[\s\S]*journal = \{Am J Respir Crit Care Med\},[\s\S]*year = \{2026\},[\s\S]*doi = \{10\.1164\/rccm\.202601-001OC\}/);
+    assert.strictEqual(
+        generateCitation(enriched, 'markdown', now),
+        'Permpikul C et al. (2026) [Early norepinephrine in septic shock](https://pubmed.ncbi.nlm.nih.gov/43261000/), *Am J Respir Crit Care Med* (PMID 43261000), doi:10.1164/rccm.202601-001OC'
+    );
+
+    const sections = parseSummary([
+        '- **วัตถุประสงค์:** ประเมินผล',
+        '- **Clinical Relevance:** ลด shock',
+        '- **Source:** Permpikul C et al. | Am J Respir Crit Care Med (2026) | DOI: 10.1164/rccm.202601-001OC',
+    ].join('\n'));
+    assert.deepStrictEqual(sections.map(s => s.title), ['Objective', 'Clinical relevance']);
+});
+
+test('selectRelatedPapers ignores corpus-wide generic tags like Emergency Medicine', () => {
+    const current = { id: 'curr', tags: ['Emergency Medicine', 'Ketamine'], spec: [6], ts: 500 };
+    const posts = [
+        current,
+        { id: 'generic-only', tags: ['Emergency Medicine'], spec: [1], ts: 999 },
+        { id: 'specific-hit', tags: ['Emergency', 'Ketamine'], spec: [6], ts: 200 },
+    ];
+    const results = selectRelatedPapers(current, posts, 5);
+    assert.deepStrictEqual(results.map(r => r.post.id), ['specific-hit']);
+});

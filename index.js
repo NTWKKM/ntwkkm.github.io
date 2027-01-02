@@ -305,6 +305,11 @@ let allProjects = [];
 let heldSummaryPmids = new Set();
 let workbenchPaperIndex = 0;
 
+function paperDesignLabel(paper, title) {
+    const explicit = String(paper?.design || '').trim();
+    return explicit || inferDesignLabel(title);
+}
+
 function updateWorkbenchDispatch() {
     if (!allPapers.length) return;
     const total = Math.min(12, allPapers.length);
@@ -313,10 +318,12 @@ function updateWorkbenchDispatch() {
     const pmid = String(paper.pmid || '');
     const title = stripMarkdown(paper.title);
     const comment = stripMarkdown(paper.comment);
-    const design = inferDesignLabel(title);
+    const journal = String(paper.journal || '').trim();
+    const design = paperDesignLabel(paper, title);
     const hasSummary = /^\d+$/.test(pmid) && heldSummaryPmids.has(pmid);
 
     const dateEl = document.getElementById('dispatch-date');
+    const journalEl = document.getElementById('dispatch-journal');
     const pmidEl = document.getElementById('dispatch-pmid');
     const designEl = document.getElementById('dispatch-design');
     const titleEl = document.getElementById('dispatch-title');
@@ -326,6 +333,10 @@ function updateWorkbenchDispatch() {
     const posEl = document.getElementById('workbench-pos');
 
     if (dateEl) dateEl.textContent = paper.date ? `Added ${paper.date}` : 'Latest';
+    if (journalEl) {
+        journalEl.textContent = journal;
+        journalEl.hidden = !journal;
+    }
     if (pmidEl) pmidEl.textContent = pmid ? `PMID ${pmid}` : '';
     if (designEl) {
         designEl.textContent = design;
@@ -441,25 +452,44 @@ function setupHeroWorkbench() {
 async function loadArchiveSpecialties() {
     const bar = document.getElementById('specialty-jump-bar');
     if (!bar) return;
-    const idx = await fetchWithFallback('./data/blog/index.json', null, 1);
-    if (!idx || !Array.isArray(idx.specialties) || !Array.isArray(idx.posts)) return;
+    let total = 0;
+    let rawSpecs = null;
 
-    const counts = new Map();
-    idx.posts.forEach((post) => {
-        const specs = post && Array.isArray(post[5]) ? post[5] : [];
-        specs.forEach((specIdx) => {
-            counts.set(specIdx, (counts.get(specIdx) || 0) + 1);
-        });
-    });
+    const stats = await fetchWithFallback('./data/blog/stats.json', null, 1);
+    if (stats && Array.isArray(stats.specialties)) {
+        total = Number(stats.count || 0);
+        rawSpecs = stats.specialties.map((s) => ({
+            id: s.id,
+            label: s.label,
+            count: Number(s.count || 0),
+        }));
+    } else {
+        const idx = await fetchWithFallback('./data/blog/index.json', null, 1);
+        if (!idx || !Array.isArray(idx.specialties)) return;
+        const precomputed = Array.isArray(idx.specialtyCounts) ? idx.specialtyCounts : null;
+        const counts = new Map();
+        if (!precomputed && Array.isArray(idx.posts)) {
+            idx.posts.forEach((post) => {
+                const specs = post && Array.isArray(post[5]) ? post[5] : [];
+                specs.forEach((specIdx) => {
+                    counts.set(specIdx, (counts.get(specIdx) || 0) + 1);
+                });
+            });
+        }
+        total = Number(idx.totalCount || idx.count || (idx.posts ? idx.posts.length : 0));
+        rawSpecs = idx.specialties.map((spec, i) => ({
+            id: spec.id,
+            label: spec.label,
+            count: precomputed ? Number(precomputed[i] || 0) : (counts.get(i) || 0),
+        }));
+    }
 
-    const ranked = idx.specialties
-        .map((spec, i) => ({ id: spec.id, label: spec.label, count: counts.get(i) || 0 }))
+    const ranked = rawSpecs
         .filter((s) => s.count > 0)
         .sort((a, b) => b.count - a.count)
         .slice(0, 7);
 
     if (!ranked.length) return;
-    const total = Number(idx.count || idx.posts.length || 0);
     bar.innerHTML = [
         `<a class="specialty-pill specialty-pill--all" href="blog.html"><span>All summaries</span><span class="specialty-pill-count mono">${total.toLocaleString('en-GB')}</span></a>`,
         ...ranked.map((s) => `<a class="specialty-pill" href="blog.html?cat=${encodeURIComponent(s.id)}"><span>${escapeHTML(s.label)}</span><span class="specialty-pill-count mono">${s.count}</span></a>`)
@@ -513,9 +543,12 @@ function renderPaperPages(papers) {
 
     container.innerHTML = pages.map((pagePapers, pageIndex) => {
         const items = pagePapers.map((paper) => {
-            const fullAttr = escapeHTML(stripMarkdown(paper.title));
+            const rawTitle = stripMarkdown(paper.title);
+            const fullAttr = escapeHTML(rawTitle);
             const noteAttr = escapeHTML(stripMarkdown(paper.comment));
             const pmid = escapeHTML(paper.pmid);
+            const journal = escapeHTML(String(paper.journal || '').trim());
+            const design = escapeHTML(paperDesignLabel(paper, rawTitle));
             const hasSummary = /^\d+$/.test(String(paper.pmid || '')) && heldSummaryPmids.has(String(paper.pmid));
             const summaryLink = hasSummary
                 ? `<a class="paper-summary-link" href="blog.html?pmid=${pmid}" aria-label="Read the Thai summary of ${fullAttr}">Read the Thai summary</a>`
@@ -525,7 +558,11 @@ function renderPaperPages(papers) {
             const paperLinkLabel = safePaperUrl === '#' ? fullAttr : `${fullAttr} (PubMed, opens in a new tab)`;
             return `
                 <li class="paper-card" data-pmid="${pmid}">
-                    <time class="paper-date mono">${escapeHTML(paper.date)}</time>
+                    <div class="paper-meta-row">
+                        <time class="paper-date mono">${escapeHTML(paper.date)}</time>
+                        ${journal ? `<span class="paper-journal">${journal}</span>` : ''}
+                        ${design ? `<span class="paper-design-tag">${design}</span>` : ''}
+                    </div>
                     <div class="paper-body">
                         <a href="${escapeHTML(safePaperUrl)}" class="paper-link"${paperExtAttrs} title="${fullAttr}" aria-label="${paperLinkLabel}">
                             <span class="paper-title" data-full="${fullAttr}">${fullAttr}</span>${EXTERNAL_ICON}
@@ -564,7 +601,19 @@ function openPaperSpotlight(paper) {
     const title = stripMarkdown(paper.title);
     const comment = stripMarkdown(paper.comment);
     const pmid = String(paper.pmid || '');
+    const journal = String(paper.journal || '').trim();
+    const design = paperDesignLabel(paper, title);
     document.getElementById('spotlight-date').textContent = paper.date ? `Added ${paper.date}` : '';
+    const journalEl = document.getElementById('spotlight-journal');
+    if (journalEl) {
+        journalEl.textContent = journal;
+        journalEl.hidden = !journal;
+    }
+    const designEl = document.getElementById('spotlight-design');
+    if (designEl) {
+        designEl.textContent = design;
+        designEl.hidden = !design;
+    }
     document.getElementById('spotlight-pmid').textContent = pmid ? `PMID ${pmid}` : '';
     document.getElementById('spotlight-title').textContent = title;
     document.getElementById('spotlight-comment').textContent = comment;

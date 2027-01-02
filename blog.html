@@ -109,7 +109,10 @@
 
             <div class="sidebar-content">
                 <div class="article-list-section">
-                    <p class="articles-label"><span class="sr-only">Papers list</span><span id="result-count" aria-live="polite"></span></p>
+                    <div id="sidebar-sync-bar" class="sidebar-sync-bar" aria-hidden="true" hidden>
+                        <span class="sidebar-sync-needle"></span>
+                    </div>
+                    <p class="articles-label"><span class="sr-only">Papers list</span><span id="sync-dot" class="sync-dot" aria-hidden="true" hidden></span><span id="result-count" aria-live="polite"></span></p>
                     <div id="loading-indicator" class="skeleton-container" hidden>
                         <div class="skeleton-list-item"><div class="skeleton-line w-70"></div><div class="skeleton-line w-40"></div></div>
                         <div class="skeleton-list-item"><div class="skeleton-line w-80"></div><div class="skeleton-line w-40"></div></div>
@@ -168,6 +171,7 @@
                     <div class="article-meta-bar">
                         <p class="article-meta">
                             <time id="post-date" class="meta-item"></time>
+                            <span id="post-journal" class="meta-item" hidden></span>
                             <span id="post-id" class="meta-item mono"></span>
                             <span id="post-design" class="meta-item"></span>
                             <span id="reading-time" class="meta-item" hidden><span id="reading-time-val"></span></span>
@@ -224,7 +228,7 @@
             <button type="button" class="btn citation-format-tab" data-format="markdown" aria-pressed="false">Markdown</button>
         </div>
         <textarea class="citation-text-area mono" id="citation-text" readonly rows="5" aria-label="Citation text"></textarea>
-        <p class="citation-note">Authors, journal and year are not stored here. Add them from PubMed before citing formally.</p>
+        <p class="citation-note">Metadata synced from PubMed (authors, NLM journal, year, DOI, PMID). Verify volume and issue details on PubMed before formal submission.</p>
         <button type="button" class="btn btn-primary" id="citation-copy-btn">Copy citation</button>
     </dialog>
 

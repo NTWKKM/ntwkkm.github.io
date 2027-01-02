@@ -22,6 +22,7 @@ const path = require('path');
 const { SPECIALTIES, DESIGNS, rawTags, specialtiesOf, designOf } = require('./taxonomy');
 
 const ITEMS_PER_FILE = 200;
+const RECENT_CHUNKS = 3;
 
 const ROOT_DIR = process.env.BLOG_ROOT_DIR
     ? path.resolve(process.env.BLOG_ROOT_DIR)
@@ -29,6 +30,8 @@ const ROOT_DIR = process.env.BLOG_ROOT_DIR
 const DATA_DIR = path.join(ROOT_DIR, 'data/blog');
 const INDEX_FILE = path.join(ROOT_DIR, 'blog_index.json');
 const POST_INDEX_FILE = path.join(DATA_DIR, 'index.json');
+const ARCHIVE_INDEX_FILE = path.join(DATA_DIR, 'index_archive.json');
+const STATS_FILE = path.join(DATA_DIR, 'stats.json');
 const PMIDS_FILE = path.join(DATA_DIR, 'pmids.json');
 const UPDATES_FILE = path.join(ROOT_DIR, 'latest_updates.json');
 
@@ -51,6 +54,80 @@ function extractPmid(post) {
         if (match) return match[1];
     }
     return null;
+}
+
+/** Strip inline PubMed XML markup (e.g. <i>, <sub>) and decode entities in titles. */
+function cleanXmlText(str) {
+    if (!str) return '';
+    return String(str)
+        .replace(/<\/?(?:i|b|u|sub|sup|em|strong|sc|math|mml:[^>\s]+)[^>]*>/gi, '')
+        .replace(/<[^>]+>/g, '')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;|&apos;/g, "'")
+        .replace(/&#x([0-9a-fA-F]+);/g, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+        .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+/**
+ * Parse embedded `- **Source:** Authors | Journal (Year) | DOI: 10.xxxx/...`
+ * from property_comment when present, falling back to record fields.
+ */
+function extractSourceMeta(post) {
+    const out = {
+        authors: String(post.authors || '').trim(),
+        journal: String(post.journal || '').trim(),
+        year: String(post.year || '').trim(),
+        doi: String(post.doi || '').trim(),
+    };
+    const comment = String(post.property_comment || '');
+    const m = comment.match(/(?:^|\n)[ \t]*(?:[-•*][ \t]*)?\**(?:Source|Citation|ที่มา)\**[ \t]*[:：]\**[ \t]*(.*)/i);
+    if (!m) return out;
+
+    const rawLine = m[1].replace(/\*+/g, '').trim();
+    if (!rawLine) return out;
+
+    const parts = rawLine.split(/\s*(?:\||—)\s*/).map(s => s.trim()).filter(Boolean);
+    const nonDoi = [];
+    for (const part of parts) {
+        const dm = part.match(/^DOI\s*[:：]\s*(.+)$/i);
+        if (dm) out.doi = dm[1].trim().replace(/^https?:\/\/doi\.org\//i, '');
+        else nonDoi.push(part);
+    }
+
+    const parseJournalYear = (seg) => {
+        const jm = seg.match(/^(.*?)(?:\s*\((\d{4})\))?$/);
+        if (!jm) return;
+        const j = jm[1].trim().replace(/\.$/, '');
+        if (j) out.journal = j;
+        if (jm[2]) out.year = jm[2];
+    };
+
+    if (nonDoi.length >= 2) {
+        out.authors = nonDoi[0];
+        parseJournalYear(nonDoi[1]);
+    } else if (nonDoi.length === 1) {
+        if (/\(\d{4}\)$/.test(nonDoi[0])) parseJournalYear(nonDoi[0]);
+        else if (/\bet al\.?$/i.test(nonDoi[0])) out.authors = nonDoi[0];
+        else parseJournalYear(nonDoi[0]);
+    }
+    return out;
+}
+
+function enrichPostMeta(post) {
+    if (!post || typeof post !== 'object') return post;
+    if (post.name) post.name = cleanXmlText(post.name);
+    if (post.property_name) post.property_name = cleanXmlText(post.property_name);
+    const meta = extractSourceMeta(post);
+    if (meta.authors) post.authors = meta.authors;
+    if (meta.journal) post.journal = meta.journal;
+    if (meta.year) post.year = meta.year;
+    if (meta.doi) post.doi = meta.doi;
+    return post;
 }
 
 /**
@@ -109,13 +186,18 @@ function mergeUpdates(chunks, updates) {
     const stats = { updated: 0, added: 0, skipped: 0 };
     updates.forEach(post => {
         if (!post || !post.id) return;
+        enrichPostMeta(post);
         const pmid = extractPmid(post);
         const known = where.get(post.id);
         if (known) {
             // Notion only reports when a page was last edited. Carry the date
-            // the paper first arrived, so an edit does not re-date or reorder it.
+            // the paper first arrived, so an edit does not re-date or reorder it,
+            // and preserve backfilled bibliographic fields when Notion omits them.
             const previous = known[0].posts[known[1]];
             post.first_seen = previous.first_seen || previous.property_last_edited_time || post.property_last_edited_time;
+            for (const key of ['journal', 'year', 'authors', 'doi']) {
+                if (!post[key] && previous[key]) post[key] = previous[key];
+            }
             known[0].posts[known[1]] = post;
             stats.updated++;
         } else if (pmid && pmids.has(pmid)) {
@@ -167,6 +249,9 @@ function dedupe(chunks) {
             if (arrival(post) && (!arrival(survivor) || arrival(post) < arrival(survivor))) {
                 survivor.first_seen = post.first_seen || post.property_last_edited_time;
             }
+            for (const key of ['journal', 'year', 'authors', 'doi']) {
+                if (!survivor[key] && post[key]) survivor[key] = post[key];
+            }
             drop.add(post);
             return;
         }
@@ -179,33 +264,75 @@ function dedupe(chunks) {
 }
 
 /**
- * Compact list index. Each row is a fixed-position array to keep the file
- * small: [id, title, timestampMs, pmid, chunkNumber, specialtyIdx[], designIdx, tags[]]
+ * Compact list index + frozen archive split.
+ * Each row is a fixed-position array to keep the file small:
+ *   [id, title, timestampMs, pmid, chunkNumber, specialtyIdx[], designIdx, tags[], journal, year]
+ *
+ * `posts` holds only the newest RECENT_CHUNKS chunks (400-600 papers, < 45 KB gzipped)
+ * while `archivePosts` holds completed older chunks (written to index_archive.json,
+ * untouched on daily runs until a new 200-paper chunk rolls over). Full-corpus
+ * `totalCount`, `specialtyCounts`, and `designCounts` live in the hot index header.
  */
-function buildPostIndex(chunks) {
-    const rows = [];
-    chunks.forEach(chunk => chunk.posts.forEach(post => {
-        if (!post || !post.id) return;
-        rows.push([
-            post.id,
-            String(post.name || post.property_name || '').trim(),
-            new Date(post.first_seen || post.property_last_edited_time || 0).getTime() || 0,
-            extractPmid(post) || '',
-            chunk.number,
-            specialtiesOf(post),
-            designOf(post),
-            rawTags(post),
-        ]);
-    }));
-    rows.sort((a, b) => b[2] - a[2] || (a[0] < b[0] ? -1 : 1));
+function buildPostIndex(chunks, recentChunks = RECENT_CHUNKS) {
+    const allRows = [];
+    let maxChunk = 0;
+    chunks.forEach(chunk => {
+        if (chunk.number > maxChunk) maxChunk = chunk.number;
+        chunk.posts.forEach(post => {
+            if (!post || !post.id) return;
+            enrichPostMeta(post);
+            allRows.push([
+                post.id,
+                String(post.name || post.property_name || '').trim(),
+                new Date(post.first_seen || post.property_last_edited_time || 0).getTime() || 0,
+                extractPmid(post) || '',
+                chunk.number,
+                specialtiesOf(post),
+                designOf(post),
+                rawTags(post),
+                String(post.journal || '').trim(),
+                String(post.year || '').trim(),
+            ]);
+        });
+    });
+    allRows.sort((a, b) => b[2] - a[2] || (a[0] < b[0] ? -1 : 1));
+
+    const specialtyCounts = SPECIALTIES.map(() => 0);
+    const designCounts = DESIGNS.map(() => 0);
+    allRows.forEach((row) => {
+        row[5].forEach((i) => { if (i >= 0 && i < specialtyCounts.length) specialtyCounts[i]++; });
+        if (row[6] >= 0 && row[6] < designCounts.length) designCounts[row[6]]++;
+    });
+
+    const minHotChunk = Math.max(1, maxChunk - recentChunks + 1);
+    const hotRows = [];
+    const archiveRows = [];
+    allRows.forEach((row) => {
+        if (row[4] >= minHotChunk) hotRows.push(row);
+        else archiveRows.push(row);
+    });
+
     return {
-        version: 1,
-        count: rows.length,
-        fields: ['id', 'title', 'ts', 'pmid', 'chunk', 'specialties', 'design', 'tags'],
+        version: 2,
+        count: hotRows.length,
+        totalCount: allRows.length,
+        hasArchive: archiveRows.length > 0,
+        fields: ['id', 'title', 'ts', 'pmid', 'chunk', 'specialties', 'design', 'tags', 'journal', 'year'],
         specialties: SPECIALTIES.map(s => ({ id: s.id, label: s.label })),
         designs: DESIGNS.map(d => ({ id: d.id, label: d.label })),
-        posts: rows,
+        specialtyCounts,
+        designCounts,
+        posts: hotRows,
+        archivePosts: archiveRows,
+        allPosts: allRows,
     };
+}
+
+function serializeRowsFile(headerObj, rows) {
+    if (!rows.length) return `${JSON.stringify({ ...headerObj, posts: [] })}\n`;
+    const body = rows.map(r => JSON.stringify(r)).join(',\n');
+    const head = JSON.stringify({ ...headerObj, posts: [] }).replace(/"posts":\[\]\}$/, '"posts":[\n');
+    return `${head}${body}\n]}\n`;
 }
 
 function writeAll(chunks) {
@@ -217,15 +344,25 @@ function writeAll(chunks) {
     });
     writeIfChanged(INDEX_FILE, JSON.stringify(chunks.map(c => chunkPath(c.number)), null, 2));
     const index = buildPostIndex(chunks);
-    // One row per line: small on disk, and a daily diff stays a few lines long.
-    const body = index.posts.map(r => JSON.stringify(r)).join(',\n');
-    const head = JSON.stringify({ ...index, posts: [] }).replace(/"posts":\[\]\}$/, '"posts":[\n');
-    writeIfChanged(POST_INDEX_FILE, `${head}${body}\n]}\n`);
+    const { archivePosts, allPosts, ...hotIndex } = index;
+    // Hot index (newest RECENT_CHUNKS chunks): one row per line for small daily git diffs.
+    writeIfChanged(POST_INDEX_FILE, serializeRowsFile(hotIndex, hotIndex.posts));
+    // Frozen archive index (older chunks): untouched on daily runs until a chunk rolls over.
+    writeIfChanged(ARCHIVE_INDEX_FILE, serializeRowsFile({
+        version: 2,
+        count: archivePosts.length,
+        fields: hotIndex.fields,
+    }, archivePosts));
+    // Lightweight (< 1 KB) summary stats for the homepage specialty jump bar.
+    writeIfChanged(STATS_FILE, `${JSON.stringify({
+        count: index.totalCount,
+        specialties: SPECIALTIES.map((s, i) => ({ id: s.id, label: s.label, count: index.specialtyCounts[i] })),
+    })}\n`);
     // The homepage only needs to know which papers have a summary here, so it
-    // gets the PMIDs alone (about 16 KB) instead of the whole index.
-    const pmids = index.posts.map(r => r[3]).filter(Boolean).sort();
+    // gets the PMIDs alone (about 18 KB) instead of the whole index.
+    const pmids = allPosts.map(r => r[3]).filter(Boolean).sort();
     writeIfChanged(PMIDS_FILE, `${JSON.stringify(pmids)}\n`);
-    return { rewritten, count: index.count };
+    return { rewritten, count: index.totalCount, hotCount: index.count, archiveCount: archivePosts.length };
 }
 
 function run() {
@@ -272,4 +409,4 @@ function run() {
 
 if (require.main === module) run();
 
-module.exports = { loadChunks, mergeUpdates, dedupe, buildPostIndex, extractPmid, ITEMS_PER_FILE };
+module.exports = { loadChunks, mergeUpdates, dedupe, buildPostIndex, extractPmid, cleanXmlText, extractSourceMeta, ITEMS_PER_FILE, RECENT_CHUNKS };

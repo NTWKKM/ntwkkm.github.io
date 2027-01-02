@@ -1,7 +1,7 @@
 // Run with: node --test ".github/scripts/*.test.js"
 const test = require('node:test');
 const assert = require('node:assert');
-const { mergeUpdates, dedupe, buildPostIndex, ITEMS_PER_FILE } = require('./process_blog');
+const { mergeUpdates, dedupe, buildPostIndex, cleanXmlText, extractSourceMeta, ITEMS_PER_FILE, RECENT_CHUNKS } = require('./process_blog');
 const { specialtiesOf, designOf, SPECIALTIES, DESIGNS } = require('./taxonomy');
 
 const post = (id, pmid, extra = {}) => ({
@@ -164,4 +164,69 @@ test('a corrupt manifest stops the run; an absent one starts empty', () => {
 
     fs.rmSync(bad, { recursive: true, force: true });
     fs.rmSync(fresh, { recursive: true, force: true });
+});
+
+test('extracts bibliographic Source line, strips inline XML tags, and preserves backfilled fields on edit', () => {
+    assert.strictEqual(
+        cleanXmlText('Re-emergence of <i>Streptococcus pyogenes</i> subtype <i>emm</i>3.93 &amp; outcomes'),
+        'Re-emergence of Streptococcus pyogenes subtype emm3.93 & outcomes'
+    );
+
+    const parsed = extractSourceMeta(post('s1', '999', {
+        property_comment: '- **วัตถุประสงค์:** x\n- **Source:** Smith JA et al. | Ann Emerg Med (2026) | DOI: 10.1016/j.annemergmed.2026.01.005',
+    }));
+    assert.deepStrictEqual(parsed, {
+        authors: 'Smith JA et al.',
+        journal: 'Ann Emerg Med',
+        year: '2026',
+        doi: '10.1016/j.annemergmed.2026.01.005',
+    });
+
+    const chunks = [{
+        number: 1,
+        posts: [post('a', '101', {
+            authors: 'Doe J et al.',
+            journal: 'Resuscitation',
+            year: '2025',
+            doi: '10.1016/j.resuscitation.2025.02.001',
+        })],
+    }];
+
+    // Re-syncing from Notion without a Source line preserves backfilled PubMed metadata
+    mergeUpdates(chunks, [post('a', '101', {
+        name: 'Updated <i>Title</i>',
+        property_comment: '- **วัตถุประสงค์:** updated summary',
+    })]);
+    assert.strictEqual(chunks[0].posts[0].name, 'Updated Title');
+    assert.strictEqual(chunks[0].posts[0].journal, 'Resuscitation');
+    assert.strictEqual(chunks[0].posts[0].year, '2025');
+    assert.strictEqual(chunks[0].posts[0].authors, 'Doe J et al.');
+    assert.strictEqual(chunks[0].posts[0].doi, '10.1016/j.resuscitation.2025.02.001');
+
+    const index = buildPostIndex(chunks);
+    assert.strictEqual(index.posts[0][8], 'Resuscitation');
+    assert.strictEqual(index.posts[0][9], '2025');
+});
+
+test('splits older chunks into archivePosts while keeping full-corpus facet counts in the hot header', () => {
+    const chunks = [
+        { number: 1, posts: [post('c1', '1', { property_tag_1: 'Sepsis', property_comment: '- Study Design: Cohort study', property_last_edited_time: '2026-01-01T00:00:00.000Z' })] },
+        { number: 2, posts: [post('c2', '2', { property_tag_1: 'Stroke', property_comment: '- Study Design: RCT', property_last_edited_time: '2026-02-01T00:00:00.000Z' })] },
+        { number: 3, posts: [post('c3', '3', { property_tag_1: 'Sepsis', property_comment: '- Study Design: RCT', property_last_edited_time: '2026-03-01T00:00:00.000Z' })] },
+        { number: 4, posts: [post('c4', '4', { property_tag_1: 'Trauma', property_comment: '- Study Design: Cohort study', property_last_edited_time: '2026-04-01T00:00:00.000Z' })] },
+    ];
+    assert.strictEqual(RECENT_CHUNKS, 3);
+    const index = buildPostIndex(chunks, 3);
+    assert.strictEqual(index.totalCount, 4);
+    assert.strictEqual(index.count, 3);
+    assert.strictEqual(index.hasArchive, true);
+    assert.deepStrictEqual(index.posts.map(r => r[0]), ['c4', 'c3', 'c2']);
+    assert.deepStrictEqual(index.archivePosts.map(r => r[0]), ['c1']);
+    const infectIdx = SPECIALTIES.findIndex(s => s.id === 'infect');
+    const rctIdx = DESIGNS.findIndex(d => d.id === 'rct');
+    const cohortIdx = DESIGNS.findIndex(d => d.id === 'cohort');
+    // Full-corpus counts include chunk 1 even though chunk 1 lives in archivePosts
+    assert.strictEqual(index.specialtyCounts[infectIdx], 2);
+    assert.strictEqual(index.designCounts[rctIdx], 2);
+    assert.strictEqual(index.designCounts[cohortIdx], 2);
 });
