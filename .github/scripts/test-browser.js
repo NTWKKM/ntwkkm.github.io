@@ -94,6 +94,10 @@ const fs = require('fs');
                 if (!postJournal || postJournal.hidden || !postJournal.textContent.trim()) {
                     found.push('reader: #post-journal must display journal metadata');
                 }
+                const resultCount = document.getElementById('result-count')?.textContent || '';
+                if (!/\d/.test(resultCount)) {
+                    found.push('reader: #result-count must display total paper count');
+                }
                 if (window.innerWidth >= 1440) {
                     const rail = document.getElementById('reader-rail');
                     const article = document.getElementById('article-view');
@@ -129,6 +133,29 @@ const fs = require('fs');
             console.log('ASSERTION FAILED:', problem);
             pageErrors.push(new Error(`${target || 'index.html'} @ ${vp.name}: ${problem}`));
         });
+      }
+    }
+
+    // Verify archived deep-link resolution via on-demand index_archive.json loading
+    const chunk1Path = path.join(ROOT_DIR, 'data/blog/research_chunk_1.json');
+    if (fs.existsSync(chunk1Path)) {
+      const chunk1 = JSON.parse(fs.readFileSync(chunk1Path, 'utf8'));
+      const archivedSample = chunk1.find(p => p && /^\d+$/.test(String(p.property_pmid || '').trim()));
+      if (archivedSample) {
+        const archivedPmid = String(archivedSample.property_pmid).trim();
+        await page.setViewport({ width: 1280, height: 900 });
+        await page.goto(`http://localhost:${PORT}/blog.html?pmid=${archivedPmid}`, { waitUntil: 'networkidle0', timeout: 30000 });
+        const archiveCheck = await page.evaluate((expectedPmid) => {
+          const notice = document.getElementById('route-notice');
+          const idText = document.getElementById('post-id')?.textContent || '';
+          if (notice && !notice.hidden) return `route-notice unexpectedly shown for archived PMID ${expectedPmid}`;
+          if (!idText.includes(expectedPmid)) return `expected PMID ${expectedPmid}, got "${idText}"`;
+          return null;
+        }, archivedPmid);
+        if (archiveCheck) {
+          console.log('ASSERTION FAILED:', archiveCheck);
+          pageErrors.push(new Error(`archived deep-link check: ${archiveCheck}`));
+        }
       }
     }
 

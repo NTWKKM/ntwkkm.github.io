@@ -452,25 +452,44 @@ function setupHeroWorkbench() {
 async function loadArchiveSpecialties() {
     const bar = document.getElementById('specialty-jump-bar');
     if (!bar) return;
-    const idx = await fetchWithFallback('./data/blog/index.json', null, 1);
-    if (!idx || !Array.isArray(idx.specialties) || !Array.isArray(idx.posts)) return;
+    let total = 0;
+    let rawSpecs = null;
 
-    const counts = new Map();
-    idx.posts.forEach((post) => {
-        const specs = post && Array.isArray(post[5]) ? post[5] : [];
-        specs.forEach((specIdx) => {
-            counts.set(specIdx, (counts.get(specIdx) || 0) + 1);
-        });
-    });
+    const stats = await fetchWithFallback('./data/blog/stats.json', null, 1);
+    if (stats && Array.isArray(stats.specialties)) {
+        total = Number(stats.count || 0);
+        rawSpecs = stats.specialties.map((s) => ({
+            id: s.id,
+            label: s.label,
+            count: Number(s.count || 0),
+        }));
+    } else {
+        const idx = await fetchWithFallback('./data/blog/index.json', null, 1);
+        if (!idx || !Array.isArray(idx.specialties)) return;
+        const precomputed = Array.isArray(idx.specialtyCounts) ? idx.specialtyCounts : null;
+        const counts = new Map();
+        if (!precomputed && Array.isArray(idx.posts)) {
+            idx.posts.forEach((post) => {
+                const specs = post && Array.isArray(post[5]) ? post[5] : [];
+                specs.forEach((specIdx) => {
+                    counts.set(specIdx, (counts.get(specIdx) || 0) + 1);
+                });
+            });
+        }
+        total = Number(idx.totalCount || idx.count || (idx.posts ? idx.posts.length : 0));
+        rawSpecs = idx.specialties.map((spec, i) => ({
+            id: spec.id,
+            label: spec.label,
+            count: precomputed ? Number(precomputed[i] || 0) : (counts.get(i) || 0),
+        }));
+    }
 
-    const ranked = idx.specialties
-        .map((spec, i) => ({ id: spec.id, label: spec.label, count: counts.get(i) || 0 }))
+    const ranked = rawSpecs
         .filter((s) => s.count > 0)
         .sort((a, b) => b.count - a.count)
         .slice(0, 7);
 
     if (!ranked.length) return;
-    const total = Number(idx.count || idx.posts.length || 0);
     bar.innerHTML = [
         `<a class="specialty-pill specialty-pill--all" href="blog.html"><span>All summaries</span><span class="specialty-pill-count mono">${total.toLocaleString('en-GB')}</span></a>`,
         ...ranked.map((s) => `<a class="specialty-pill" href="blog.html?cat=${encodeURIComponent(s.id)}"><span>${escapeHTML(s.label)}</span><span class="specialty-pill-count mono">${s.count}</span></a>`)

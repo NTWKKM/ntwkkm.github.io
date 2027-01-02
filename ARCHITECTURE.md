@@ -43,9 +43,11 @@ GitHub Actions (process-blog-data.yml):
 
 Static Data:
   ├── papers.json            → Paper slider data (index.html, automated by Workflow 1)
-  ├── data/blog/index.json   → Compact list index read by blog.html (auto-generated)
+  ├── data/blog/index.json   → Hot list index (newest 3 chunks, ~42 KB gzipped) + full-corpus facet counts (auto-generated)
+  ├── data/blog/index_archive.json → Frozen historical index rows (older chunks, loaded on demand, auto-generated)
+  ├── data/blog/stats.json   → Lightweight (~1.1 KB) specialty counts read by index.html (auto-generated)
   ├── data/blog/research_chunk_*.json → Full records, fetched per paper on demand (auto-generated)
-  ├── data/blog/pmids.json   → Every PMID held (about 16 KB), read by index.html for its summary links (auto-generated)
+  ├── data/blog/pmids.json   → Every PMID held (about 18 KB), read by index.html for its summary links (auto-generated)
   ├── blog_index.json        → List of chunk paths, read by process_blog.js (auto-generated)
   └── projects.json          → Tool entries with `category`, `icon`, optional `status` (manually maintained)
 
@@ -83,7 +85,9 @@ Error Handling (`pubmed-pipeline-error-alert`):
 
 - `latest_updates.json` — **Ephemeral.** Pushed by n8n (Workflow 3) via 422-safe Create/Edit upsert, deleted by GitHub Actions `rm -f` safety step (`if: always()`). Must never be committed long-term.
 - `data/blog/research_chunk_*.json` — **Auto-generated, append-only.** A post stays in the chunk it was first written to; an update replaces it in place while preserving `first_seen` and backfilled PubMed bibliographic fields (`authors`, `journal`, `year`, `doi`); new posts go to the highest-numbered chunk until it holds 200, then a new chunk opens. Files whose content did not change are not rewritten, so a daily run touches one chunk. Order inside a chunk carries no meaning. Never edit manually.
-- `data/blog/index.json` — **Auto-generated.** One row per post: `[id, title, timestampMs, pmid, chunkNumber, specialtyIdx[], designIdx, tags[], journal, year]`, newest first. `timestampMs` is the record's `first_seen` (the date it first arrived, kept across later Notion edits), falling back to `property_last_edited_time` for records written before `first_seen` existed (ADR-023). The file also carries the `specialties` and `designs` label lists the indexes point into. Rebuild without new data: `node .github/scripts/process_blog.js --reindex`.
+- `data/blog/index.json` — **Auto-generated (Hot Index).** Holds only the newest `RECENT_CHUNKS = 3` chunks (401–600 newest papers, ~128 KB raw / ~42 KB gzipped) as `[id, title, timestampMs, pmid, chunkNumber, specialtyIdx[], designIdx, tags[], journal, year]` rows, plus full-corpus `totalCount`, `specialtyCounts`, `designCounts`, and `hasArchive`. Rebuild without new data: `node .github/scripts/process_blog.js --reindex`.
+- `data/blog/index_archive.json` — **Auto-generated (Frozen Archive Index).** Holds older completed chunks (`chunk <= maxChunk - 3`). Untouched on daily runs until a new 200-paper chunk rolls over; fetched by `blog.html` only on demand (search, facet/saved filter, pagination past the hot window, or archived deep link).
+- `data/blog/stats.json` — **Auto-generated.** Tiny (`~1.1 KB`) full-corpus count and per-specialty totals read by `index.html`'s `#specialty-jump-bar` so the homepage never downloads the post index.
 - `data/blog/pmids.json` — **Auto-generated.** A sorted array of every PMID in the index. The homepage fetches it after the ledger has rendered and adds a `Read the Thai summary` link (`blog.html?pmid=`) to each paper the reader holds; if the file cannot be loaded the ledger is unchanged.
 - `blog_index.json` — **Auto-generated.** Chunk paths (e.g., `data/blog/research_chunk_1.json`). The reader no longer fetches it; the processor does. Never edit manually.
 - `projects.json` `icon` — a key of the `ICONS` map in `index.js`; an unknown key falls back to a generic icon. `category` groups the list in file order.
@@ -228,7 +232,7 @@ The NTWKKM Knowledge Vault is an automated, dynamic resource hub and clinical in
 
 | Script | Purpose |
 | --- | --- |
-| `.github/scripts/process_blog.js` | Merge `latest_updates.json` into append-only chunks, extract embedded `- **Source:**` bibliographic metadata (`authors`, `journal`, `year`, `doi`) while preserving backfilled metadata across Notion edits, strip inline PubMed XML tags, deduplicate by Notion ID (primary) + PMID (secondary), and write `data/blog/index.json` (`[id, title, ts, pmid, chunk, specialties, design, tags, journal, year]`), `data/blog/pmids.json`, and `blog_index.json`. Exits non-zero on unparseable input. `--reindex` rebuilds the index only; `--dedupe` removes duplicate records |
+| `.github/scripts/process_blog.js` | Merge `latest_updates.json` into append-only chunks, extract embedded `- **Source:**` bibliographic metadata (`authors`, `journal`, `year`, `doi`) while preserving backfilled metadata across Notion edits, strip inline PubMed XML tags, deduplicate by Notion ID (primary) + PMID (secondary), and write the chunk-aligned split index (`data/blog/index.json` hot 3 chunks + `data/blog/index_archive.json` frozen older chunks + `data/blog/stats.json`), `data/blog/pmids.json`, and `blog_index.json`. Exits non-zero on unparseable input. `--reindex` rebuilds the indexes only; `--dedupe` removes duplicate records |
 | `.github/scripts/backfill_pubmed_meta.js` | Idempotent batch PubMed `efetch` enrichment script (180 PMIDs/request) populating `authors`, `journal`, `year`, and `doi` across `data/blog/research_chunk_*.json` and `journal` + `design` across `papers.json` |
 | `.github/scripts/taxonomy.js` | Fixed specialty list (multi-label, from tags then title) and study-design list (from the `Study Design:` summary line; when a summary has none, from wording in the title that names a design outright). Append new entries at the end: the index stores positions |
 | `.github/scripts/process_blog.test.js` | Unit tests for merge, chunking, index and taxonomy: `node --test .github/scripts/*.test.js` (run by `browser-test.yml`) |
@@ -256,18 +260,18 @@ All JSON data is escaped (`escapeHTML`) or protocol-checked (`sanitizeURL`) befo
 ## Homepage (index.html)
 
 - **Interactive Almanac Stage Hero (`#hero-section`):** `5fr 7fr` grid pairing `h1#hero-title` and CTAs with `#hero-workbench` (keyboard-accessible `Latest dispatch` / `Quick workbench` switcher and 3-cell tabular telemetry strip).
-- **Research Almanac (`#papers-section`):** Streamlined `.papers-head-bar` combining async `#specialty-jump-bar` (`data/blog/index.json`) and `#papers-pager` directly above the native CSS `scroll-snap` horizontal track (`#paper-container`, 6 Printed Sheet cards per page; headings `sr-only`).
+- **Research Almanac (`#papers-section`):** Streamlined `.papers-head-bar` combining async `#specialty-jump-bar` (`data/blog/stats.json`, ~1.1 KB) and `#papers-pager` directly above the native CSS `scroll-snap` horizontal track (`#paper-container`, 6 Printed Sheet cards per page; headings `sr-only`).
 - **Clinical Systems & Tools Workbench (`#works-section`):** Recessed `--color-paper-2` band with `sr-only` heading, 5-category WAI-ARIA `#works-tabs` linked to `#projects-container[role="tabpanel"]`, and a unified balanced 3-column Printed Almanac Sheet (`.almanac-sheet`: `6 : 6 : 7` rows across `Clinical & ER`, `Utilities & lab`, `Agent skills`, `Knowledge & notes`, and `Simulators & stats`).
 
 ## Research Reader (blog.html)
 
-- **Index-first loading:** start-up fetches `data/blog/index.json` (~370 KB, ~125 KB gzipped) and the one chunk holding the open paper. The other chunks load only when the reader types the first search character (full-text search; focusing the box or pressing `/` loads nothing) and are cached in memory.
+- **Two-tier index-first loading:** start-up fetches only the hot `data/blog/index.json` (newest 3 chunks, ~128 KB raw / ~42 KB gzipped, carrying full-corpus facet counts) and the one chunk holding the open paper. `data/blog/index_archive.json` (older frozen chunks) loads on demand when the reader searches, applies a filter, paginates past the hot window, or follows an archived deep link; full-text chunks load only on the first typed search character and are cached in memory.
 - **Facets:** Specialty (multi-select, OR) and Study design (single-select), folded behind the "Topics" control. Counts come from the index. Raw AI tags stay visible on each paper; clicking one searches for it.
 - **Search:** every term must appear as a substring (AND). Title hits rank above tag/PMID/specialty hits, above summary-only hits; ties stay newest first. Until the chunks arrive the status line reads "by title and tag".
 - **URL state:** `?id=` (paper), `?q=` (search), `?cat=` (specialty ids, comma-separated), `?design=` (design id), `?pmid=` (open by PMID). Legacy `?tag=` links are read as a search. Opening a paper pushes history; filter changes replace it.
 - **Default paper:** with no `id`, the first paper of the current list opens (ADR-010). An `id` or `pmid` that matches no paper also opens the first paper, under a notice (`#route-notice`) saying the linked paper is not held, with a PubMed link when a PMID was given (ADR-022).
 - **Summary sections:** `parseSummary()` in `blog.js` turns the AI summary into Objective / Methods / Results / Study design / Clinical relevance. A line is a heading only when a known label (Thai or English) is followed by a colon.
-- **Citation:** Vancouver, APA, BibTeX, Markdown, built from title + PMID only. Authors, journal and year are not stored, so none are printed; the dialog says so.
+- **Citation:** Vancouver, APA, BibTeX, Markdown, built from PubMed bibliographic fields (`authors`, `journal`, `year`, `doi`, `pmid`) stored in each chunk record, degrading gracefully to title + PMID when any field is absent.
 - **Share:** `#share-btn` (toolbar) and `#mob-nav-share` (bottom bar) send a clean `?id=` link (the reader's search and filters left out) with the paper title. Where the Web Share API exists the system share sheet opens (LINE, Messages, mail); elsewhere the title and link go to the clipboard, and a refused clipboard falls back to a `prompt()` holding the link.
 - **List:** 20 per page; the page follows the open paper when stepping with the arrow buttons or ← / → keys. `/` focuses search, `Esc` closes the drawer.
 - **Layout:** ≥900px the list is docked as a fixed rail beside `.main-content` (`320px` desktop, `350px` at `>= 1440px` when `:not(.sidebar-hidden):not(.focus-mode)`) and can be folded (revealing `.toolbar-home`, then `#sidebar-open-btn`, at the left of `.reader-toolbar`); below that it is an off-canvas drawer (`inert` while closed), `.toolbar-home` surfaces navigation in the top bar, and Papers / Prev / Cite / Share / Next move to a bottom bar. While the drawer is open the article and the bottom bar are `inert`; closing it returns focus to the control that opened it.

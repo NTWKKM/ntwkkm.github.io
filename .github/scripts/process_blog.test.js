@@ -1,7 +1,7 @@
 // Run with: node --test ".github/scripts/*.test.js"
 const test = require('node:test');
 const assert = require('node:assert');
-const { mergeUpdates, dedupe, buildPostIndex, cleanXmlText, extractSourceMeta, ITEMS_PER_FILE } = require('./process_blog');
+const { mergeUpdates, dedupe, buildPostIndex, cleanXmlText, extractSourceMeta, ITEMS_PER_FILE, RECENT_CHUNKS } = require('./process_blog');
 const { specialtiesOf, designOf, SPECIALTIES, DESIGNS } = require('./taxonomy');
 
 const post = (id, pmid, extra = {}) => ({
@@ -206,4 +206,27 @@ test('extracts bibliographic Source line, strips inline XML tags, and preserves 
     const index = buildPostIndex(chunks);
     assert.strictEqual(index.posts[0][8], 'Resuscitation');
     assert.strictEqual(index.posts[0][9], '2025');
+});
+
+test('splits older chunks into archivePosts while keeping full-corpus facet counts in the hot header', () => {
+    const chunks = [
+        { number: 1, posts: [post('c1', '1', { property_tag_1: 'Sepsis', property_comment: '- Study Design: Cohort study', property_last_edited_time: '2026-01-01T00:00:00.000Z' })] },
+        { number: 2, posts: [post('c2', '2', { property_tag_1: 'Stroke', property_comment: '- Study Design: RCT', property_last_edited_time: '2026-02-01T00:00:00.000Z' })] },
+        { number: 3, posts: [post('c3', '3', { property_tag_1: 'Sepsis', property_comment: '- Study Design: RCT', property_last_edited_time: '2026-03-01T00:00:00.000Z' })] },
+        { number: 4, posts: [post('c4', '4', { property_tag_1: 'Trauma', property_comment: '- Study Design: Cohort study', property_last_edited_time: '2026-04-01T00:00:00.000Z' })] },
+    ];
+    assert.strictEqual(RECENT_CHUNKS, 3);
+    const index = buildPostIndex(chunks, 3);
+    assert.strictEqual(index.totalCount, 4);
+    assert.strictEqual(index.count, 3);
+    assert.strictEqual(index.hasArchive, true);
+    assert.deepStrictEqual(index.posts.map(r => r[0]), ['c4', 'c3', 'c2']);
+    assert.deepStrictEqual(index.archivePosts.map(r => r[0]), ['c1']);
+    const infectIdx = SPECIALTIES.findIndex(s => s.id === 'infect');
+    const rctIdx = DESIGNS.findIndex(d => d.id === 'rct');
+    const cohortIdx = DESIGNS.findIndex(d => d.id === 'cohort');
+    // Full-corpus counts include chunk 1 even though chunk 1 lives in archivePosts
+    assert.strictEqual(index.specialtyCounts[infectIdx], 2);
+    assert.strictEqual(index.designCounts[rctIdx], 2);
+    assert.strictEqual(index.designCounts[cohortIdx], 2);
 });

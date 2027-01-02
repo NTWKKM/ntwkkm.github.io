@@ -8,6 +8,7 @@
 
 const PAGE_SIZE = 20;
 const INDEX_URL = './data/blog/index.json';
+const ARCHIVE_INDEX_URL = './data/blog/index_archive.json';
 const chunkUrl = n => `./data/blog/research_chunk_${n}.json`;
 const MOBILE = window.matchMedia('(max-width: 899px)');
 const $ = id => document.getElementById(id);
@@ -34,10 +35,17 @@ function persistSavedSet(set) {
 }
 
 const state = {
-    posts: [],            // newest first
+    posts: [],            // newest first (hot index initially, full corpus once archive loads)
     byId: new Map(),
     specialties: [],      // [{ id, label }]
     designs: [],          // [{ id, label }]
+    totalCount: 0,
+    specialtyCounts: null,
+    designCounts: null,
+    hasArchive: false,
+    archiveLoaded: false,
+    archiveLoading: false,
+    archivePromise: null,
     filtered: [],
     page: 1,
     query: '',
@@ -51,6 +59,8 @@ const state = {
     fullText: null,       // Map<id, lowercased summary> once loaded
     fullTextLoading: false,
 };
+
+const isFiltering = () => Boolean(state.query || state.specs.size || state.design !== -1 || state.savedOnly);
 
 // ---------------------------------------------------------------------------
 // Data
@@ -83,12 +93,52 @@ function loadChunk(n) {
     return state.chunks.get(n);
 }
 
+/**
+ * Load older index rows (data/blog/index_archive.json) on demand when the
+ * reader searches, filters, paginates past the recent window, or opens an
+ * archived deep link. Initial boot downloads only the ~43 KB hot index.
+ */
+function ensureArchiveIndex() {
+    if (state.archiveLoaded || !state.hasArchive) return Promise.resolve();
+    if (state.archivePromise) return state.archivePromise;
+    state.archiveLoading = true;
+    renderSearchStatus();
+    state.archivePromise = fetchWithFallback(ARCHIVE_INDEX_URL).then((archive) => {
+        if (!archive || !Array.isArray(archive.posts)) throw new Error('Archive index unavailable');
+        let added = 0;
+        archive.posts.forEach((row) => {
+            if (!row || !row[0] || state.byId.has(row[0])) return;
+            const post = rowToPost(row);
+            state.posts.push(post);
+            state.byId.set(post.id, post);
+            added++;
+        });
+        if (added > 0) {
+            state.posts.sort((a, b) => b.ts - a.ts || (a.id < b.id ? -1 : 1));
+        }
+        state.totalCount = Math.max(state.totalCount, state.posts.length);
+        state.archiveLoaded = true;
+        renderFacets();
+        applyFilters({ preservePage: true });
+        const current = state.byId.get(state.currentId);
+        if (current) renderRelated(current);
+    }).catch((error) => {
+        console.warn('[Reader] Archive index unavailable, showing recent papers only.', error);
+    }).finally(() => {
+        state.archiveLoading = false;
+        state.archivePromise = null;
+        renderSearchStatus();
+    });
+    return state.archivePromise;
+}
+
 /** Load every chunk once so search can look inside the summaries. */
 async function ensureFullText() {
     if (state.fullText || state.fullTextLoading) return;
     state.fullTextLoading = true;
     renderSearchStatus();
     try {
+        await ensureArchiveIndex();
         const numbers = Array.from(new Set(state.posts.map(p => p.chunk)));
         const maps = await Promise.all(numbers.map(loadChunk));
         const text = new Map();
@@ -113,7 +163,7 @@ async function ensureFullText() {
  * Every search term must appear as a substring. Title hits rank above tag
  * hits, which rank above hits found only in the summary; ties keep date order.
  */
-function applyFilters() {
+function applyFilters({ preservePage = false } = {}) {
     const tokens = tokenize(state.query);
     const scored = [];
 
@@ -134,8 +184,16 @@ function applyFilters() {
     if (tokens.length) scored.sort((a, b) => b.score - a.score);
     state.filtered = scored.map(s => s.post);
 
-    const at = state.filtered.findIndex(p => p.id === state.currentId);
-    state.page = at === -1 ? 1 : Math.floor(at / PAGE_SIZE) + 1;
+    if (!preservePage) {
+        const at = state.filtered.findIndex(p => p.id === state.currentId);
+        state.page = at === -1 ? 1 : Math.floor(at / PAGE_SIZE) + 1;
+    } else {
+        const total = (!isFiltering() && !state.archiveLoaded)
+            ? Math.max(state.filtered.length, state.totalCount)
+            : state.filtered.length;
+        const maxPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        state.page = Math.min(Math.max(1, state.page), maxPages);
+    }
 
     renderList();
     renderFacetState();
@@ -147,12 +205,19 @@ function applyFilters() {
 // Sidebar rendering
 // ---------------------------------------------------------------------------
 function renderFacets() {
-    const specCounts = state.specialties.map(() => 0);
-    const designCounts = state.designs.map(() => 0);
-    state.posts.forEach((post) => {
-        post.spec.forEach((i) => { specCounts[i]++; });
-        if (post.design !== -1) designCounts[post.design]++;
-    });
+    let specCounts;
+    let designCounts;
+    if (!state.archiveLoaded && Array.isArray(state.specialtyCounts) && Array.isArray(state.designCounts)) {
+        specCounts = state.specialtyCounts;
+        designCounts = state.designCounts;
+    } else {
+        specCounts = state.specialties.map(() => 0);
+        designCounts = state.designs.map(() => 0);
+        state.posts.forEach((post) => {
+            post.spec.forEach((i) => { specCounts[i]++; });
+            if (post.design !== -1) designCounts[post.design]++;
+        });
+    }
 
     const chip = (kind, value, label, count) =>
         `<button type="button" class="filter-tag" data-${kind}="${value}" aria-pressed="false">${escapeHTML(label)} <span class="tag-count">${count}</span></button>`;
@@ -178,12 +243,14 @@ function renderFacetState() {
 }
 
 function renderSearchStatus() {
-    const total = state.posts.length.toLocaleString('en-GB');
+    const totalNum = state.archiveLoaded ? state.posts.length : (state.totalCount || state.posts.length);
+    const total = totalNum.toLocaleString('en-GB');
     const shown = state.filtered.length.toLocaleString('en-GB');
-    const filtering = state.query || state.specs.size || state.design !== -1 || state.savedOnly;
+    const filtering = isFiltering();
     let text = filtering ? `${shown} of ${total} papers` : `${total} papers`;
     if (state.savedOnly) text += ' (saved)';
-    if (state.query && state.fullTextLoading) text += ', loading full text';
+    if (filtering && state.archiveLoading) text += ', loading archive';
+    else if (state.query && state.fullTextLoading) text += ', loading full text';
     else if (state.query && !state.fullText) text += ' by title and tag';
     $('result-count').textContent = text;
 }
@@ -237,7 +304,8 @@ function toggleFocusMode(force) {
     announceToScreenReader(next ? 'Focus reading mode enabled' : 'Focus reading mode disabled');
 }
 
-function openRandomPaper() {
+async function openRandomPaper() {
+    if (!state.archiveLoaded && state.hasArchive) await ensureArchiveIndex();
     const pool = state.filtered.length ? state.filtered : state.posts;
     if (!pool.length) return;
     const candidates = pool.length > 1 ? pool.filter(p => p.id !== state.currentId) : pool;
@@ -276,7 +344,9 @@ function renderList() {
 }
 
 function updatePagination() {
-    const total = state.filtered.length;
+    const total = (!isFiltering() && !state.archiveLoaded)
+        ? Math.max(state.filtered.length, state.totalCount)
+        : state.filtered.length;
     const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
     const first = total ? (state.page - 1) * PAGE_SIZE + 1 : 0;
     const last = Math.min(state.page * PAGE_SIZE, total);
@@ -285,9 +355,15 @@ function updatePagination() {
     $('next-btn').disabled = state.page >= pages;
 }
 
-function changePage(delta) {
-    state.page += delta;
-    renderList();
+async function changePage(delta) {
+    const nextPage = state.page + delta;
+    if (nextPage < 1) return;
+    state.page = nextPage;
+    if (!state.archiveLoaded && state.hasArchive && (nextPage - 1) * PAGE_SIZE >= state.filtered.length) {
+        await ensureArchiveIndex();
+    } else {
+        renderList();
+    }
     document.querySelector('.sidebar-content').scrollTop = 0;
 }
 
@@ -556,8 +632,12 @@ function renderRelated(current) {
     syncReaderRail();
 }
 
-function navigateArticle(direction) {
-    const at = state.filtered.findIndex(p => p.id === state.currentId);
+async function navigateArticle(direction) {
+    let at = state.filtered.findIndex(p => p.id === state.currentId);
+    if (direction > 0 && at === state.filtered.length - 1 && !state.archiveLoaded && state.hasArchive) {
+        await ensureArchiveIndex();
+        at = state.filtered.findIndex(p => p.id === state.currentId);
+    }
     const next = state.filtered[at + direction];
     if (at === -1 || !next) return;
     const page = Math.floor((at + direction) / PAGE_SIZE) + 1;
@@ -567,8 +647,11 @@ function navigateArticle(direction) {
 
 function updateNavButtons() {
     const at = state.filtered.findIndex(p => p.id === state.currentId);
+    const totalAvail = (!isFiltering() && !state.archiveLoaded)
+        ? Math.max(state.filtered.length, state.totalCount)
+        : state.filtered.length;
     const atStart = at <= 0;
-    const atEnd = at === -1 || at >= state.filtered.length - 1;
+    const atEnd = at === -1 || at >= totalAvail - 1;
     ['nav-prev-article', 'mob-nav-prev'].forEach((id) => { $(id).disabled = atStart; });
     ['nav-next-article', 'mob-nav-next'].forEach((id) => { $(id).disabled = atEnd; });
     ['citation-btn', 'mob-nav-cite', 'share-btn', 'mob-nav-share'].forEach((id) => { $(id).disabled = !state.currentId; });
@@ -812,13 +895,21 @@ function readURL() {
     return params;
 }
 
-function route() {
+async function route() {
     const params = readURL();
-    applyFilters();
     const wantedId = params.get('id');
     const wantedPmid = params.get('pmid');
-    const wanted = state.byId.get(wantedId)
+    let wanted = (wantedId && state.byId.get(wantedId))
         || (wantedPmid && state.posts.find(p => p.pmid === wantedPmid));
+
+    // Resolve archived deep links or active URL filters against the full index before painting
+    if (!state.archiveLoaded && state.hasArchive && ((!wanted && (wantedId || wantedPmid)) || isFiltering())) {
+        await ensureArchiveIndex();
+        wanted = (wantedId && state.byId.get(wantedId))
+            || (wantedPmid && state.posts.find(p => p.pmid === wantedPmid));
+    }
+
+    applyFilters();
     const post = wanted || state.filtered[0];
     if (!post) { clearArticle(); return; }
     // Bring the list to the page that holds the open paper.
@@ -832,6 +923,7 @@ function route() {
 }
 
 function onFiltersChanged() {
+    if (isFiltering() && !state.archiveLoaded) ensureArchiveIndex();
     applyFilters();
     history.replaceState(history.state, '', buildURL());
 }
@@ -957,6 +1049,7 @@ function setupEventListeners() {
     $('saved-filter-btn')?.addEventListener('click', () => {
         state.savedOnly = !state.savedOnly;
         syncBookmarkUI();
+        if (state.savedOnly && !state.archiveLoaded) ensureArchiveIndex();
         applyFilters();
         triggerHaptic('light');
     });
@@ -1100,6 +1193,7 @@ function setupEventListeners() {
                 run: () => {
                     state.savedOnly = !state.savedOnly;
                     syncBookmarkUI();
+                    if (state.savedOnly && !state.archiveLoaded) ensureArchiveIndex();
                     applyFilters();
                 }
             },
@@ -1150,10 +1244,15 @@ async function init() {
     state.designs = index.designs || [];
     state.posts = index.posts.map(rowToPost);
     state.byId = new Map(state.posts.map(p => [p.id, p]));
+    state.totalCount = Number(index.totalCount || index.count || state.posts.length);
+    state.specialtyCounts = Array.isArray(index.specialtyCounts) ? index.specialtyCounts : null;
+    state.designCounts = Array.isArray(index.designCounts) ? index.designCounts : null;
+    state.hasArchive = Boolean(index.hasArchive);
+    state.archiveLoaded = !state.hasArchive;
 
     renderFacets();
-    route();
-    announceToScreenReader(`Loaded ${state.posts.length} papers`);
+    await route();
+    announceToScreenReader(`Loaded ${state.totalCount} papers`);
 }
 
 document.addEventListener('DOMContentLoaded', () => {

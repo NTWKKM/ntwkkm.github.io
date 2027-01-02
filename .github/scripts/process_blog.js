@@ -22,6 +22,7 @@ const path = require('path');
 const { SPECIALTIES, DESIGNS, rawTags, specialtiesOf, designOf } = require('./taxonomy');
 
 const ITEMS_PER_FILE = 200;
+const RECENT_CHUNKS = 3;
 
 const ROOT_DIR = process.env.BLOG_ROOT_DIR
     ? path.resolve(process.env.BLOG_ROOT_DIR)
@@ -29,6 +30,8 @@ const ROOT_DIR = process.env.BLOG_ROOT_DIR
 const DATA_DIR = path.join(ROOT_DIR, 'data/blog');
 const INDEX_FILE = path.join(ROOT_DIR, 'blog_index.json');
 const POST_INDEX_FILE = path.join(DATA_DIR, 'index.json');
+const ARCHIVE_INDEX_FILE = path.join(DATA_DIR, 'index_archive.json');
+const STATS_FILE = path.join(DATA_DIR, 'stats.json');
 const PMIDS_FILE = path.join(DATA_DIR, 'pmids.json');
 const UPDATES_FILE = path.join(ROOT_DIR, 'latest_updates.json');
 
@@ -261,36 +264,75 @@ function dedupe(chunks) {
 }
 
 /**
- * Compact list index. Each row is a fixed-position array to keep the file
- * small: [id, title, timestampMs, pmid, chunkNumber, specialtyIdx[], designIdx, tags[], journal, year]
+ * Compact list index + frozen archive split.
+ * Each row is a fixed-position array to keep the file small:
+ *   [id, title, timestampMs, pmid, chunkNumber, specialtyIdx[], designIdx, tags[], journal, year]
+ *
+ * `posts` holds only the newest RECENT_CHUNKS chunks (400-600 papers, < 45 KB gzipped)
+ * while `archivePosts` holds completed older chunks (written to index_archive.json,
+ * untouched on daily runs until a new 200-paper chunk rolls over). Full-corpus
+ * `totalCount`, `specialtyCounts`, and `designCounts` live in the hot index header.
  */
-function buildPostIndex(chunks) {
-    const rows = [];
-    chunks.forEach(chunk => chunk.posts.forEach(post => {
-        if (!post || !post.id) return;
-        enrichPostMeta(post);
-        rows.push([
-            post.id,
-            String(post.name || post.property_name || '').trim(),
-            new Date(post.first_seen || post.property_last_edited_time || 0).getTime() || 0,
-            extractPmid(post) || '',
-            chunk.number,
-            specialtiesOf(post),
-            designOf(post),
-            rawTags(post),
-            String(post.journal || '').trim(),
-            String(post.year || '').trim(),
-        ]);
-    }));
-    rows.sort((a, b) => b[2] - a[2] || (a[0] < b[0] ? -1 : 1));
+function buildPostIndex(chunks, recentChunks = RECENT_CHUNKS) {
+    const allRows = [];
+    let maxChunk = 0;
+    chunks.forEach(chunk => {
+        if (chunk.number > maxChunk) maxChunk = chunk.number;
+        chunk.posts.forEach(post => {
+            if (!post || !post.id) return;
+            enrichPostMeta(post);
+            allRows.push([
+                post.id,
+                String(post.name || post.property_name || '').trim(),
+                new Date(post.first_seen || post.property_last_edited_time || 0).getTime() || 0,
+                extractPmid(post) || '',
+                chunk.number,
+                specialtiesOf(post),
+                designOf(post),
+                rawTags(post),
+                String(post.journal || '').trim(),
+                String(post.year || '').trim(),
+            ]);
+        });
+    });
+    allRows.sort((a, b) => b[2] - a[2] || (a[0] < b[0] ? -1 : 1));
+
+    const specialtyCounts = SPECIALTIES.map(() => 0);
+    const designCounts = DESIGNS.map(() => 0);
+    allRows.forEach((row) => {
+        row[5].forEach((i) => { if (i >= 0 && i < specialtyCounts.length) specialtyCounts[i]++; });
+        if (row[6] >= 0 && row[6] < designCounts.length) designCounts[row[6]]++;
+    });
+
+    const minHotChunk = Math.max(1, maxChunk - recentChunks + 1);
+    const hotRows = [];
+    const archiveRows = [];
+    allRows.forEach((row) => {
+        if (row[4] >= minHotChunk) hotRows.push(row);
+        else archiveRows.push(row);
+    });
+
     return {
-        version: 1,
-        count: rows.length,
+        version: 2,
+        count: hotRows.length,
+        totalCount: allRows.length,
+        hasArchive: archiveRows.length > 0,
         fields: ['id', 'title', 'ts', 'pmid', 'chunk', 'specialties', 'design', 'tags', 'journal', 'year'],
         specialties: SPECIALTIES.map(s => ({ id: s.id, label: s.label })),
         designs: DESIGNS.map(d => ({ id: d.id, label: d.label })),
-        posts: rows,
+        specialtyCounts,
+        designCounts,
+        posts: hotRows,
+        archivePosts: archiveRows,
+        allPosts: allRows,
     };
+}
+
+function serializeRowsFile(headerObj, rows) {
+    if (!rows.length) return `${JSON.stringify({ ...headerObj, posts: [] })}\n`;
+    const body = rows.map(r => JSON.stringify(r)).join(',\n');
+    const head = JSON.stringify({ ...headerObj, posts: [] }).replace(/"posts":\[\]\}$/, '"posts":[\n');
+    return `${head}${body}\n]}\n`;
 }
 
 function writeAll(chunks) {
@@ -302,15 +344,25 @@ function writeAll(chunks) {
     });
     writeIfChanged(INDEX_FILE, JSON.stringify(chunks.map(c => chunkPath(c.number)), null, 2));
     const index = buildPostIndex(chunks);
-    // One row per line: small on disk, and a daily diff stays a few lines long.
-    const body = index.posts.map(r => JSON.stringify(r)).join(',\n');
-    const head = JSON.stringify({ ...index, posts: [] }).replace(/"posts":\[\]\}$/, '"posts":[\n');
-    writeIfChanged(POST_INDEX_FILE, `${head}${body}\n]}\n`);
+    const { archivePosts, allPosts, ...hotIndex } = index;
+    // Hot index (newest RECENT_CHUNKS chunks): one row per line for small daily git diffs.
+    writeIfChanged(POST_INDEX_FILE, serializeRowsFile(hotIndex, hotIndex.posts));
+    // Frozen archive index (older chunks): untouched on daily runs until a chunk rolls over.
+    writeIfChanged(ARCHIVE_INDEX_FILE, serializeRowsFile({
+        version: 2,
+        count: archivePosts.length,
+        fields: hotIndex.fields,
+    }, archivePosts));
+    // Lightweight (< 1 KB) summary stats for the homepage specialty jump bar.
+    writeIfChanged(STATS_FILE, `${JSON.stringify({
+        count: index.totalCount,
+        specialties: SPECIALTIES.map((s, i) => ({ id: s.id, label: s.label, count: index.specialtyCounts[i] })),
+    })}\n`);
     // The homepage only needs to know which papers have a summary here, so it
-    // gets the PMIDs alone (about 16 KB) instead of the whole index.
-    const pmids = index.posts.map(r => r[3]).filter(Boolean).sort();
+    // gets the PMIDs alone (about 18 KB) instead of the whole index.
+    const pmids = allPosts.map(r => r[3]).filter(Boolean).sort();
     writeIfChanged(PMIDS_FILE, `${JSON.stringify(pmids)}\n`);
-    return { rewritten, count: index.count };
+    return { rewritten, count: index.totalCount, hotCount: index.count, archiveCount: archivePosts.length };
 }
 
 function run() {
@@ -357,4 +409,4 @@ function run() {
 
 if (require.main === module) run();
 
-module.exports = { loadChunks, mergeUpdates, dedupe, buildPostIndex, extractPmid, cleanXmlText, extractSourceMeta, ITEMS_PER_FILE };
+module.exports = { loadChunks, mergeUpdates, dedupe, buildPostIndex, extractPmid, cleanXmlText, extractSourceMeta, ITEMS_PER_FILE, RECENT_CHUNKS };
