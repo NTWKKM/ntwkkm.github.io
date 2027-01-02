@@ -109,7 +109,10 @@
 
             <div class="sidebar-content">
                 <div class="article-list-section">
-                    <p class="articles-label"><span class="sr-only">Papers list</span><span id="result-count" aria-live="polite"></span></p>
+                    <div id="sidebar-sync-bar" class="sidebar-sync-bar" aria-hidden="true" hidden>
+                        <span class="sidebar-sync-needle"></span>
+                    </div>
+                    <p class="articles-label"><span class="sr-only">Papers list</span><span id="sync-dot" class="sync-dot" aria-hidden="true" hidden></span><span id="result-count" aria-live="polite"></span></p>
                     <div id="loading-indicator" class="skeleton-container" hidden>
                         <div class="skeleton-list-item"><div class="skeleton-line w-70"></div><div class="skeleton-line w-40"></div></div>
                         <div class="skeleton-list-item"><div class="skeleton-line w-80"></div><div class="skeleton-line w-40"></div></div>

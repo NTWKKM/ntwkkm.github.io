@@ -98,6 +98,10 @@ const fs = require('fs');
                 if (!/\d/.test(resultCount)) {
                     found.push('reader: #result-count must display total paper count');
                 }
+                const syncBar = document.getElementById('sidebar-sync-bar');
+                if (!syncBar || !syncBar.hidden) {
+                    found.push('reader: #sidebar-sync-bar must exist and settle to hidden when idle');
+                }
                 if (window.innerWidth >= 1440) {
                     const rail = document.getElementById('reader-rail');
                     const article = document.getElementById('article-view');

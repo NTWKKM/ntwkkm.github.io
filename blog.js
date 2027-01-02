@@ -242,15 +242,26 @@ function renderFacetState() {
     $('clear-filters').hidden = !active;
 }
 
+function syncSidebarLoadingUI() {
+    const busy = Boolean(state.archiveLoading || state.fullTextLoading);
+    const bar = $('sidebar-sync-bar');
+    const dot = $('sync-dot');
+    const list = $('sidebar-list');
+    if (bar) bar.hidden = !busy;
+    if (dot) dot.hidden = !busy;
+    if (list) list.setAttribute('aria-busy', String(busy));
+}
+
 function renderSearchStatus() {
+    syncSidebarLoadingUI();
     const totalNum = state.archiveLoaded ? state.posts.length : (state.totalCount || state.posts.length);
     const total = totalNum.toLocaleString('en-GB');
     const shown = state.filtered.length.toLocaleString('en-GB');
     const filtering = isFiltering();
     let text = filtering ? `${shown} of ${total} papers` : `${total} papers`;
     if (state.savedOnly) text += ' (saved)';
-    if (filtering && state.archiveLoading) text += ', loading archive';
-    else if (state.query && state.fullTextLoading) text += ', loading full text';
+    if (state.archiveLoading) text += ', syncing archive';
+    else if (state.query && state.fullTextLoading) text += ', scanning full text';
     else if (state.query && !state.fullText) text += ' by title and tag';
     $('result-count').textContent = text;
 }
@@ -359,12 +370,21 @@ async function changePage(delta) {
     const nextPage = state.page + delta;
     if (nextPage < 1) return;
     state.page = nextPage;
+    document.querySelector('.sidebar-content').scrollTop = 0;
     if (!state.archiveLoaded && state.hasArchive && (nextPage - 1) * PAGE_SIZE >= state.filtered.length) {
-        await ensureArchiveIndex();
+        const loading = $('loading-indicator');
+        const list = $('sidebar-list');
+        if (list) list.innerHTML = '';
+        if (loading) loading.hidden = false;
+        try {
+            await ensureArchiveIndex();
+        } finally {
+            if (loading) loading.hidden = true;
+            renderList();
+        }
     } else {
         renderList();
     }
-    document.querySelector('.sidebar-content').scrollTop = 0;
 }
 
 // ---------------------------------------------------------------------------
