@@ -53,6 +53,80 @@ function extractPmid(post) {
     return null;
 }
 
+/** Strip inline PubMed XML markup (e.g. <i>, <sub>) and decode entities in titles. */
+function cleanXmlText(str) {
+    if (!str) return '';
+    return String(str)
+        .replace(/<\/?(?:i|b|u|sub|sup|em|strong|sc|math|mml:[^>\s]+)[^>]*>/gi, '')
+        .replace(/<[^>]+>/g, '')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;|&apos;/g, "'")
+        .replace(/&#x([0-9a-fA-F]+);/g, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+        .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+/**
+ * Parse embedded `- **Source:** Authors | Journal (Year) | DOI: 10.xxxx/...`
+ * from property_comment when present, falling back to record fields.
+ */
+function extractSourceMeta(post) {
+    const out = {
+        authors: String(post.authors || '').trim(),
+        journal: String(post.journal || '').trim(),
+        year: String(post.year || '').trim(),
+        doi: String(post.doi || '').trim(),
+    };
+    const comment = String(post.property_comment || '');
+    const m = comment.match(/(?:^|\n)[ \t]*(?:[-•*][ \t]*)?\**(?:Source|Citation|ที่มา)\**[ \t]*[:：]\**[ \t]*(.*)/i);
+    if (!m) return out;
+
+    const rawLine = m[1].replace(/\*+/g, '').trim();
+    if (!rawLine) return out;
+
+    const parts = rawLine.split(/\s*(?:\||—)\s*/).map(s => s.trim()).filter(Boolean);
+    const nonDoi = [];
+    for (const part of parts) {
+        const dm = part.match(/^DOI\s*[:：]\s*(.+)$/i);
+        if (dm) out.doi = dm[1].trim().replace(/^https?:\/\/doi\.org\//i, '');
+        else nonDoi.push(part);
+    }
+
+    const parseJournalYear = (seg) => {
+        const jm = seg.match(/^(.*?)(?:\s*\((\d{4})\))?$/);
+        if (!jm) return;
+        const j = jm[1].trim().replace(/\.$/, '');
+        if (j) out.journal = j;
+        if (jm[2]) out.year = jm[2];
+    };
+
+    if (nonDoi.length >= 2) {
+        out.authors = nonDoi[0];
+        parseJournalYear(nonDoi[1]);
+    } else if (nonDoi.length === 1) {
+        if (/\(\d{4}\)$/.test(nonDoi[0])) parseJournalYear(nonDoi[0]);
+        else if (/\bet al\.?$/i.test(nonDoi[0])) out.authors = nonDoi[0];
+        else parseJournalYear(nonDoi[0]);
+    }
+    return out;
+}
+
+function enrichPostMeta(post) {
+    if (!post || typeof post !== 'object') return post;
+    if (post.name) post.name = cleanXmlText(post.name);
+    if (post.property_name) post.property_name = cleanXmlText(post.property_name);
+    const meta = extractSourceMeta(post);
+    if (meta.authors) post.authors = meta.authors;
+    if (meta.journal) post.journal = meta.journal;
+    if (meta.year) post.year = meta.year;
+    if (meta.doi) post.doi = meta.doi;
+    return post;
+}
+
 /**
  * Load every chunk listed in blog_index.json as [{ number, posts }].
  * An absent manifest gives an empty start. An unreadable manifest throws, and
@@ -109,13 +183,18 @@ function mergeUpdates(chunks, updates) {
     const stats = { updated: 0, added: 0, skipped: 0 };
     updates.forEach(post => {
         if (!post || !post.id) return;
+        enrichPostMeta(post);
         const pmid = extractPmid(post);
         const known = where.get(post.id);
         if (known) {
             // Notion only reports when a page was last edited. Carry the date
-            // the paper first arrived, so an edit does not re-date or reorder it.
+            // the paper first arrived, so an edit does not re-date or reorder it,
+            // and preserve backfilled bibliographic fields when Notion omits them.
             const previous = known[0].posts[known[1]];
             post.first_seen = previous.first_seen || previous.property_last_edited_time || post.property_last_edited_time;
+            for (const key of ['journal', 'year', 'authors', 'doi']) {
+                if (!post[key] && previous[key]) post[key] = previous[key];
+            }
             known[0].posts[known[1]] = post;
             stats.updated++;
         } else if (pmid && pmids.has(pmid)) {
@@ -167,6 +246,9 @@ function dedupe(chunks) {
             if (arrival(post) && (!arrival(survivor) || arrival(post) < arrival(survivor))) {
                 survivor.first_seen = post.first_seen || post.property_last_edited_time;
             }
+            for (const key of ['journal', 'year', 'authors', 'doi']) {
+                if (!survivor[key] && post[key]) survivor[key] = post[key];
+            }
             drop.add(post);
             return;
         }
@@ -180,12 +262,13 @@ function dedupe(chunks) {
 
 /**
  * Compact list index. Each row is a fixed-position array to keep the file
- * small: [id, title, timestampMs, pmid, chunkNumber, specialtyIdx[], designIdx, tags[]]
+ * small: [id, title, timestampMs, pmid, chunkNumber, specialtyIdx[], designIdx, tags[], journal, year]
  */
 function buildPostIndex(chunks) {
     const rows = [];
     chunks.forEach(chunk => chunk.posts.forEach(post => {
         if (!post || !post.id) return;
+        enrichPostMeta(post);
         rows.push([
             post.id,
             String(post.name || post.property_name || '').trim(),
@@ -195,13 +278,15 @@ function buildPostIndex(chunks) {
             specialtiesOf(post),
             designOf(post),
             rawTags(post),
+            String(post.journal || '').trim(),
+            String(post.year || '').trim(),
         ]);
     }));
     rows.sort((a, b) => b[2] - a[2] || (a[0] < b[0] ? -1 : 1));
     return {
         version: 1,
         count: rows.length,
-        fields: ['id', 'title', 'ts', 'pmid', 'chunk', 'specialties', 'design', 'tags'],
+        fields: ['id', 'title', 'ts', 'pmid', 'chunk', 'specialties', 'design', 'tags', 'journal', 'year'],
         specialties: SPECIALTIES.map(s => ({ id: s.id, label: s.label })),
         designs: DESIGNS.map(d => ({ id: d.id, label: d.label })),
         posts: rows,
@@ -272,4 +357,4 @@ function run() {
 
 if (require.main === module) run();
 
-module.exports = { loadChunks, mergeUpdates, dedupe, buildPostIndex, extractPmid, ITEMS_PER_FILE };
+module.exports = { loadChunks, mergeUpdates, dedupe, buildPostIndex, extractPmid, cleanXmlText, extractSourceMeta, ITEMS_PER_FILE };

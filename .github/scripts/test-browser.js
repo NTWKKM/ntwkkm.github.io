@@ -90,6 +90,10 @@ const fs = require('fs');
                 if (!postLink || !postLink.closest('.article-meta-bar')) {
                     found.push('reader: #post-link must be inside .article-meta-bar');
                 }
+                const postJournal = document.getElementById('post-journal');
+                if (!postJournal || postJournal.hidden || !postJournal.textContent.trim()) {
+                    found.push('reader: #post-journal must display journal metadata');
+                }
                 if (window.innerWidth >= 1440) {
                     const rail = document.getElementById('reader-rail');
                     const article = document.getElementById('article-view');
@@ -108,6 +112,7 @@ const fs = require('fs');
                 }
             } else {
                 if (count('.paper-card') === 0) found.push('home: no papers rendered');
+                if (count('.paper-journal') === 0) found.push('home: no paper journal labels rendered');
                 if (count('.project-card') === 0) found.push('home: no tools rendered');
             }
             if (count('.error-state') > 0) found.push('an error state is showing');

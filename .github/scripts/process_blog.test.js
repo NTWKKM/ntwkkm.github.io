@@ -1,7 +1,7 @@
 // Run with: node --test ".github/scripts/*.test.js"
 const test = require('node:test');
 const assert = require('node:assert');
-const { mergeUpdates, dedupe, buildPostIndex, ITEMS_PER_FILE } = require('./process_blog');
+const { mergeUpdates, dedupe, buildPostIndex, cleanXmlText, extractSourceMeta, ITEMS_PER_FILE } = require('./process_blog');
 const { specialtiesOf, designOf, SPECIALTIES, DESIGNS } = require('./taxonomy');
 
 const post = (id, pmid, extra = {}) => ({
@@ -164,4 +164,46 @@ test('a corrupt manifest stops the run; an absent one starts empty', () => {
 
     fs.rmSync(bad, { recursive: true, force: true });
     fs.rmSync(fresh, { recursive: true, force: true });
+});
+
+test('extracts bibliographic Source line, strips inline XML tags, and preserves backfilled fields on edit', () => {
+    assert.strictEqual(
+        cleanXmlText('Re-emergence of <i>Streptococcus pyogenes</i> subtype <i>emm</i>3.93 &amp; outcomes'),
+        'Re-emergence of Streptococcus pyogenes subtype emm3.93 & outcomes'
+    );
+
+    const parsed = extractSourceMeta(post('s1', '999', {
+        property_comment: '- **วัตถุประสงค์:** x\n- **Source:** Smith JA et al. | Ann Emerg Med (2026) | DOI: 10.1016/j.annemergmed.2026.01.005',
+    }));
+    assert.deepStrictEqual(parsed, {
+        authors: 'Smith JA et al.',
+        journal: 'Ann Emerg Med',
+        year: '2026',
+        doi: '10.1016/j.annemergmed.2026.01.005',
+    });
+
+    const chunks = [{
+        number: 1,
+        posts: [post('a', '101', {
+            authors: 'Doe J et al.',
+            journal: 'Resuscitation',
+            year: '2025',
+            doi: '10.1016/j.resuscitation.2025.02.001',
+        })],
+    }];
+
+    // Re-syncing from Notion without a Source line preserves backfilled PubMed metadata
+    mergeUpdates(chunks, [post('a', '101', {
+        name: 'Updated <i>Title</i>',
+        property_comment: '- **วัตถุประสงค์:** updated summary',
+    })]);
+    assert.strictEqual(chunks[0].posts[0].name, 'Updated Title');
+    assert.strictEqual(chunks[0].posts[0].journal, 'Resuscitation');
+    assert.strictEqual(chunks[0].posts[0].year, '2025');
+    assert.strictEqual(chunks[0].posts[0].authors, 'Doe J et al.');
+    assert.strictEqual(chunks[0].posts[0].doi, '10.1016/j.resuscitation.2025.02.001');
+
+    const index = buildPostIndex(chunks);
+    assert.strictEqual(index.posts[0][8], 'Resuscitation');
+    assert.strictEqual(index.posts[0][9], '2025');
 });

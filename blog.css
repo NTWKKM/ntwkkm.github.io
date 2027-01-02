@@ -688,6 +688,11 @@ html:not(.js) .main-content {
     display: none;
 }
 
+#post-journal {
+    color: var(--color-ink-2);
+    font-weight: 500;
+}
+
 #post-id {
     color: var(--text-muted);
 }

@@ -447,10 +447,43 @@ html {
     }
 }
 
+.paper-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs) var(--space-sm);
+    min-width: 0;
+}
+
 .paper-date {
     font-size: var(--type-small);
     font-weight: 500;
     color: var(--color-muted);
+}
+
+.paper-journal,
+.dispatch-journal,
+.spotlight-journal {
+    font-size: var(--type-small);
+    font-weight: 500;
+    color: var(--color-ink-2);
+}
+
+.paper-design-tag,
+.spotlight-design {
+    padding: 1px var(--space-xs);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-sm);
+}
+
+.dispatch-journal[hidden],
+.spotlight-journal[hidden],
+.spotlight-design[hidden] {
+    display: none;
 }
 
 .paper-body {

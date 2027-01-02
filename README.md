@@ -13,41 +13,49 @@ A unified portfolio and clinical tool hub for an **Emergency Medicine Physician 
 
 ## ✨ Key Features & Portals
 
-- **📑 Automated Medical Literature Feed (`index.html`)**: Daily automated curation of high-impact Emergency Medicine publications from PubMed via n8n automated pipelines.
-- **📝 Research Blog & Knowledge Base (`blog.html`)**: Interactive clinical informatics and research articles automatically synchronized and chunked from Notion databases.
-- **🛡️ NTWKKM Knowledge Vault (`/pl/`)**: Integrated knowledge repository and clinical informatics resource dashboard.
-- **⚡ Offline-First PWA**: Progressive Web App with Service Worker (`sw.js`) caching strategies, zero-cloud dependency for local utilities, and resilient fallback states.
-- **🎨 Grid (Swiss poster)**: Clean, animated, high-legibility interface built on Vanilla HTML5, CSS custom properties, and WCAG 2.1 AA accessible typography.
+- **📑 Automated Medical Literature Feed (`index.html`)**: Daily `05:30 ICT` curation of high-impact Emergency Medicine & Critical Care publications from PubMed via n8n, displaying NLM journal abbreviations, study design badges (`RCT`, `Cohort`, `Systematic review`, `Guideline`), Thai clinical commentary, and instant `Read the Thai summary` cross-links.
+- **📝 Research Reader & Clinical Almanac (`blog.html`)**: 1,665+ structured Thai research summaries synchronized and chunked from Notion, featuring specialty & study-design filtering, instant journal/year/keyword search, a sticky Table of Contents & tag-ranked **Related Papers** rail, local-first bookmarks, and complete academic **Vancouver, APA, BibTeX & Markdown** citations (authors, journal, year, DOI, PMID).
+- **🛡️ NTWKKM Knowledge Vault (`/pl/`)**: Integrated knowledge repository and clinical informatics resource dashboard aggregated securely at build time.
+- **⚡ Offline-First PWA**: Progressive Web App with Service Worker (`sw.js` `v14`) network-first caching, self-hosted variable typography (`Radio Canada`, `Newsreader`, `Sarabun`), zero cloud runtime dependencies, and resilient offline fallback states.
+- **🎨 Tactile Clinical Almanac & Workbench**: Quiet Slate Stock & Pale Printed Sheet editorial design system with Signal Vermilion active needles, interactive Hero Workbench (`Latest dispatch` + `Quick workbench` + `⌘K` Command Palette), and balanced 3-column Printed Almanac directory across Light and Dark modes.
 
 ---
 
-## 🚀 Projects & Clinical Tools
+## 🚀 Projects & Clinical Systems
 
-| Project | Description | Link |
-| :--- | :--- | :--- |
-| **☕ NTWK Coffee Science** | Coffee science deep research notebook & analysis portal | [Launch Portal](https://ntwkkm.github.io/ntwcoff/) |
-| **⚕️ ER Standing Order Hub** | Emergency standing orders & clinical protocols | [Launch Hub](https://ntwkkm.github.io/er-hub/) |
-| **🩺 ER-PED Workstation** | Pediatric emergency calculator workstation | [Launch Workstation](https://ntwkkm.github.io/er-ped/) |
-| **🧪 Toxico Course Bookmarks** | Toxicology course bookmarks & reference links | [View Bookmarks](https://ntwkkm.github.io/toxico/) |
-| **💊 Acetaminophen Tox** | Interactive nomogram & antidote protocol | [Open Calculator](https://acetatox.netlify.app/) |
-| **🫁 VentSim** | Mechanical ventilator simulator | [Launch VentSim](https://ventsim.vercel.app/) |
-| **💓 Shock Sim** | Hemodynamic changes & shock state visualizer | [Launch Shock Sim](https://shocksimulation.vercel.app/) |
-| **🚑 MNRH Refer** | Inter-hospital emergency referral system | [Open Referral](https://mnrhrefer.vercel.app/) |
-| **🕒 Stroke Protocol V1** | Archive version of acute ischemic stroke rtPA tools | [Open Tool](https://rtpamnrh.vercel.app/) |
-| **🛡️ NTWKKM Knowledge Vault** | Clinical informatics dashboard & automated resource hub | [Open Vault](https://ntwkkm.github.io/pl/) |
-| **🏥 Medical Stat Tool** | Interactive Shiny application for medical statistics and clinical research | [Launch Shiny App](https://ntwkkm-shinystat.hf.space/) |
-| **📊 Med Statistics** | Easy online calculator for medical stats | [Open MedStat](https://medstat.app/) |
+| Project | Category | Description | Link |
+| :--- | :--- | :--- | :--- |
+| **⚕️ ER Standing Order Hub** | Clinical & ER | Emergency standing orders & clinical protocols | [Launch Hub](https://ntwkkm.github.io/er-hub/) |
+| **🩺 ER-PED Workstation** | Clinical & ER | Pediatric emergency calculator workstation | [Launch Workstation](https://ntwkkm.github.io/er-ped/) |
+| **🦴 ER Ortho Atlas** | Clinical & ER | Offline-first ER orthopedic trauma atlas with SVG schematics & X-ray films | [Open Atlas](https://ntwkkm.github.io/erortho/) |
+| **💊 Acetaminophen Tox** | Clinical & ER | Interactive nomogram & antidote protocol | [Open Calculator](https://acetatox.netlify.app/) |
+| **🚑 MNRH Refer** | Clinical & ER | Inter-hospital emergency referral system | [Open Referral](https://mnrhrefer.vercel.app/) |
+| **🕒 Stroke Protocol V1** | Clinical & ER | Archive version of acute ischemic stroke rtPA tools | [Open Tool](https://rtpamnrh.vercel.app/) |
+| **🫁 VentSim** | Simulators & stats | Mechanical ventilator simulator | [Launch VentSim](https://ventsim.vercel.app/) |
+| **💓 Shock Sim** | Simulators & stats | Hemodynamic changes & shock state visualizer | [Launch Shock Sim](https://shocksimulation.vercel.app/) |
+| **🏥 Medical Stat Tool** | Simulators & stats | Interactive Shiny application for medical statistics and clinical research | [Launch Shiny App](https://ntwkkm-shinystat.hf.space/) |
+| **📊 Med Statistics** | Simulators & stats | Easy online calculator for medical stats | [Open MedStat](https://medstat.app/) |
+| **📋 Thai Hospital CPG** | Agent skills | Antigravity agent skill for Thai hospital CPG & bedside quick-guide generation | [View Repo](https://github.com/NTWKKM/thai-hospital-cpg) |
+| **📈 ShinyStat Skills** | Agent skills | Antigravity agent skill & headless Python engine for clinical biostatistics | [View Repo](https://github.com/NTWKKM/shinystat-skills) |
+| **⌚ Fitbit Analysis** | Agent skills | Antigravity agent skill & local-first Python pipeline for Fitbit health analytics | [View Repo](https://github.com/NTWKKM/fitbit-analysis) |
+| **🛡️ NTWKKM Knowledge Vault** | Knowledge & notes | Clinical informatics dashboard & automated resource hub | [Open Vault](https://ntwkkm.github.io/pl/) |
+| **🧪 Toxico Course Bookmarks** | Knowledge & notes | Toxicology course bookmarks & reference links | [View Bookmarks](https://ntwkkm.github.io/toxico/) |
+| **☕ NTWK Coffee Science** | Knowledge & notes | Coffee science deep research notebook & analysis portal | [Launch Portal](https://ntwkkm.github.io/ntwcoff/) |
+| **🔗 NTW Relay** | Utilities & lab | Cross-device clipboard & file handoff workspace with QR pickup | [Open Relay](https://ntwkkm.github.io/relay/) |
+| **📐 Plumb_Line** | Utilities & lab | Automatic horizon leveling, clean cropping & photo framing utility | [Open Utility](https://ntwkkm.github.io/plumbline/) |
+| **🎮 hello_world** | Utilities & lab | Interactive pixel world where your character shifts form across zones | [Enter World](https://ntwkkm.github.io/hello_world/) |
 
 ---
 
 ## 🛠️ Architecture & Tech Stack
 
-- **Frontend Core**: Vanilla HTML5, CSS3 (Modular Tokens, No Framework Overhead), Vanilla ES6+ JavaScript.
-- **PWA & Offline Resilience**: Service Worker (`sw.js`), network-first with cache fallback, limited to this site's own files.
-- **Automated Data Pipelines**:
-  - **PubMed Pipeline**: Daily EM literature digest pushed automatically into `papers.json`.
-  - **Notion Sync Pipeline**: Research articles merged into append-only chunks (`data/blog/research_chunk_*.json`) with a compact list index (`data/blog/index.json`) carrying specialty and study-design facets.
-- **Security & Privacy**: Zero-PHI enforcement and strict Content Security Policies.
+- **Frontend Core**: Vanilla HTML5, CSS3 (OKLCH Almanac Tokens in `shared.css`, Zero Framework Overhead), Vanilla ES6+ JavaScript (`index.js`, `blog.js`, testable `reader-core.js`).
+- **PWA & Offline Resilience**: Service Worker (`sw.js`), network-first with 4s timeout and cache fallback, scoped strictly to this repository's shell, self-hosted fonts, and data chunks.
+- **Automated n8n → Notion → GitHub Research Pipeline (`Powerd-pubmed-notion-github`)**:
+  - **PubMed Expert Curation (`pubmed-ai-web-notion`)**: Daily `05:30 ICT` MeSH/journal-filtered E-Search & XML E-Fetch (`PubMed NCBI Query Auth`) curated via Gemini structured output into `papers.json` (with `journal` and `design` metadata) and Notion `research n8n`, while isolating ad-hoc LINE searches.
+  - **Structured Summary & Metadata Pipeline (`research-ai-notion` → `notion-github-blog`)**: Batch PubMed XML retrieval (up to 15 papers/run) generating structured Thai summaries, 25–40 word **Key Clinical Points**, 3 non-generic clinical tags, and embedded bibliographic source metadata (`authors`, `journal`, `year`, `doi`), merged by GitHub Actions (`.github/scripts/process_blog.js`) into append-only chunks (`data/blog/research_chunk_*.json`), a compact post index (`data/blog/index.json`), and `data/blog/pmids.json`, followed by a single daily LINE digest and guarded by `pubmed-pipeline-error-alert`.
+- **Verification Gate**: Node.js unit tests (`.github/scripts/*.test.js`), strict CSS token/motion linter (`lint-css.js`), and multi-viewport Puppeteer browser assertions (`test-browser.js` at `320px`, `768px`, and `1440px`) gating every GitHub Pages deployment.
+- **Security & Privacy**: Zero-PHI enforcement, n8n credential-store secret isolation, and strict Content Security Policies.
 
 ---
 
@@ -115,4 +123,4 @@ This content reflects the repository structure (updated by GitHub Actions):
 
 ---
 
-© 2025–2026 [NTWKKM](https://github.com/NTWKKM). All Rights Reserved. Dynamically Indexed and Hosted by GitHub Pages.
+© 2025–2027 [NTWKKM](https://github.com/NTWKKM). All Rights Reserved. Dynamically Indexed and Hosted by GitHub Pages.

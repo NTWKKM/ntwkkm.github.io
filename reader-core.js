@@ -46,6 +46,9 @@ const readerCore = (() => {
         ['Clinical relevance', /^(?:clinical relevance|ความสำคัญทางคลินิก)/i],
     ];
 
+    const SOURCE_LINE_RULE = /^(?:source|citation|ที่มา)\s*\**\s*[:：]/i;
+    const GENERIC_TAG = /^(emergency( medicine| department| care| medical)?|medicine|clinical (medicine|practice|research)|research|healthcare|health care|internal medicine)$/i;
+
     // Escape first, then allow the one piece of markdown the summaries use.
     const inline = text => esc(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
@@ -60,6 +63,7 @@ const readerCore = (() => {
             const line = raw.trim().replace(/^(?:[-•]\s*|\*\s+)/, '').trim();
             if (!line) return;
             const bare = line.replace(/^\*\*\s*/, '');
+            if (SOURCE_LINE_RULE.test(bare)) return;
 
             for (const [title, pattern] of SECTION_RULES) {
                 const m = bare.match(new RegExp(`${pattern.source}\\s*\\**\\s*[:：]\\s*\\**\\s*`, 'i'));
@@ -75,31 +79,70 @@ const readerCore = (() => {
     }
 
     /**
-     * Only the title and PMID are stored here. Authors, journal and year are not,
-     * so the citation carries none rather than inventing them.
-     * @param {{ id: string, title: string, pmid: string }} post
+     * Academic citation formatter (Vancouver, APA, BibTeX, Markdown).
+     * Uses PubMed bibliographic fields (authors, journal, year, doi) when
+     * available and degrades cleanly to title + PMID when any field is absent.
+     * @param {{ id: string, title: string, pmid?: string, authors?: string, journal?: string, year?: string, doi?: string }} post
      * @param {'vancouver'|'apa'|'bibtex'|'markdown'} format
      * @param {Date} now - the access date; a parameter so tests are repeatable
      */
     function generateCitation(post, format = 'vancouver', now = new Date()) {
         const url = post.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${post.pmid}/` : `https://ntwkkm.github.io/blog.html?id=${post.id}`;
-        const title = post.title.replace(/\.$/, '');
+        const title = String(post.title || '').replace(/\.$/, '');
+        const authors = String(post.authors || '').trim().replace(/\.$/, '');
+        const journal = String(post.journal || '').trim().replace(/\.$/, '');
+        const year = String(post.year || '').trim();
+        const doi = String(post.doi || '').trim().replace(/^https?:\/\/doi\.org\//i, '');
         const accessed = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        const key = `pmid${post.pmid || String(post.id || '').slice(0, 8)}`;
+
         switch (format) {
-            case 'apa':
-                return `${title}. (n.d.). PubMed.${post.pmid ? ` PMID ${post.pmid}.` : ''} Retrieved ${accessed}, from ${url}`;
-            case 'bibtex':
-                return `@misc{pmid${post.pmid || post.id.slice(0, 8)},\n  title = {${title}},\n  howpublished = {PubMed},\n  note = {${post.pmid ? `PMID: ${post.pmid}. ` : ''}Accessed: ${accessed}},\n  url = {${url}}\n}`;
-            case 'markdown':
-                return `[${title}](${url})${post.pmid ? ` (PMID ${post.pmid})` : ''}`;
-            default:
-                return `${title}. ${post.pmid ? `PubMed PMID: ${post.pmid}. ` : ''}Available from: ${url} [cited ${accessed}].`;
+            case 'apa': {
+                const yearPart = `(${year || 'n.d.'}).`;
+                const head = authors ? `${authors}. ${yearPart} ${title}.` : `${title}. ${yearPart}`;
+                const venue = `${journal || 'PubMed'}.`;
+                const pmidPart = post.pmid ? ` PMID ${post.pmid}.` : '';
+                const locator = doi ? ` https://doi.org/${doi}` : ` Retrieved ${accessed}, from ${url}`;
+                return `${head} ${venue}${pmidPart}${locator}`;
+            }
+            case 'bibtex': {
+                if (journal && year) {
+                    const lines = [
+                        `@article{${key},`,
+                        authors ? `  author = {${authors.replace(/\s+et al\.?$/i, ' and others')}},` : '',
+                        `  title = {${title}},`,
+                        `  journal = {${journal}},`,
+                        `  year = {${year}},`,
+                        doi ? `  doi = {${doi}},` : '',
+                        post.pmid ? `  pmid = {${post.pmid}},` : '',
+                        `  url = {${url}}`,
+                        '}',
+                    ].filter(Boolean);
+                    return lines.join('\n');
+                }
+                return `@misc{${key},\n  title = {${title}},\n  howpublished = {${journal || 'PubMed'}},\n  note = {${post.pmid ? `PMID: ${post.pmid}. ` : ''}Accessed: ${accessed}},\n  url = {${url}}\n}`;
+            }
+            case 'markdown': {
+                const prefix = [authors ? `${authors}.` : '', year ? `(${year})` : ''].filter(Boolean).join(' ');
+                const venue = journal ? `, *${journal}*` : '';
+                const pmidTail = post.pmid ? ` (PMID ${post.pmid})` : '';
+                const doiTail = doi ? `, doi:${doi}` : '';
+                return `${prefix ? `${prefix} ` : ''}[${title}](${url})${venue}${pmidTail}${doiTail}`;
+            }
+            default: {
+                const authorPart = authors ? `${authors}. ` : '';
+                const journalPart = journal ? `${journal}. ` : '';
+                const yearPart = year ? `${year}. ` : '';
+                const doiPart = doi ? `doi:${doi}. ` : '';
+                const pmidPart = post.pmid ? `PubMed PMID: ${post.pmid}. ` : '';
+                return `${authorPart}${title}. ${journalPart}${yearPart}${doiPart}${pmidPart}Available from: ${url} [cited ${accessed}].`;
+            }
         }
     }
 
     /**
      * Rank related papers for the currently open article.
-     * Tag matches contribute +2 and specialty matches contribute +1.
+     * Non-generic tag matches contribute +2 and specialty matches contribute +1.
      * Primary matches (score >= 2) are ordered by score then recency (ts);
      * specialty-only matches (score === 1) backfill up to `limit` by recency.
      * @param {{ id: string, tags?: string[], spec?: number[] }} current
@@ -109,7 +152,12 @@ const readerCore = (() => {
      */
     function selectRelatedPapers(current, posts, limit = 5) {
         if (!current || !Array.isArray(posts) || limit <= 0) return [];
-        const tags = new Set((current.tags || []).map(t => String(t).toLowerCase()));
+        const tags = new Set(
+            (current.tags || [])
+                .map(t => String(t).trim())
+                .filter(t => t && !GENERIC_TAG.test(t))
+                .map(t => t.toLowerCase())
+        );
         const specs = new Set(current.spec || []);
         const primary = [];
         const backfill = [];

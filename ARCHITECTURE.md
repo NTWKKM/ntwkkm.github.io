@@ -61,192 +61,141 @@ Private Repository Synchronization (pl/):
 ### Pipeline Chains
 
 ```text
-Path A — papers.json (Workflow 1, daily 02:01 & 05:01):
-  n8n commits papers.json via GitHub API
-    → Triggers: pages-build-deployment.yml (deploy to GitHub Pages)
-    → update-readme.yml ignores (paths-ignore)
+Unified Daily Pipeline (05:30 Asia/Bangkok — Synchronous Sub-workflow Chain):
+  WF1 (pubmed-ai-web-notion)
+    ├── Commits papers.json (+ journal, design) via GitHub API → Deploy #1
+    ├── Inserts unique new papers into Notion `research n8n` (exact PMID JSON filter)
+    └── Calls WF2 (research-ai-notion, up to 15 papers/run)
+          ├── Batch E-Fetch XML → Structured Thai summary + 3 clinical tags + `- **Source:**` metadata
+          ├── Writes to Data Table `Notion-AI-Research` + Notion `Ai-research` + `index reserch`
+          └── Calls WF3 (notion-github-blog)
+                ├── Upserts latest_updates.json (Create → Edit on 422) → Triggers process-blog-data.yml → Deploy #2
+                └── Sends 1 consolidated daily LINE digest with direct blog.html?pmid= summary links
 
-Path B — latest_updates.json (Workflow 3, daily 02:25):
-  n8n commits latest_updates.json via GitHub API
-    → Triggers: process-blog-data.yml (merge + chunk + index + delete)
-    → Triggers: pages-build-deployment.yml (deploy to GitHub Pages)
-    → update-readme.yml ignores latest_updates.json (paths-ignore)
+On-Demand LINE Search (Main → WF1 `จาก main`):
+  Main routes medical queries to WF1 → 90-day PubMed search + curation → Replies directly to LINE (never mutates papers.json or Notion)
+
+Error Handling (`pubmed-pipeline-error-alert`):
+  Bound via `settings.errorWorkflow` across WF1, WF2, WF3, and Main → Sends structured Asia/Bangkok failure alert to LINE
 ```
 
 ### Key Rules
 
-- `latest_updates.json` — **Ephemeral.** Pushed by n8n (Workflow 3), deleted by GitHub Actions `rm -f` safety step (`if: always()`). Must never be committed long-term.
-- `data/blog/research_chunk_*.json` — **Auto-generated, append-only.** A post stays in the chunk it was first written to; an update replaces it in place; new posts go to the highest-numbered chunk until it holds 200, then a new chunk opens. Files whose content did not change are not rewritten, so a daily run touches one chunk. Order inside a chunk carries no meaning. Never edit manually.
-- `data/blog/index.json` — **Auto-generated.** One row per post: `[id, title, timestampMs, pmid, chunkNumber, specialtyIdx[], designIdx, tags[]]`, newest first. `timestampMs` is the record's `first_seen` (the date it first arrived, kept across later Notion edits), falling back to `property_last_edited_time` for records written before `first_seen` existed (ADR-023). The file also carries the `specialties` and `designs` label lists the indexes point into. Rebuild without new data: `node .github/scripts/process_blog.js --reindex`.
+- `latest_updates.json` — **Ephemeral.** Pushed by n8n (Workflow 3) via 422-safe Create/Edit upsert, deleted by GitHub Actions `rm -f` safety step (`if: always()`). Must never be committed long-term.
+- `data/blog/research_chunk_*.json` — **Auto-generated, append-only.** A post stays in the chunk it was first written to; an update replaces it in place while preserving `first_seen` and backfilled PubMed bibliographic fields (`authors`, `journal`, `year`, `doi`); new posts go to the highest-numbered chunk until it holds 200, then a new chunk opens. Files whose content did not change are not rewritten, so a daily run touches one chunk. Order inside a chunk carries no meaning. Never edit manually.
+- `data/blog/index.json` — **Auto-generated.** One row per post: `[id, title, timestampMs, pmid, chunkNumber, specialtyIdx[], designIdx, tags[], journal, year]`, newest first. `timestampMs` is the record's `first_seen` (the date it first arrived, kept across later Notion edits), falling back to `property_last_edited_time` for records written before `first_seen` existed (ADR-023). The file also carries the `specialties` and `designs` label lists the indexes point into. Rebuild without new data: `node .github/scripts/process_blog.js --reindex`.
 - `data/blog/pmids.json` — **Auto-generated.** A sorted array of every PMID in the index. The homepage fetches it after the ledger has rendered and adds a `Read the Thai summary` link (`blog.html?pmid=`) to each paper the reader holds; if the file cannot be loaded the ledger is unchanged.
 - `blog_index.json` — **Auto-generated.** Chunk paths (e.g., `data/blog/research_chunk_1.json`). The reader no longer fetches it; the processor does. Never edit manually.
 - `projects.json` `icon` — a key of the `ICONS` map in `index.js`; an unknown key falls back to a generic icon. `category` groups the list in file order.
-- `papers.json` — **Automated.** Merged by Workflow 1 (dedup by link + PMID, cap 70 items, 2x/day). Do not edit manually.
+- `papers.json` — **Automated.** Merged by Workflow 1 (dedup by link + PMID, cap 70 items, carries `journal` and `design`, daily 05:30 ICT). Do not edit manually.
 - `projects.json` — **Manual.** Edit directly to add/remove tools.
 
 > **Deduplication (Dual-Layer):** The processing script (`process_blog.js`) uses a **primary** `Map<id, post>` strategy (Notion page ID) and a **secondary** `Set<pmid>` check. If a new entry has the same PMID as an existing post but a different Notion ID, it is skipped as duplicate content. This prevents the same PubMed paper from appearing multiple times when it gets re-processed through different Notion pages.
 
 ## n8n Automation Layer (Upstream)
 
-Three n8n workflows operate as **micro-automations** that feed data into this repository and Notion. They run on a self-hosted n8n instance and form the upstream pipeline for all research content.
+Four n8n workflows inside folder `Powerd-pubmed-notion-github` (`QCXhhiqc8mhRELRA`) operate on a self-hosted n8n instance (`timezone: Asia/Bangkok`) and form the automated upstream research pipeline.
 
 ### Notion Database Topology
 
-The system uses **3 distinct Notion databases** that form a processing chain:
+The system retains **3 distinct Notion databases** (with zero custom column dependencies beyond the original 6 properties in `Ai-research`) plus an n8n Data Table:
 
 | Database | Notion Name | Role |
 | --- | --- | --- |
-| Source DB | `research n8n` | Raw paper intake — WF2 writes curated papers here, WF1 reads from here |
-| Output DB | `Ai-research` | AI-processed papers with Thai summaries — WF1 writes, WF3 reads |
-| Index Log | `index reserch` | PMID deduplication log — WF1 reads/writes to prevent reprocessing |
+| Source DB | `research n8n` | Raw paper intake (automated from WF1 + optional manual links) — WF1 writes, WF2 reads |
+| Output DB | `Ai-research` | AI-processed papers with Thai summaries & embedded `- **Source:**` bibliographic line — WF2 writes, WF3 reads |
+| Index Log | `index reserch` | PMID deduplication log — queried by exact JSON `or` filter on candidate PMIDs (no 100-row limit) |
+| Audit Table | `Notion-AI-Research` | Built-in n8n Data Table storing full processed history and secondary PMID dedup index |
 
 ```text
-Data chain: WF2 → research n8n → WF1 → Ai-research → WF3 → GitHub
+Data chain: WF1 (05:30 ICT) → papers.json + research n8n → WF2 (Batch 15) → Ai-research + index reserch → WF3 → latest_updates.json + LINE Digest
 ```
 
-### Workflow 2: `research-ai-notion` — Data Pipeline
+### Workflow 1: `pubmed-ai-web-notion` (`cde3FAMb2qV3eYF3`) — Expert Curation
 
-**Purpose:** Fetch raw research papers, summarize with AI in Thai, generate tags, and store in Notion.
+**Purpose:** Search PubMed for high-impact EM & Critical Care papers, curate top 10–12 clinically significant studies using title + journal + study type + abstract conclusion snippets, publish to `papers.json` and Notion `research n8n`, and chain into WF2.
 
 | Property | Value |
 | --- | --- |
-| Schedule | Daily at 02:15 and 05:15 |
-| AI Model | Gemini 3.5 Flash |
-| Output | Notion Database (`Ai-research`) |
-| Batch Size | 5 papers per run (resource-constrained) |
-| Source Filter | `Limit: 50` + Sort by Date Descending on `research n8n` DB (covers ~2 days of backlog) |
+| Schedule | Daily at `05:30` (`Asia/Bangkok`) **or** on-demand LINE query via `Main` (`จาก main`) |
+| AI Model | `models/gemini-3.1-flash-lite` + `Structured Output Parser` (`autoFix: true`) |
+| Auth | `PubMed NCBI Query Auth` (`httpQueryAuth`, zero plaintext API keys) |
+| Search Scope | MeSH + core EM/CC journal query excluding `Case Reports[pt]`, `Letter[pt]`, `Editorial[pt]`, `Comment[pt]`, `Published Erratum[pt]`, and animal-only studies (`reldate=7`, `retmax=250`) |
+| Output | `papers.json` (`date`, `title`, `comment`, `pmid`, `journal`, `design`, `link`) + Notion `research n8n` |
 
-**Pipeline:**
-
-```text
-research n8n DB (source, limit 50, sort desc) → Wait(20s) → Aggregate
-  → Get index reserch DB (log) → Filter Duplicates by PMID (JS, limit 5/run)
-  → Loop per paper:
-      PubMed E-Fetch API (abstract XML, retryOnFail) → Parse XML to plain text (JS)
-      → Gemini 3.5 Flash (summarize Thai + study design + clinical relevance + 3 EN tags) → Clean JSON
-      → n8n Data Table backup → Write to Ai-research DB (output)
-      → Wait(15s) → Update index reserch DB (log) → Wait(15s) → Next
-  → LINE notification on loop completion
-```
-
-**AI Output per Paper:**
-
-1. Extracted title
-2. Thai summary (Objective, Methods, Results & Statistical Analysis, **Study Design**, **Clinical Relevance**)
-3. Three English keyword tags
-
-> **Note:** `study_design` and `clinical_relevance` are embedded within the `Comment` field of `Ai-research` DB to avoid schema changes. Drug/protein/technique names are preserved in English per prompt directive.
-
-**Deduplication:** JS code compares incoming PMIDs against the `index reserch` Notion DB. Only unprocessed PMIDs proceed.
-
-**Rate Limiting:** Wait nodes (15–20s) are inserted between Notion/PubMed API calls to avoid throttling. All HTTP nodes have `retryOnFail: true`.
-
-**Internal Backup:** Each processed paper is also written to an n8n Data Table (`Notion-AI-Research`) before Notion, serving as an audit log.
+**Key Details:**
+- **Trigger Isolation:** Ad-hoc searches triggered from LINE (`Main` → `จาก main`, 90-day window) branch at `Is LINE On-Demand Search?` to reply directly to LINE and stop without touching `papers.json` or Notion.
+- **XML Sanitization & Grounding:** Strips inline PubMed XML tags (`<i>`, `<sub>`, `<sup>`) and decodes entities; joins LLM selections back against XML metadata by `PMID` so exact titles and NLM `<ISOAbbreviation>` journal names are never altered.
+- **Scale-Proof Notion Dedup:** Queries `research n8n` with a targeted JSON `or` filter matching candidate `Pubmed` URLs by PMID instead of relying on unsorted 50-row title scans.
 
 ---
 
-### Workflow 1: `pubmed-ai-web-notion` — Expert Curation
+### Workflow 2: `research-ai-notion` (`cTApoXQDw074y0d6`) — Structured Summary Pipeline
 
-**Purpose:** Search PubMed for latest EM research, AI-curate top 12 clinically significant papers, publish to website and Notion.
+**Purpose:** Summarize up to 15 unprocessed papers per run in Thai with structured study design, 25–40 word clinical relevance, 3 specific English clinical tags, and embedded bibliographic source metadata.
 
 | Property | Value |
 | --- | --- |
-| Schedule | Daily at 02:01 and 05:01 |
-| AI Model | Gemini 2.5 Pro (AI Agent, `retryOnFail`) |
-| Search Scope | PubMed E-Search `retmax=300`, `retmode=json`, `usehistory=y` |
-| Output | `papers.json` (GitHub) + `research n8n` DB (Notion) |
-| Trigger | Schedule (keyword: `emergency`, 7-day window) **or** LINE chat via sub-workflow |
-| AI Output | **Structured JSON Array** (not freeform text) |
+| Trigger | Integrated sub-workflow called synchronously at the end of WF1 (plus manual trigger) |
+| AI Model | `models/gemini-3.1-flash-lite` + `Structured Output Parser` (`autoFix: true`, `onError: continueErrorOutput`) |
+| Batch Size | Up to **15 papers per run** (covers all 12 daily curated papers + up to 3 manual additions in `research n8n`), `5s` rate-limit spacing |
+| PubMed Fetch | Single authenticated batch `efetch.fcgi` call for all candidate PMIDs |
 
-**Pipeline:**
-
-```text
-Trigger A (Schedule): PubMed E-Search (term="emergency", retmax=300, retmode=json)
-Trigger B (LINE chat): AI Router (Gemini) extracts medical term → E-Search (retmode=json)
-  → Parse JSON (querykey + webenv + idlist) → Wait(20s) → E-Fetch (titles + PMIDs, XML)
-  → Parse XML → Aggregate into summary text
-  → Gemini 2.5 Pro AI Agent (role: Senior EM Consultant)
-      ├── Output: JSON Array [{title, comment, pmid}, ...]
-      ├── Select Top 12 Clinical Significance from ~300 candidates
-      ├── Criteria: practice-changing, controversial, innovative
-      └── 1-sentence Thai summary per paper
-  → LINE push (auto-formatted from JSON for readability)
-  → JSON.parse AI output → Extract papers with PMID + empty-result guard
-  → GitHub: Get existing papers.json → Merge (dedup by Link + PMID, cap 70) → Edit file
-  → Wait(20s) → Notion: Query research n8n DB → Aggregate titles
-  → Wait(20s) → Filter duplicates (JSON.parse + PMID dedup) → Loop: Create pages (10s Wait)
-  → LINE notification on completion
-```
-
-**Key Detail:** This workflow uses **structured JSON output** from the AI Agent, parsed via `JSON.parse()` instead of fragile regex. The merge step deduplicates by both **link URL** and **PMID**. Empty AI results short-circuit before GitHub commit. The LINE message auto-formats the JSON array into a readable numbered list.
+**AI & Metadata Output per Paper:**
+1. Clean plain-text title (`<ArticleTitle>` stripped of inline XML tags/entities)
+2. Structured Thai summary assembled into `Comment`:
+   - `วัตถุประสงค์`, `วิธีการ`, `ผลลัพธ์และผลวิเคราะห์ทางสถิติ`
+   - `Study Design` (9-value enum aligned 1:1 with `taxonomy.js`)
+   - `Clinical Relevance` (25–40 words in Thai with actionable numbers/dosing for the reader's **Key Clinical Points** callout)
+   - `Source` (`- **Source:** Authors | Journal (Year) | DOI: 10.xxxx/...`, extracted at build time by `process_blog.js` into `authors`, `journal`, `year`, `doi` without requiring new Notion columns)
+3. Three non-generic English clinical tags (`[Subspecialty, Condition/Syndrome, Drug/Intervention/Tool]`; corpus-wide tags like `Emergency` / `Emergency Medicine` are explicitly forbidden and stripped)
+4. Abstract-less editorials/letters (excluding clinical guidelines) are skipped from `Ai-research` while still logged to `index reserch` so they never clog future runs.
 
 ---
 
-### Workflow 3: `notion-github-blog` — Content Syndication
+### Workflow 3: `notion-github-blog` (`h5JDlUamP1G5L9zr`) — GitHub Sync & Daily Digest
 
-**Purpose:** Pull AI-summarized research from Notion and sync to GitHub as the blog data feed.
+**Purpose:** Sync `Ai-research` updates to GitHub (`latest_updates.json`) and push one consolidated daily LINE digest.
 
 | Property | Value |
 | --- | --- |
-| Schedule | Daily at 02:25 |
-| Input | Notion Database (`Ai-research`) — latest 20 entries |
-| Output | `latest_updates.json` (GitHub, ephemeral) |
-
-**Pipeline:**
-
-```text
-Notion Ai-research DB (sorted by last_edited, limit 20)
-  → Aggregate → Generate full PubMed URLs (https://pubmed.ncbi.nlm.nih.gov/[PMID]/)
-  → Format as JSON → Push as latest_updates.json to GitHub
-  → Triggers process-blog-data.yml (merge + chunk + index)
-  → LINE notification
-```
+| Trigger | Integrated sub-workflow called synchronously at the end of WF2 |
+| Input | Notion `Ai-research` DB (latest 40 entries sorted by `Last edited time` descending) |
+| Output | `latest_updates.json` (422-safe `Create` → `Edit` fallback; skipped if 0 new items and no recent Notion edits) + **1 daily LINE push** with direct `https://ntwkkm.github.io/blog.html?pmid=...` links |
 
 ---
 
----
+### Workflow 4: `pubmed-pipeline-error-alert` (`LdcOMcptdFOGDwa2`) — Failure Alerting
 
-### Workflow Orchestration
-
-```text
-Schedule Overview (Daily):
-
-  02:01  Workflow 1 — PubMed search + AI curation → papers.json (GitHub)
-  02:15  Workflow 2 — Raw paper pipeline → Notion Ai-research DB
-  02:25  Workflow 3 — Notion → latest_updates.json (GitHub)
-                        └── Triggers: process-blog-data.yml → chunked blog data
-                        └── Triggers: pages-build-deployment.yml → deploy
-
-  05:01  Workflow 1 — Second run (same as above)
-  05:15  Workflow 2 — Second run (same as above)
-```
+**Purpose:** Bound as `settings.errorWorkflow` across WF1, WF2, WF3, and `Main`. Captures unhandled execution failures via `Error Trigger` and pushes a structured alert (workflow name, failed node, `Asia/Bangkok` timestamp, error message, execution URL) to LINE.
 
 ### Data Flow: Medical Research Pipeline
 
 ```mermaid
 graph LR
-    B["Workflow 1<br/>pubmed-ai-web-notion"] -->|"papers.json"| G["GitHub Repo"]
-    B -->|"Curated papers"| SRC["Notion<br/>research n8n"]
-    SRC -->|"Reads from"| A["Workflow 2<br/>research-ai-notion"]
-    A -->|"AI summaries"| OUT["Notion<br/>Ai-research"]
-    A -->|"Dedup log"| IDX["Notion<br/>index reserch"]
-    OUT -->|"Reads from"| C["Workflow 3<br/>notion-github-blog"]
-    C -->|"latest_updates.json"| G
+    B["WF1: pubmed-ai-web-notion<br/>(Daily 05:30 ICT)"] -->|"papers.json (+ journal, design)"| G["GitHub Repo"]
+    B -->|"PMID-deduped intake"| SRC["Notion<br/>research n8n"]
+    B -->|"Calls"| A["WF2: research-ai-notion<br/>(Batch 15, Structured Output)"]
+    SRC -.->|"Reads top 50"| A
+    A -->|"Summaries + Source meta"| OUT["Notion<br/>Ai-research"]
+    A -->|"Exact PMID JSON filter + write"| IDX["Notion<br/>index reserch + Data Table"]
+    A -->|"Calls"| C["WF3: notion-github-blog"]
+    OUT -.->|"Reads latest 40"| C
+    C -->|"Upsert latest_updates.json"| G
+    C -->|"1 message/day + blog links"| LINE["LINE Daily Digest"]
     G -->|"Triggers"| CI["GitHub Actions<br/>process-blog-data.yml"]
-    CI -->|"Generates"| D["data/blog/*.json<br/>blog_index.json"]
-    G -->|"Triggers"| DEPLOY["GitHub Actions<br/>pages-build-deployment.yml"]
+    CI -->|"Generates"| D["data/blog/*.json<br/>pmids.json"]
 ```
 
 ### External Services
 
 | Service | Role |
 | --- | --- |
-| **PubMed API** | E-Search + E-Fetch for research paper discovery and abstract retrieval |
-| **Gemini 3.5 Flash** | Fast, cost-efficient summarization (Workflow 2) |
-| **Gemini 2.5 Pro** | High-quality clinical curation with expert persona (Workflow 1) |
-| **Notion** | Primary data warehouse — stores all processed papers, index logs, and curated selections |
-| **LINE Messaging API** | Notification channel + chat-based trigger for on-demand searches |
-| **GitHub API** | Direct file commits (`papers.json`, `latest_updates.json`) |
+| **PubMed API** | Authenticated E-Search + batch E-Fetch (`PubMed NCBI Query Auth`) for discovery, abstracts, NLM journal abbreviations, authors, year, and DOI |
+| **Gemini 3.1 Flash Lite** | Structured clinical curation (WF1) and structured Thai summarization with `autoFix` output parsers (WF2) |
+| **Notion** | Human-editable research CMS (`research n8n`, `Ai-research`, `index reserch`) |
+| **LINE Messaging API** | Daily consolidated research digest + ad-hoc search replies + centralized failure alerts |
+| **GitHub API** | Direct file commits (`papers.json`, 422-safe `latest_updates.json`) |
 
 ## NTWKKM Knowledge Vault (`pl/`)
 
@@ -279,7 +228,8 @@ The NTWKKM Knowledge Vault is an automated, dynamic resource hub and clinical in
 
 | Script | Purpose |
 | --- | --- |
-| `.github/scripts/process_blog.js` | Merge `latest_updates.json` into append-only chunks, deduplicate by Notion ID (primary) + PMID (secondary), write `data/blog/index.json` and `blog_index.json`. Exits non-zero on unparseable input. `--reindex` rebuilds the index only; `--dedupe` removes records that repeat a Notion ID or PMID (newest kept, with the earliest copy's arrival date as `first_seen`), then rebuilds the index |
+| `.github/scripts/process_blog.js` | Merge `latest_updates.json` into append-only chunks, extract embedded `- **Source:**` bibliographic metadata (`authors`, `journal`, `year`, `doi`) while preserving backfilled metadata across Notion edits, strip inline PubMed XML tags, deduplicate by Notion ID (primary) + PMID (secondary), and write `data/blog/index.json` (`[id, title, ts, pmid, chunk, specialties, design, tags, journal, year]`), `data/blog/pmids.json`, and `blog_index.json`. Exits non-zero on unparseable input. `--reindex` rebuilds the index only; `--dedupe` removes duplicate records |
+| `.github/scripts/backfill_pubmed_meta.js` | Idempotent batch PubMed `efetch` enrichment script (180 PMIDs/request) populating `authors`, `journal`, `year`, and `doi` across `data/blog/research_chunk_*.json` and `journal` + `design` across `papers.json` |
 | `.github/scripts/taxonomy.js` | Fixed specialty list (multi-label, from tags then title) and study-design list (from the `Study Design:` summary line; when a summary has none, from wording in the title that names a design outright). Append new entries at the end: the index stores positions |
 | `.github/scripts/process_blog.test.js` | Unit tests for merge, chunking, index and taxonomy: `node --test .github/scripts/*.test.js` (run by `browser-test.yml`) |
 | `.github/scripts/reader-core.test.js` | Unit tests for `reader-core.js`, run by the same command |

@@ -55,16 +55,18 @@ const state = {
 // ---------------------------------------------------------------------------
 // Data
 // ---------------------------------------------------------------------------
-function rowToPost([id, title, ts, pmid, chunk, spec, design, tags]) {
+function rowToPost([id, title, ts, pmid, chunk, spec, design, tags, journal = '', year = '']) {
     const date = ts
         ? new Date(ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
         : '';
     const labels = spec.map(i => state.specialties[i]?.label || '');
     return {
-        id, title, ts, pmid, chunk, spec, design, tags, date,
+        id, title, ts, pmid, chunk, spec, design, tags, journal, year, date,
+        authors: '',
+        doi: '',
         iso: ts ? new Date(ts).toISOString() : '',
         titleLc: title.toLowerCase(),
-        hay: [title, pmid, ...tags, ...labels].join(' ').toLowerCase(),
+        hay: [title, pmid, journal, year, ...tags, ...labels].join(' ').toLowerCase(),
     };
 }
 
@@ -345,9 +347,12 @@ async function loadArticle(post, pushHistory = true, { keepNotice = false, direc
         $('empty-state').hidden = true;
         view.hidden = false;
 
-        // The date a paper entered this library, not its publication date.
+        // The date a paper entered this library, plus its PubMed journal and year when known.
         $('post-date').textContent = post.date ? `Added ${post.date}` : '';
         $('post-date').dateTime = post.iso;
+        const journalText = [post.journal, post.year ? `(${post.year})` : ''].filter(Boolean).join(' ');
+        $('post-journal').textContent = journalText;
+        $('post-journal').hidden = !journalText;
         $('post-id').textContent = post.pmid ? `PMID ${post.pmid}` : '';
         $('post-id').hidden = !post.pmid;
         $('post-design').textContent = post.design !== -1 ? state.designs[post.design].label : '';
@@ -408,6 +413,15 @@ async function loadArticle(post, pushHistory = true, { keepNotice = false, direc
         if (state.currentId !== post.id) return; // the reader moved on while this loaded
         const record = chunk.get(post.id);
         if (!record) throw new Error('Record missing from its chunk');
+        if (record.authors) post.authors = record.authors;
+        if (record.doi) post.doi = record.doi;
+        if (record.journal && !post.journal) post.journal = record.journal;
+        if (record.year && !post.year) post.year = record.year;
+        const updatedJournalText = [post.journal, post.year ? `(${post.year})` : ''].filter(Boolean).join(' ');
+        if (updatedJournalText) {
+            $('post-journal').textContent = updatedJournalText;
+            $('post-journal').hidden = false;
+        }
         const summary = record.property_comment || '';
         container.innerHTML = renderSummary(summary);
         const minutes = Math.max(1, Math.ceil(summary.length / 1000));
@@ -631,8 +645,21 @@ function renderCitation() {
     });
 }
 
-function openCitationModal() {
+async function openCitationModal() {
     if (!state.currentId) return;
+    const post = state.byId.get(state.currentId);
+    if (post && !post.authors && !post.doi) {
+        try {
+            const chunk = await loadChunk(post.chunk);
+            const record = chunk.get(post.id);
+            if (record) {
+                if (record.authors) post.authors = record.authors;
+                if (record.doi) post.doi = record.doi;
+                if (record.journal && !post.journal) post.journal = record.journal;
+                if (record.year && !post.year) post.year = record.year;
+            }
+        } catch (e) {}
+    }
     renderCitation();
     $('citation-copy-btn').textContent = 'Copy citation';
     const dialog = $('citation-dialog');

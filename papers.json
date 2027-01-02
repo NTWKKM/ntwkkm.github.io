@@ -4,489 +4,624 @@
     "title": "Hyperacute T Waves and Occlusion Myocardial Infarction: Practical ECG Recognition for Emergency and Transport Clinicians.",
     "comment": "สรุปเกณฑ์ ECG ล่าสุดเพื่อวินิจฉัยภาวะกล้ามเนื้อหัวใจขาดเลือดเฉียบพลัน (OMI) ช่วยลดการวินิจฉัยพลาดใน ER",
     "pmid": "43262585",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43262585/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43262585/",
+    "journal": "Adv Emerg Nurs J"
   },
   {
     "date": "1 Jan",
     "title": "Development and validation of a machine learning tool for acute aortic syndrome diagnosis in the emergency department.",
     "comment": "เครื่องมือ AI ช่วยคัดกรองภาวะเส้นเลือดแดงใหญ่ฉีกขาด ช่วยเพิ่มความแม่นยำในการวินิจฉัยเคสวิกฤตใน ER",
     "pmid": "43262506",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43262506/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43262506/",
+    "journal": "PLOS Digit Health",
+    "design": "Diagnostic"
   },
   {
     "date": "1 Jan",
     "title": "Hidden Apomorphine Exposure in Compounded Erectile Dysfunction Medications: Pharmacologic Risks, Drug-Drug Interactions, and Implications for Emergency Care.",
     "comment": "เตือนภัยยา ED ปลอมที่มีสารปนเปื้อนก่อภาวะช็อกและ Drug interactions รุนแรงที่แพทย์ ER ต้องเฝ้าระวัง",
     "pmid": "43262574",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43262574/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43262574/",
+    "journal": "Adv Emerg Nurs J"
   },
   {
     "date": "1 Jan",
     "title": "From Evidence to Practice: Integrating the 2026 Multi-Society Pulmonary Embolism Guideline and PE- RADS into Radiology Practice.",
     "comment": "อัปเดตแนวทางจัดการลิ่มเลือดอุดกั้นในปอด (PE) และการแปลผลรังสีวินิจฉัยตามมาตรฐานใหม่ปี 2026",
     "pmid": "43262188",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43262188/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43262188/",
+    "journal": "Radiol Cardiothorac Imaging",
+    "design": "Guideline"
   },
   {
     "date": "1 Jan",
     "title": "Gut microbiome-dependent metabolic signatures are associated with mortality in cardiogenic shock - A prospective trial.",
     "comment": "พบ Biomarker ใหม่จากจุลชีพในลำไส้ช่วยพยากรณ์อัตราการเสียชีวิตในผู้ป่วยช็อกเหตุหัวใจ",
     "pmid": "43261856",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43261856/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43261856/",
+    "journal": "Exp Physiol",
+    "design": "Cohort"
   },
   {
     "date": "1 Jan",
     "title": "Comparative Effectiveness of 4 mg Versus 8 mg Intravenous Ondansetron for Nausea Relief in the Emergency Department.",
     "comment": "ข้อมูลเปรียบเทียบประสิทธิภาพยาแก้อาเจียนใน ER ช่วยปรับเปลี่ยนการสั่งใช้ยาให้เหมาะสมและคุ้มค่า",
     "pmid": "43261501",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43261501/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43261501/",
+    "journal": "Cureus",
+    "design": "RCT"
   },
   {
     "date": "1 Jan",
     "title": "Immune Checkpoint Inhibitor-Associated Thrombosis: An Emerging Clinical Concern.",
     "comment": "ภาวะลิ่มเลือดอุดตันจากการใช้ยากลุ่มภูมิคุ้มกันบำบัดมะเร็ง เป็นภาวะแทรกซ้อนใหม่ที่แพทย์ ER ต้องรู้จัก",
     "pmid": "43261461",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43261461/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43261461/",
+    "journal": "Cureus",
+    "design": "Review"
   },
   {
     "date": "1 Jan",
     "title": "Biomarker-Based Sepsis Stratification: From Host-Response States to Precision Trial Design.",
     "comment": "แนวทางการแบ่งกลุ่มผู้ป่วยติดเชื้อในกระแสเลือดด้วย Biomarker เพื่อการรักษาแบบจำเพาะบุคคลในอนาคต",
     "pmid": "43261463",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43261463/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43261463/",
+    "journal": "Open Access Emerg Med",
+    "design": "Review"
   },
   {
     "date": "1 Jan",
     "title": "Plasma Potassium in the Emergency Department as an Indicator of Severity in Patients Over 65: A Cross-Sectional Study.",
     "comment": "การใช้ระดับโพแทสเซียมเป็นตัวบ่งชี้ความรุนแรงของโรคในผู้สูงอายุที่เข้าห้องฉุกเฉิน ช่วยประเมินความเสี่ยงได้รวดเร็ว",
     "pmid": "43260579",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43260579/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43260579/",
+    "journal": "Health Sci Rep",
+    "design": "Cross-sectional"
   },
   {
     "date": "1 Jan",
     "title": "Suspected Anaphylaxis Hidden Behind a Single-Vehicle Crash: Diagnostic Reframing in Initial Care.",
     "comment": "เตือนการวินิจฉัย Anaphylaxis ในอุบัติเหตุจราจร ซึ่งอาจเป็นสาเหตุแฝงที่พบบ่อยแต่ถูกมองข้าม",
     "pmid": "43261161",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43261161/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43261161/",
+    "journal": "J Gen Fam Med",
+    "design": "Diagnostic"
   },
   {
     "date": "30 Dec",
     "title": "Diagnostic accuracy of cranial point-of-care ultrasound for identifying intracranial haemorrhage in a paediatric emergency department: a systematic review and meta-analysis.",
     "comment": "Meta-analysis ยืนยันความแม่นยำ POCUS ในเด็ก ช่วยลดการส่ง CT scan ที่ไม่จำเป็นลงได้มาก",
     "pmid": "43254579",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43254579/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43254579/",
+    "journal": "Emerg Med J",
+    "design": "Systematic review"
   },
   {
     "date": "30 Dec",
     "title": "ToDay: a study to assess the safety and efficiency of a simplified diagnostic approach to deep vein thrombosis.",
     "comment": "นำเสนอแนวทางวินิจฉัย DVT แบบใหม่ที่ลดขั้นตอนและระยะเวลาในห้องฉุกเฉินอย่างมีนัยสำคัญ",
     "pmid": "43254577",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43254577/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43254577/",
+    "journal": "Emerg Med J",
+    "design": "Diagnostic"
   },
   {
     "date": "30 Dec",
     "title": "Toxidromes don't exist? Re-evaluating traditional assessment of illicit substance use in the emergency department.",
     "comment": "บทวิเคราะห์สำคัญที่ท้าทายความเชื่อเดิมเรื่อง Toxidromes ในผู้ป่วยยาเสพติด ควรปรับเปลี่ยนแนวทางประเมินใหม่",
     "pmid": "43254574",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43254574/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43254574/",
+    "journal": "Emerg Med J"
   },
   {
     "date": "30 Dec",
     "title": "Low- vs Standard-Dose Intravenous Ketorolac for Acute Pain in Children: A Randomized Clinical Trial.",
     "comment": "ยืนยันประสิทธิภาพ Ketorolac ขนาดต่ำในเด็ก ลดความเสี่ยงผลข้างเคียงโดยยังคุมอาการปวดได้ดีเทียบเท่า",
     "pmid": "43253169",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43253169/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43253169/",
+    "journal": "JAMA Netw Open",
+    "design": "RCT"
   },
   {
     "date": "30 Dec",
     "title": "Effect of Ultrasound-Guided Hematoma Block Versus Intravenous Opioids for Pain Reduction in Patients With Clavicle Fracture: A Randomized Controlled Trial.",
     "comment": "สนับสนุนการทำ Ultrasound-guided block เป็นทางเลือกแทน Opioids ในกระดูกไหปลาร้าหัก ลด side effects ของยา",
     "pmid": "43252786",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43252786/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43252786/",
+    "journal": "Acad Emerg Med",
+    "design": "RCT"
   },
   {
     "date": "30 Dec",
     "title": "Admission QTc Interval as an Independent Predictor of Six-Month Mortality in Emergency Department Patients With High-Risk Coronary ECG Patterns.",
     "comment": "ชี้ให้เห็นความสำคัญของการดู QTc ในผู้ป่วยกลุ่มเสี่ยง ECG ผิดปกติ ช่วยพยากรณ์ความเสี่ยงระยะยาวได้ดีขึ้น",
     "pmid": "43252752",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43252752/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43252752/",
+    "journal": "Br J Hosp Med (Lond)",
+    "design": "Cohort"
   },
   {
     "date": "30 Dec",
     "title": "Beyond automation bias: large language model-specific risks to clinical reasoning in emergency medicine.",
     "comment": "แจ้งเตือนความเสี่ยงของ AI ต่อการตัดสินใจทางคลินิก (Clinical reasoning) ในงานฉุกเฉินที่แพทย์ต้องระวัง",
     "pmid": "43254568",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43254568/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43254568/",
+    "journal": "Emerg Med J",
+    "design": "Systematic review"
   },
   {
     "date": "30 Dec",
     "title": "Blood biomarkers for early differentiation of intracerebral haemorrhage and acute ischaemic stroke: a systematic review and meta-analysis.",
     "comment": "สรุปบทบาท Biomarker ช่วยแยก ICH กับ Stroke ใน ER ซึ่งอาจเป็น game changer ในการดูแลผู้ป่วยเร่งด่วน",
     "pmid": "43253004",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43253004/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43253004/",
+    "journal": "Eur Stroke J",
+    "design": "Systematic review"
   },
   {
     "date": "30 Dec",
     "title": "Emergency management of diffuse metabolic cerebral edema in infants: a protocol for rapid recognition and immediate intervention.",
     "comment": "เสนอโปรโตคอลการจัดการภาวะสมองบวมจาก Metabolic ในทารกที่ช่วยให้แพทย์ ER รับมือได้รวดเร็วขึ้น",
     "pmid": "43254000",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43254000/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43254000/",
+    "journal": "Mol Genet Metab",
+    "design": "Review"
   },
   {
     "date": "30 Dec",
     "title": "Systemwide difficult airway response implementation and outcomes in a multihospital network.",
     "comment": "ผลการศึกษาระบบจัดการทางเดินหายใจยาก ช่วยวางรากฐานการจัดระบบทีมใน ER ให้ปลอดภัยและเป็นมาตรฐานเดียวกัน",
     "pmid": "43253861",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43253861/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43253861/",
+    "journal": "J Clin Anesth",
+    "design": "Cohort"
   },
   {
     "date": "29 Dec",
     "title": "Lightning Injury Severity Predictor Model.",
     "comment": "โมเดลพยากรณ์ความรุนแรงจากการถูกฟ้าผ่า ช่วยคัดกรองและประเมินความเสี่ยงผู้ป่วยใน ER ได้รวดเร็วขึ้น",
     "pmid": "43250021",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43250021/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43250021/",
+    "journal": "Ann Afr Med"
   },
   {
     "date": "29 Dec",
     "title": "Agreement and Hypoglycemia Detection by Continuous Glucose Monitoring in Critically Ill Emergency Patients: A Prospective Observational Study.",
     "comment": "การใช้ CGM ในผู้ป่วยวิกฤต ER ช่วยตรวจจับภาวะน้ำตาลต่ำที่อาจพลาดจาก Lab ปกติได้ดีขึ้น",
     "pmid": "43248684",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43248684/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43248684/",
+    "journal": "Crit Care Res Pract",
+    "design": "Cohort"
   },
   {
     "date": "29 Dec",
     "title": "First-24-h time-weighted average lactate and outcomes in sepsis among patients surviving the first ICU day: a two-database cohort study.",
     "comment": "Lactate เฉลี่ย 24 ชม. เป็นตัวพยากรณ์ผลลัพธ์ใน Sepsis ที่แม่นยำกว่าค่าเดี่ยว เพิ่มความชัดเจนในการดูแล",
     "pmid": "43248189",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43248189/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43248189/",
+    "journal": "Front Med (Lausanne)",
+    "design": "Cohort"
   },
   {
     "date": "29 Dec",
     "title": "Prognostic associations of commonly used selection factors in adults receiving extracorporeal cardiopulmonary resuscitation: a multicenter registry study.",
     "comment": "ข้อมูลปัจจัยพยากรณ์ใน E-CPR ช่วยแพทย์ตัดสินใจเลือกผู้ป่วยที่เหมาะสมในการทำหัตถการช่วยชีวิตขั้นสูง",
     "pmid": "43248159",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43248159/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43248159/",
+    "journal": "Front Cardiovasc Med",
+    "design": "Diagnostic"
   },
   {
     "date": "29 Dec",
     "title": "Perioperative Management of Glucagon-Like Peptide-1 Receptor Agonists and Dual Incretin Agonists: Medication Withholding, Pulmonary Aspiration Risk, and the Emerging Challenge of Unregulated Formulations.",
     "comment": "คำแนะนำสำคัญเรื่องความเสี่ยง Aspiration ในผู้ใช้ยากลุ่ม GLP-1 ก่อนทำหัตถการฉุกเฉินหรือผ่าตัด",
     "pmid": "43249277",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43249277/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43249277/",
+    "journal": "Cureus",
+    "design": "Review"
   },
   {
     "date": "29 Dec",
     "title": "Metagenomic next-generation sequencing-guided antimicrobial optimization is associated with improved treatment success in critically ill patients: insights from pathogen, antimicrobial resistance, and polymicrobial co-occurrence analyses.",
     "comment": "mNGS ช่วยปรับยาปฏิชีวนะให้แม่นยำในผู้ป่วยวิกฤต เพิ่มอัตราสำเร็จในการรักษาเมื่อเทียบกับวิธีปกติ",
     "pmid": "43249456",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43249456/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43249456/",
+    "journal": "Front Cell Infect Microbiol",
+    "design": "Cohort"
   },
   {
     "date": "29 Dec",
     "title": "Urinary Tract Infection Antibiotic Susceptibility Mismatch in Children Discharged From the Pediatric Emergency Department.",
     "comment": "ข้อมูลความเสี่ยงการจ่ายยาผิดกลุ่มในเด็ก ER ช่วยปรับแนวทางการเลือก Empirical antibiotic ให้เหมาะสมขึ้น",
     "pmid": "43249320",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43249320/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43249320/",
+    "journal": "Cureus",
+    "design": "Cohort"
   },
   {
     "date": "29 Dec",
     "title": "Ketamine-Dexmedetomidine in Pediatric Sedation and Anesthesia: A Systematic Review and Single-Arm Meta-Analysis of Clinical Outcomes and Adverse Events.",
     "comment": "ยืนยันประสิทธิภาพและความปลอดภัยของสูตร Ketamine-Dexmedetomidine สำหรับการทำ Procedural sedation ในเด็ก ER",
     "pmid": "43249317",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43249317/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43249317/",
+    "journal": "Cureus",
+    "design": "Systematic review"
   },
   {
     "date": "29 Dec",
     "title": "Plasma fibrinogen and mortality in adult sepsis: a systematic review and meta-analysis with threshold synthesis.",
     "comment": "ระดับ Fibrinogen ต่ำเป็นตัวบ่งชี้ความตายใน Sepsis ช่วยประเมินความรุนแรงและ Prognosis ตั้งแต่รับเข้า ER",
     "pmid": "43249721",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43249721/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43249721/",
+    "journal": "Front Med (Lausanne)",
+    "design": "Systematic review"
   },
   {
     "date": "29 Dec",
     "title": "Hemiarthroplasty in Geriatric Femoral Neck Fracture Patients With Type II Diabetes: Lower Complication Rates Associated With Preoperative Glucagon Like Peptide-1 Receptor Agonist Utilization.",
     "comment": "GLP-1 ช่วยลดภาวะแทรกซ้อนในผู้ป่วยสูงอายุที่ต้องผ่าตัดกระดูกสะโพกหักฉุกเฉิน ข้อมูลสำคัญก่อนผ่าตัด",
     "pmid": "43249144",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43249144/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43249144/",
+    "journal": "Arthroplast Today",
+    "design": "Cohort"
   },
   {
     "date": "29 Dec",
     "title": "Lightning Injury Severity Predictor Model.",
     "comment": "โมเดลพยากรณ์ความรุนแรงจากฟ้าผ่า ช่วยคัดกรองและประเมินระดับความเร่งด่วนใน ER ได้แม่นยำขึ้น",
     "pmid": "43249921",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43249921/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43249921/",
+    "journal": "Mediastinum",
+    "design": "Review"
   },
   {
     "date": "29 Dec",
     "title": "When and for Whom Can 72-Hour Emergency Department Return Visits Be Predicted? Development and Temporal Validation of Triage-Time Machine Learning Models.",
     "comment": "AI ช่วยทำนายโอกาสกลับมา ER ซ้ำภายใน 72 ชม. ตั้งแต่ตอน Triage ช่วยระวังผู้ป่วยความเสี่ยงสูง",
     "pmid": "43249203",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43249203/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43249203/",
+    "journal": "J Am Coll Emerg Physicians Open",
+    "design": "Diagnostic"
   },
   {
     "date": "28 Dec",
     "title": "Outcomes After Antipsychotic Versus Benzodiazepine Treatment for Acute Agitation in the Emergency Department",
     "comment": "เปรียบเทียบประสิทธิภาพยากล่อมประสาทในภาวะ Agitation ช่วยตัดสินใจเลือกใช้ยาที่ปลอดภัยและเหมาะสมใน ER",
     "pmid": "43243690",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43243690/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43243690/",
+    "journal": "J Emerg Med",
+    "design": "Cohort"
   },
   {
     "date": "28 Dec",
     "title": "Medetomidine in the Illicit Drug Supply: Emergency Management of Intoxication and Withdrawal",
     "comment": "ข้อมูลสำคัญเกี่ยวกับยาเสพติดปนเปื้อนชนิดใหม่ แพทย์ ER ต้องทราบวิธีจัดการอาการพิษและภาวะถอนยา",
     "pmid": "43243689",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43243689/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43243689/",
+    "journal": "J Emerg Med",
+    "design": "Review"
   },
   {
     "date": "28 Dec",
     "title": "Multimodal prediction and rapid risk scoring for early hematoma expansion in deep spontaneous intracerebral hemorrhage",
     "comment": "เครื่องมือทำนายการขยายตัวของเลือดออกในสมอง ช่วยคัดกรองผู้ป่วยวิกฤตเพื่อรับการรักษาเร่งด่วน",
     "pmid": "43243678",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43243678/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43243678/",
+    "journal": "Eur J Radiol",
+    "design": "Cohort"
   },
   {
     "date": "28 Dec",
     "title": "Point-of-care high-sensitivity troponin testing in the emergency department in chest pain patients to assess myocardial infarction for timely discharge (CERMIT): protocol paper for a randomised effectiveness trial.",
     "comment": "การใช้ Point-of-care hs-Troponin ช่วยลดเวลาในการคัดแยกผู้ป่วยเจ็บหน้าอกใน ER ได้อย่างรวดเร็ว",
     "pmid": "43243293",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43243293/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43243293/",
+    "journal": "BMJ Open",
+    "design": "RCT"
   },
   {
     "date": "28 Dec",
     "title": "Evaluating the efficacy, safety and long-term functional outcomes of percutaneous mechanical aspiration thrombectomy for treatment of intermediate-high risk pulmonary embolism using the AlphaVac Multipurpose Mechanical Aspiration (MMA) F1885 System (RECOVER-AV): study protocol for a prospective, multicentre, multinational, single-arm trial.",
     "comment": "นวัตกรรมดูดลิ่มเลือดอุดกั้นในปอด (PE) ทางเลือกใหม่สำหรับผู้ป่วยกลุ่มเสี่ยงสูงใน ER",
     "pmid": "43243291",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43243291/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43243291/",
+    "journal": "BMJ Open",
+    "design": "RCT"
   },
   {
     "date": "28 Dec",
     "title": "PALETTE - adaptive platform trial for personalisation of sepsis treatment in children and adults: study protocol for a multinational, treatable traits-guided, adaptive, exploratory, Bayesian basket trial.",
     "comment": "แนวทางใหม่ในการจัดการ Sepsis แบบรายบุคคล (Personalized) เพื่อผลลัพธ์ที่ดีขึ้นในผู้ป่วยวิกฤต",
     "pmid": "43243280",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43243280/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43243280/",
+    "journal": "BMJ Open",
+    "design": "RCT"
   },
   {
     "date": "28 Dec",
     "title": "Point-of-care ultrasound-guided transcervical drainage of a parapharyngeal abscess causing impending airway obstruction in the emergency department",
     "comment": "เทคนิค POCUS ช่วยระบายฝีในลำคอที่อุดกั้นทางเดินหายใจใน ER ได้อย่างแม่นยำและปลอดภัย",
     "pmid": "43241936",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43241936/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43241936/",
+    "journal": "BMJ Case Rep",
+    "design": "Case report"
   },
   {
     "date": "28 Dec",
     "title": "AI-assisted fracture detection by radiology residents in emergency radiography: a prospective before-after study.",
     "comment": "การใช้ AI ช่วยอ่าน X-ray กระดูกหักใน ER ช่วยเพิ่มประสิทธิภาพและลดความผิดพลาดในการวินิจฉัย",
     "pmid": "43243054",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43243054/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43243054/",
+    "journal": "Eur J Radiol",
+    "design": "Cohort"
   },
   {
     "date": "28 Dec",
     "title": "When no one is watching, could AI recognise cardiac arrest?",
     "comment": "การประยุกต์ใช้ AI ตรวจจับภาวะหัวใจหยุดเต้น นวัตกรรมช่วยเฝ้าระวังผู้ป่วยใน ER",
     "pmid": "43241788",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43241788/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43241788/",
+    "journal": "Resuscitation",
+    "design": "Review"
   },
   {
     "date": "28 Dec",
     "title": "Cervical spinal cord infarction following cocaine-associated use: management strategies for improved outcomes.",
     "comment": "แนวทางการจัดการภาวะไขสันหลังขาดเลือดจากการใช้สารเสพติด (Cocaine) ข้อมูลที่ต้องระวังใน ER",
     "pmid": "43241935",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43241935/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43241935/",
+    "journal": "BMJ Case Rep",
+    "design": "Case report"
   },
   {
     "date": "28 Dec",
     "title": "Uncovering a solvent-induced analytical artifact in LC-MS/MS: Methanol-mediated transesterification of acyl-glucuronides using etomidate as a model.",
     "comment": "การเตือนเรื่องผลบวกลวงหรือการแปลผลทาง Lab คลาดเคลื่อนจากสารทำละลาย เป็นประโยชน์ต่อการตีความผลเลือดในห้องฉุกเฉิน",
     "pmid": "43243348",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43243348/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43243348/",
+    "journal": "Anal Chim Acta"
   },
   {
     "date": "28 Dec",
     "title": "A Pilot Trial of A Decision Aid to Facilitate Shared Decision-Making for CT Scan in Suspected Renal Colic.",
     "comment": "เครื่องมือช่วยตัดสินใจส่งตรวจ CT ใน Renal Colic ช่วยลดการส่งตรวจเกินความจำเป็น (over-investigation) ได้จริง",
     "pmid": "43242112",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43242112/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43242112/",
+    "journal": "Acad Emerg Med",
+    "design": "RCT"
   },
   {
     "date": "28 Dec",
     "title": "Distinguishing Secondary Myocardial Infarction From Nonischemic Myocardial Injury in the High-Sensitivity Troponin Era: A Narrative Review.",
     "comment": "บทสรุปทางคลินิกที่สำคัญในการแยก MI ออกจาก myocardial injury ในยุคที่ค่า troponin ไวสูงขึ้นมาก",
     "pmid": "43242659",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43242659/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43242659/",
+    "journal": "Cardiol Rev",
+    "design": "Review"
   },
   {
     "date": "28 Dec",
     "title": "Systemic thrombolysis for high-risk pulmonary embolism after recent surgery: a life-saving strategy in a resource-limited setting.",
     "comment": "ข้อมูลทางเลือกการใช้ thrombolysis ใน PE ความเสี่ยงสูงแม้จะมีข้อห้ามเรื่องการผ่าตัด เพื่อช่วยชีวิตในสถานการณ์วิกฤต",
     "pmid": "43240961",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43240961/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43240961/",
+    "journal": "BMJ Case Rep",
+    "design": "Case report"
   },
   {
     "date": "27 Dec",
     "title": "Association of craniotomy with outcomes in patients with acute epidural hematoma: A nationwide trauma registry study in Japan.",
     "comment": "ข้อมูลขนาดใหญ่ที่ช่วยสนับสนุนการตัดสินใจผ่าตัด EDH เพื่อผลลัพธ์ที่ดีที่สุดของผู้ป่วย trauma",
     "pmid": "43243065",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43243065/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43243065/",
+    "journal": "J Clin Neurosci",
+    "design": "Cohort"
   },
   {
     "date": "27 Dec",
     "title": "Cerebral arterial air embolism after electromagnetic navigational bronchoscopy with large vessel occlusion treated by mechanical thrombectomy.",
     "comment": "เคสภาวะแทรกซ้อนรุนแรงที่แพทย์ ER ต้องระวังและรู้วิธีจัดการเมื่อพบ air embolism หลังหัตถการ",
     "pmid": "43240950",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43240950/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43240950/",
+    "journal": "BMJ Case Rep",
+    "design": "Case report"
   },
   {
     "date": "27 Dec",
     "title": "Adjunctive Clindamycin With Ceftriaxone in Older Adults With Community-Acquired Pneumonia and Sepsis: A Nationwide Cohort Study.",
     "comment": "การใช้ยา Clindamycin ร่วมในผู้สูงอายุที่มี sepsis จากปอดอักเสบอาจช่วยลดอัตราตายได้",
     "pmid": "43240825",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43240825/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43240825/",
+    "journal": "Chest",
+    "design": "Cohort"
   },
   {
     "date": "27 Dec",
     "title": "Emergency laparoscopic splenectomy for blunt splenic injury with accessory splenule preservation.",
     "comment": "ทางเลือกในการผ่าตัดม้ามแตกแบบรุกรานน้อย (MIS) ช่วยรักษาฟังก์ชันม้ามในผู้ป่วยบาดเจ็บ",
     "pmid": "43240956",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43240956/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43240956/",
+    "journal": "BMJ Case Rep",
+    "design": "Case report"
   },
   {
     "date": "27 Dec",
     "title": "Conservative management vs. exercise testing in patients with acute CHEST pain and non-elevated troponin: a randomized clinical trial.",
     "comment": "เปรียบเทียบการรักษาแบบอนุรักษ์นิยมกับ exercise testing ในผู้ป่วย Chest pain ที่ Troponin ลบ ช่วยลดการตรวจเกินความจำเป็น",
     "pmid": "43240649",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43240649/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43240649/",
+    "journal": "Int J Cardiol",
+    "design": "RCT"
   },
   {
     "date": "27 Dec",
     "title": "Differences in second-attempt intubation success with laryngoscope and intubator changes in the emergency department: A multicenter cohort study.",
     "comment": "ให้ข้อมูลสำคัญเรื่องการเปลี่ยนอุปกรณ์และผู้ใส่ท่อช่วยหายใจในการทำ Intubation ครั้งที่ 2 ช่วยเพิ่มโอกาสสำเร็จใน ER",
     "pmid": "43240289",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43240289/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43240289/",
+    "journal": "Am J Emerg Med",
+    "design": "Cohort"
   },
   {
     "date": "27 Dec",
     "title": "Chest computed tomography in clinically stable pediatric blunt trauma: Limited impact on acute management at Level III and IV trauma centers.",
     "comment": "ยืนยันว่า CT Chest ในเด็กที่อาการคงที่จาก Trauma มีผลต่อการรักษาต่ำ ช่วยลดการได้รับรังสีโดยไม่จำเป็น",
     "pmid": "43240288",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43240288/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43240288/",
+    "journal": "Am J Emerg Med",
+    "design": "Cohort"
   },
   {
     "date": "27 Dec",
     "title": "\"You Never Know When You're Gonna Need It.\" Preventing Opioid Overdose on a College Campus: Evaluation of a Naloxone Vending Machine.",
     "comment": "โมเดลการเข้าถึง Naloxone ผ่านตู้ Vending Machine เป็นแนวทางใหม่ในการลดการเสียชีวิตจาก Opioid overdose ในระดับชุมชน",
     "pmid": "43242318",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43242318/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43242318/",
+    "journal": "Health Promot Pract",
+    "design": "Cross-sectional"
   },
   {
     "date": "27 Dec",
     "title": "The First Vital Signs Are Not the Last Word: Early Development of Hypotension in Abdominal Gunshot Wounds Patients Undergoing Emergency Laparotomy.",
     "comment": "ย้ำเตือนว่า Vital sign แรกรับไม่เพียงพอต่อการประเมินความรุนแรงในผู้ป่วยยิงช่องท้องที่มีโอกาสเกิด Hypotension ตามมา",
     "pmid": "43240552",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43240552/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43240552/",
+    "journal": "Am Surg",
+    "design": "Cohort"
   },
   {
     "date": "27 Dec",
     "title": "Comparison of bedside screening and organ dysfunction scores in children with community acquired sepsis.",
     "comment": "เปรียบเทียบเครื่องมือคัดกรอง Sepsis ในเด็ก ช่วยเลือกใช้ score ที่แม่นยำที่สุดในสถานการณ์ฉุกเฉิน",
     "pmid": "43241964",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43241964/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43241964/",
+    "journal": "Arch Dis Child",
+    "design": "Cohort"
   },
   {
     "date": "27 Dec",
     "title": "Emergency Department Injury Patterns and Outcomes Among Incarcerated Individuals: A National NEISS Analysis, 2014-2024.",
     "comment": "วิเคราะห์รูปแบบการบาดเจ็บและผลลัพธ์ในกลุ่มผู้ต้องขัง เพื่อการเตรียมความพร้อมและการดูแลรักษาใน ER ให้เหมาะสม",
     "pmid": "43242459",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43242459/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43242459/",
+    "journal": "J Correct Health Care",
+    "design": "Cohort"
   },
   {
     "date": "27 Dec",
     "title": "Preoperative White Blood Cell Count as a Predictor of Complicated Acute Appendicitis.",
     "comment": "ใช้ค่า WBC ใน ER เพื่อประเมินความเสี่ยง Appendicitis ที่ซับซ้อน ช่วยในการวางแผนการส่งตัวหรือผ่าตัดด่วน",
     "pmid": "43240310",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43240310/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43240310/",
+    "journal": "J Surg Res",
+    "design": "Cohort"
   },
   {
     "date": "26 Dec",
     "title": "Measuring manual ventilation during cardiac arrest: from target adherence to clinical effectiveness.",
     "comment": "เน้นย้ำความสำคัญของการวัดคุณภาพการช่วยหายใจระหว่าง CPR เพื่อผลลัพธ์ที่ดีขึ้น",
     "pmid": "43241786",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43241786/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43241786/",
+    "journal": "Resuscitation",
+    "design": "Review"
   },
   {
     "date": "26 Dec",
     "title": "Implementation of an Acute Behavioral Health Crisis Stabilization Program in a Pediatric Emergency Department.",
     "comment": "แนวทางการจัดการผู้ป่วยจิตเวชเด็กเฉียบพลันใน ER ช่วยลดภาระงานและเพิ่มคุณภาพการดูแล",
     "pmid": "43239673",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43239673/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43239673/",
+    "journal": "Pediatr Emerg Care",
+    "design": "Cross-sectional"
   },
   {
     "date": "26 Dec",
     "title": "Analgesia in Pediatric Trauma: A Systematic Review of Current Emergency Care.",
     "comment": "รวบรวมหลักฐานการใช้ยาแก้ปวดในเด็กบาดเจ็บ ช่วยไกด์การเลือกใช้ยาที่ปลอดภัยและมีประสิทธิภาพใน ER",
     "pmid": "43239643",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43239643/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43239643/",
+    "journal": "Pediatr Emerg Care",
+    "design": "Systematic review"
   },
   {
     "date": "26 Dec",
     "title": "Gas-related artifacts in abdominal ultrasound: physical principles and acute abdominal emergencies.",
     "comment": "สรุป Artefact จากก๊าซในอัลตราซาวด์ท้อง ช่วยลดความผิดพลาดในการวินิจฉัยภาวะฉุกเฉินทางท้อง",
     "pmid": "43241464",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43241464/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43241464/",
+    "journal": "Med Ultrason",
+    "design": "Review"
   },
   {
     "date": "26 Dec",
     "title": "Non-invasive ventilation in post-tuberculosis lung disease with acute hypercapnic respiratory failure: Outcomes and predictors - A prospective observational study.",
     "comment": "แนวทางการใช้ NIV ในผู้ป่วยปอดอักเสบจากวัณโรคเก่าที่มีภาวะหายใจล้มเหลวเฉียบพลัน",
     "pmid": "43239948",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43239948/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43239948/",
+    "journal": "Lung India",
+    "design": "Cohort"
   },
   {
     "date": "26 Dec",
     "title": "Safe Discharge From the Emergency Department.",
     "comment": "Review มาตรฐานความปลอดภัยก่อนจำหน่ายคนไข้ เพื่อลดอัตราการกลับมาซ้ำ (readmission) ที่ป้องกันได้",
     "pmid": "43241039",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43241039/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43241039/",
+    "journal": "J Emerg Nurs",
+    "design": "Guideline"
   },
   {
     "date": "25 Dec",
     "title": "Varespladib for Copperhead Envenomation: A Subgroup Analysis of a Randomized Controlled Trial.",
     "comment": "ข้อมูลประสิทธิผลของยารักษาพิษงูตัวใหม่ ช่วยในการตัดสินใจให้การรักษาเฉพาะทางใน ER",
     "pmid": "43238908",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43238908/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43238908/",
+    "journal": "Ann Emerg Med",
+    "design": "RCT"
   },
   {
     "date": "25 Dec",
     "title": "Intramuscular Site of Injection on Therapeutic Effectiveness of Sedation: IM-SITES-A Retrospective Cohort Study.",
     "comment": "ปรับเปลี่ยนเทคนิคการบริหารยาฉีดเข้ากล้ามเนื้อเพื่อการระงับประสาทในผู้ป่วยจิตเวช/ก้าวร้าว ให้ได้ผลรวดเร็วและแม่นยำขึ้น",
     "pmid": "43238905",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43238905/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43238905/",
+    "journal": "J Emerg Nurs",
+    "design": "Cohort"
   },
   {
     "date": "25 Dec",
     "title": "Interventions During Chest Compression Pauses and Interruption Duration in Cardiac Arrest: A Video Review Study.",
     "comment": "วิเคราะห์ความผิดพลาดระหว่างทำ CPR เพื่อลดเวลา Interruption เพิ่มคุณภาพการช่วยฟื้นคืนชีพในห้องฉุกเฉิน",
     "pmid": "43238910",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43238910/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43238910/",
+    "journal": "Ann Emerg Med",
+    "design": "Review"
   },
   {
     "date": "25 Dec",
     "title": "Mechanical Versus Manual Chest Compression for Adult Cardiac Arrest: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
     "comment": "Meta-analysis ยืนยันว่าเครื่องปั๊มหัวใจไม่เหนือกว่า manual compression ในแง่ survival เพิ่มความชัดเจนในการตัดสินใจหน้างาน",
     "pmid": "43238403",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43238403/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43238403/",
+    "journal": "J Cardiovasc Dev Dis",
+    "design": "Systematic review"
   },
   {
     "date": "25 Dec",
     "title": "Stridor in Children: Assessment, Initial Management, and Referral in Emergency and Outpatient Care.",
     "comment": "สรุปแนวทางการประเมินและส่งต่อเด็กที่มีภาวะ Stridor ที่ชัดเจน ใช้เป็นแนวทางตัดสินใจที่ปลอดภัยใน ER",
     "pmid": "43239196",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43239196/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43239196/",
+    "journal": "Pediatr Rep",
+    "design": "Review"
   },
   {
     "date": "25 Dec",
     "title": "Subtle Dysphagia as a Bedside Red Flag in Acute Vestibular Syndrome: Insights into Bedside Swallowing Assessment.",
     "comment": "เน้นย้ำความสำคัญของการตรวจกลืนเพื่อคัดกรอง Stroke ในผู้ป่วย Vestibular Syndrome ช่วยลดการวินิจฉัยพลาด",
     "pmid": "43238097",
-    "link": "https://pubmed.ncbi.nlm.nih.gov/43238097/"
+    "link": "https://pubmed.ncbi.nlm.nih.gov/43238097/",
+    "journal": "Audiol Res",
+    "design": "Case report"
   }
 ]
